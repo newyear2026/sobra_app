@@ -43,6 +43,58 @@ the same ground in two lines.
 </fr-FR>
 ```
 
+## Buen Fin / Black Friday version
+
+A shorter, seasonal take on the same three points, to paste instead of the
+block above while the sale-night card art is up (through 11/30). Buen Fin
+is Mexican, so only `es-419` names it; the other listings say Black Friday.
+After Cyber Monday the plain block above reads better.
+
+```
+<es-419>
+¿Ya tienes en la mira algo del Buen Fin o Black Friday?
+• Nuevo: Mi meta. Pega el enlace de lo que quieres (Amazon, Mercado Libre…) y se llenan la foto y el precio.
+• Al cierre de cada ciclo, manda lo que te sobró a tu meta y llega a las ofertas con el dinero listo.
+• ¿Ya lo compraste? «Lo compré con mi meta»: tu dinero de hoy y tu presupuesto no cambian.
+</es-419>
+<en-US>
+Eyeing something for Black Friday?
+• New: My goal. Paste a link to what you want (Amazon, Mercado Libre…), and the photo and price fill in.
+• When a cycle closes, put what’s left toward your goal, so the money’s ready when the sale starts.
+• Bought it? Use “Bought with my goal”: today’s money and your budget stay the same.
+</en-US>
+<pt-BR>
+De olho em algo na Black Friday?
+• Novidade: Minha meta. Cole o link do que você quer (Amazon, Mercado Livre…), e a foto e o preço aparecem sozinhos.
+• No fechamento de cada ciclo, mande o que sobrou para a meta e chegue à promoção com o dinheiro pronto.
+• Comprou? Use “Comprei com a minha meta”: o dinheiro de hoje e o orçamento não mudam.
+</pt-BR>
+<ko-KR>
+블랙프라이데이에 사고 싶은 게 있나요?
+• 새 기능 '내 목표'. 사고 싶은 물건 링크(Amazon, Mercado Libre 등)를 붙여넣으면 사진과 가격이 채워져요.
+• 주기가 끝날 때 남은 돈을 목표에 모아 두면, 세일 날 바로 살 수 있어요.
+• 샀다면 '목표로 샀어요'로 기록하세요. 오늘 남은 돈과 예산은 그대로예요.
+</ko-KR>
+<ja-JP>
+ブラックフライデーに欲しいもの、ありますか?
+• 新機能「目標」。買いたいもののリンク(Amazon、Mercado Libreなど)を貼ると、写真と価格が入ります。
+• サイクルの締めに残ったお金を目標へ。セールの日にはお金が用意できています。
+• 買ったら「目標のお金で買った」で記録。今日のお金と予算は変わりません。
+</ja-JP>
+<de-DE>
+Schon etwas für den Black Friday im Blick?
+• Neu: Mein Ziel. Füge den Link zu etwas ein, das du willst (Amazon, Mercado Libre…) – Foto und Preis werden übernommen.
+• Zum Zyklusende legst du den Rest in dein Ziel, damit das Geld zum Sale bereitsteht.
+• Gekauft? Nutze „Mit meinem Ziel gekauft“: Dein Geld für heute und dein Budget bleiben gleich.
+</de-DE>
+<fr-FR>
+Tu as repéré quelque chose pour le Black Friday ?
+• Nouveau : Mon objectif. Colle le lien de ce que tu veux (Amazon, Mercado Libre…), la photo et le prix se remplissent.
+• À la clôture de chaque cycle, mets ce qui reste dans ton objectif : l’argent sera prêt pour les promos.
+• Tu l’as acheté ? Utilise « Acheté avec mon objectif » : ton argent du jour et ton budget ne changent pas.
+</fr-FR>
+```
+
 ## What this release contains
 
 User-facing, and in the notes:
