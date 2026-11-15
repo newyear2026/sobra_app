@@ -63,6 +63,11 @@ dependencies:
   # AdMob rewarded and native ads. Debug/profile use Google's sample units;
   # release builds show no ads unless they explicitly enable live ads.
   google_mobile_ads: ^9.1.0
+  # AdMob mediation adapters. Both bundle their network SDK and need no
+  # Android code; consent reaches them through the UMP/TCF signals.
+  # Unity serves rewarded only here (its Flutter adapter has no native).
+  gma_mediation_liftoffmonetize: ^1.5.7
+  gma_mediation_unity: ^1.12.0
   in_app_update: ^4.2.5
   url_launcher: ^6.3.2
   # User-visible shopping pages for importing a product into a savings goal.

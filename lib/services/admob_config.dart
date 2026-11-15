@@ -42,9 +42,9 @@ abstract final class AdMobConfig {
 
   /// This set of identifiers is Android-only. iOS stays ad-free until its
   /// own AdMob app, units, and ATT copy exist. Release builds serve ads
-  /// unless live ads are explicitly disabled. Mediation and AdSense are
-  /// out of scope: AdSense is a website product, and a second network is
-  /// not worth the fill until impressions are in the thousands per day.
+  /// unless live ads are explicitly disabled. Liftoff Monetize and Unity Ads
+  /// fill through AdMob mediation (bidding); their adapters come in through
+  /// pubspec and need no code here. AdSense stays out: it is a web product.
   static bool get isSupported =>
       !kIsWeb &&
       defaultTargetPlatform == TargetPlatform.android &&
