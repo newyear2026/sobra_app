@@ -117,6 +117,13 @@ Future<Widget> _initializeApp(
           placement: NativeAdPlacement.budget,
           graceDays: AdMobConfig.nativeGraceDays,
         );
+  final homeNativeAds = adConsent == null
+      ? null
+      : NativeAds(
+          store: store,
+          placement: NativeAdPlacement.home,
+          graceDays: AdMobConfig.nativeGraceDays,
+        );
   final ads = RewardedAds(
     port: adConsent == null
         ? const UnavailableRewardedAdPort()
@@ -127,6 +134,7 @@ Future<Widget> _initializeApp(
     adConsent.addListener(() {
       nativeAds!.setSdkReady(adConsent.canRequestAds);
       budgetNativeAds!.setSdkReady(adConsent.canRequestAds);
+      homeNativeAds!.setSdkReady(adConsent.canRequestAds);
       // CollectionScreen prepares rewarded ads when they are actually needed.
       // Loading another WebView here competes with the first screen and the
       // exit-ad preload, especially on memory-constrained Android devices.
@@ -140,6 +148,7 @@ Future<Widget> _initializeApp(
     adConsent: adConsent,
     nativeAds: nativeAds,
     budgetNativeAds: budgetNativeAds,
+    homeNativeAds: homeNativeAds,
     updates: updates,
     reviews: reviews,
     announcements: announcements,
@@ -179,6 +188,7 @@ class SobraApp extends StatefulWidget {
     this.adConsent,
     this.nativeAds,
     this.budgetNativeAds,
+    this.homeNativeAds,
     this.updates,
     this.reviews,
     this.announcements,
@@ -199,6 +209,7 @@ class SobraApp extends StatefulWidget {
   final AdMobConsentController? adConsent;
   final NativeAds? nativeAds;
   final NativeAds? budgetNativeAds;
+  final NativeAds? homeNativeAds;
 
   /// Null in a harness that pumps the app without one. The shell then never
   /// offers an update and never draws the banner, which is the same app a
@@ -364,6 +375,10 @@ class _SobraAppState extends State<SobraApp> with WidgetsBindingObserver {
     final budgetNativeAds = widget.budgetNativeAds;
     if (budgetNativeAds != null) {
       wrapped = BudgetNativeAdScope(ads: budgetNativeAds, child: wrapped);
+    }
+    final homeNativeAds = widget.homeNativeAds;
+    if (homeNativeAds != null) {
+      wrapped = HomeNativeAdScope(ads: homeNativeAds, child: wrapped);
     }
     if (adConsent != null) {
       wrapped = AdMobConsentScope(consent: adConsent, child: wrapped);

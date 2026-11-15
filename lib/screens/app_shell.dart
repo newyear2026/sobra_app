@@ -95,6 +95,7 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   AppTab _selected = AppTab.home;
   SobraStore? _store;
+  NativeAds? _homeAds;
   AppUpdates? _updates;
   ReleaseAnnouncements? _announcements;
   bool _xpNoticeScheduled = false;
@@ -142,6 +143,24 @@ class _AppShellState extends State<AppShell> {
     if (!identical(_store, nextStore)) {
       _store?.removeListener(_onStoreChanged);
       _store = nextStore..addListener(_onStoreChanged);
+    }
+    // Inicio is the tab the shell opens on, so nothing ever transitions into
+    // it and [_noteTabTransition] would never open its first visit. Every
+    // other slot's tab is one the user has to arrive at.
+    //
+    // On the next frame rather than here: [NativeAds.startVisit] notifies,
+    // and its scope is an InheritedNotifier that is mid-build at this point,
+    // so notifying now marks an element dirty while it is building.
+    final nextHomeAds = HomeNativeAdScope.maybeOf(context);
+    if (!identical(_homeAds, nextHomeAds)) {
+      _homeAds = nextHomeAds;
+      if (nextHomeAds != null && _selected == AppTab.home) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || _selected != AppTab.home) return;
+          if (!identical(_homeAds, nextHomeAds)) return;
+          nextHomeAds.startVisit();
+        });
+      }
     }
     final nextUpdates = AppUpdateScope.maybeOf(context);
     if (!identical(_updates, nextUpdates)) {
@@ -751,6 +770,7 @@ class _AppShellState extends State<AppShell> {
   }
 
   void _noteTabTransition(AppTab next) {
+    _noteVisit(HomeNativeAdScope.maybeOf(context), AppTab.home, next);
     _noteVisit(NativeAdScope.maybeOf(context), AppTab.movements, next);
     _noteVisit(BudgetNativeAdScope.maybeOf(context), AppTab.budget, next);
   }

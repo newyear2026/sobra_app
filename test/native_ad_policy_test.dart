@@ -242,9 +242,11 @@ void main() {
         jsonDecode(preferences.getString('sobra_state_v2')!)
             as Map<String, dynamic>;
     expect(written.containsKey('lastNativeAdImpressionAt'), isFalse);
+    // Every slot the build knows, so adding one does not quietly leave it
+    // out of the legacy copy and let it serve inside the old gap.
     expect(
       (written['nativeAdImpressionsAt'] as Map).keys,
-      unorderedEquals(['ledger', 'budget', 'exit']),
+      unorderedEquals(NativeAdSlot.values.map((slot) => slot.name)),
     );
   });
 

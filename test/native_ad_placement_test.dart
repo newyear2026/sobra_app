@@ -8,6 +8,8 @@ import 'package:sobra_app/models/pay_schedule.dart';
 import 'package:sobra_app/services/native_ad_service.dart';
 import 'package:sobra_app/state/sobra_store.dart';
 import 'package:sobra_app/theme/app_theme.dart';
+import 'package:sobra_app/widgets/gamification_ui.dart';
+import 'package:sobra_app/widgets/savings_goal_card.dart';
 import 'package:sobra_app/widgets/sobra_native_ad.dart';
 
 import 'support/localizations.dart';
@@ -109,7 +111,89 @@ Future<SobraStore> _storeWithExpenses(int count) async {
   return store;
 }
 
+Future<void> _pumpHome(WidgetTester tester, SobraStore store, NativeAds ads) async {
+  await tester.pumpWidget(SobraApp(store: store, homeNativeAds: ads));
+  // Two frames: Inicio's first visit opens in a post-frame callback, because
+  // notifying from didChangeDependencies would mark the scope dirty mid-build.
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 100));
+}
+
 void main() {
+  testWidgets('Inicio opens its own visit without a tab change', (
+    tester,
+  ) async {
+    useSpanishDevice(tester);
+    tester.view.physicalSize = const Size(520, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final store = await _storeWithExpenses(3);
+    final ads = NativeAds(
+      store: store,
+      placement: NativeAdPlacement.home,
+      graceDays: 0,
+    )..setSdkReady(true);
+
+    // Nothing is tapped: Inicio is the tab the shell opens on, so no
+    // transition into it ever happens.
+    await _pumpHome(tester, store, ads);
+
+    expect(ads.shouldPlace, isTrue);
+    expect(find.byType(SobraNativeAd), findsOneWidget);
+  });
+
+  testWidgets('Inicio carries no slot before the first movement', (
+    tester,
+  ) async {
+    useSpanishDevice(tester);
+    tester.view.physicalSize = const Size(520, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final store = await _storeWithExpenses(0);
+    final ads = NativeAds(
+      store: store,
+      placement: NativeAdPlacement.home,
+      graceDays: 0,
+    )..setSdkReady(true);
+
+    await _pumpHome(tester, store, ads);
+
+    // The gate is open; the screen still declines. Inicio is what a new
+    // install opens on and the grace is zero, so an ad here would be the
+    // first thing the app ever showed.
+    expect(ads.shouldPlace, isTrue);
+    expect(find.byType(SobraNativeAd), findsNothing);
+  });
+
+  testWidgets('the Inicio slot sits between the goals and the level strip', (
+    tester,
+  ) async {
+    useSpanishDevice(tester);
+    tester.view.physicalSize = const Size(520, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final store = await _storeWithExpenses(3);
+    final ads = NativeAds(
+      store: store,
+      placement: NativeAdPlacement.home,
+      graceDays: 0,
+    )..setSdkReady(true);
+
+    await _pumpHome(tester, store, ads);
+
+    final savings = tester.getRect(find.byType(SavingsGoalCard));
+    final slot = tester.getRect(find.byType(SobraNativeAd));
+    final level = tester.getRect(find.byType(LevelStrip));
+    expect(slot.top, greaterThanOrEqualTo(savings.bottom));
+    expect(slot.bottom, lessThanOrEqualTo(level.top));
+  });
+
   testWidgets('an empty ledger has no native slot', (tester) async {
     useSpanishDevice(tester);
     tester.view.physicalSize = const Size(520, 1600);

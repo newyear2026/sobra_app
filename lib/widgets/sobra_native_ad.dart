@@ -63,6 +63,7 @@ class _SobraNativeAdState extends State<SobraNativeAd> {
     late final NativeAd ad;
     ad = NativeAd(
       adUnitId: switch (widget.controller.placement) {
+        NativeAdPlacement.home => AdMobConfig.homeNativeAdUnitId,
         NativeAdPlacement.ledger => AdMobConfig.nativeAdUnitId,
         NativeAdPlacement.budget => AdMobConfig.budgetNativeAdUnitId,
       },

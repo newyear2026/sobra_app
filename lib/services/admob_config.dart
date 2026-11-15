@@ -13,6 +13,12 @@ abstract final class AdMobConfig {
   /// native_budget. Until that unit exists in the AdMob console this is the
   /// ledger's unit, so the tab still serves; replace it to report apart.
   static const _androidBudgetNativeProduction = _androidNativeProduction;
+
+  /// native_home. Same stopgap as the budget's: the ledger's unit serves the
+  /// slot until the console has one of its own. Inicio is the default tab and
+  /// will carry the most impressions of the three, so this is the first one
+  /// worth splitting out — until then its numbers land under native_ledger.
+  static const _androidHomeNativeProduction = _androidNativeProduction;
   static const _androidExitNativeProduction =
       'ca-app-pub-2706404530136726/3965250332';
   static const _androidRewardedProduction =
@@ -59,6 +65,15 @@ abstract final class AdMobConfig {
       ? const String.fromEnvironment(
           'SOBRA_BUDGET_NATIVE_AD_UNIT_ID',
           defaultValue: _androidBudgetNativeProduction,
+        )
+      : _androidNativeTest;
+
+  /// Inicio's slot. SOBRA_HOME_NATIVE_AD_UNIT_ID overrides it for a release
+  /// build made before the constant above is replaced.
+  static String get homeNativeAdUnitId => kReleaseMode
+      ? const String.fromEnvironment(
+          'SOBRA_HOME_NATIVE_AD_UNIT_ID',
+          defaultValue: _androidHomeNativeProduction,
         )
       : _androidNativeTest;
 

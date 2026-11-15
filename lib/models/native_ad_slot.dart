@@ -12,6 +12,9 @@ const nativeAdGap = Duration(minutes: 3);
 /// The names are persisted as keys of `nativeAdImpressionsAt`; renaming one
 /// forgets that slot's last impression.
 enum NativeAdSlot {
+  /// Inicio, between the savings goal and the level strip.
+  home,
+
   /// Movimientos, under the third row.
   ledger,
 

@@ -9,6 +9,9 @@ import '../state/sobra_store.dart';
 /// console reports them apart, its own visits, and its own gap between
 /// impressions, kept in the store under its [slot].
 enum NativeAdPlacement {
+  /// Inicio, between the savings goal and the level strip.
+  home(NativeAdSlot.home),
+
   /// Movimientos, under the third row.
   ledger(NativeAdSlot.ledger),
 
@@ -117,6 +120,18 @@ class NativeAdScope extends InheritedNotifier<NativeAds> {
 
   static NativeAds? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<NativeAdScope>()?.notifier;
+}
+
+/// The Inicio slot. A separate type for the same reason as the budget's.
+class HomeNativeAdScope extends InheritedNotifier<NativeAds> {
+  const HomeNativeAdScope({
+    super.key,
+    required NativeAds ads,
+    required super.child,
+  }) : super(notifier: ads);
+
+  static NativeAds? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<HomeNativeAdScope>()?.notifier;
 }
 
 /// The Presupuesto slot. A separate type so each tab finds its own
