@@ -73,6 +73,44 @@ class AdMobConsentController extends ChangeNotifier {
     return succeeded;
   }
 
+  /// Opens Google's Ad Inspector over the app.
+  ///
+  /// The SDK only opens it on a registered test device (AdMob console →
+  /// Settings → Test devices, or [AdMobConfig.androidTestDeviceIds]); every
+  /// other phone gets an error back and nothing is shown. That is what lets
+  /// the entry to it sit in a release build: it is how the mediation
+  /// sources (Liftoff, Unity) are checked against the live ad units, which
+  /// a debug build never requests.
+  ///
+  /// Returns null once the inspector has been closed, or why it could not
+  /// open.
+  Future<String?> openAdInspector() async {
+    if (!AdMobConfig.isSupported) return 'Ads are not supported here';
+    if (!canRequestAds) return 'The ads SDK has not started';
+    final closed = Completer<String?>();
+    MobileAds.instance.openAdInspector((error) {
+      if (closed.isCompleted) return;
+      closed.complete(
+        error == null ? null : '${error.code ?? '?'}: ${error.message ?? ''}',
+      );
+    });
+    final result = await closed.future;
+    if (result != null) debugPrint('Ad Inspector unavailable: $result');
+    return result;
+  }
+
+  /// One line per mediation adapter, readable with
+  /// `adb logcat | grep "Ad adapter"` — Unity and Liftoff should say ready.
+  void _logAdapters(InitializationStatus status) {
+    for (final MapEntry(key: name, value: adapter)
+        in status.adapterStatuses.entries) {
+      debugPrint(
+        'Ad adapter $name: ${adapter.state.name} '
+        '(${adapter.latency.toStringAsFixed(2)}s) ${adapter.description}',
+      );
+    }
+  }
+
   Future<void> _refreshAccess() async {
     if (!AdMobConfig.isSupported) return;
     try {
@@ -86,8 +124,9 @@ class AdMobConsentController extends ChangeNotifier {
         await MobileAds.instance.updateRequestConfiguration(
           RequestConfiguration(testDeviceIds: AdMobConfig.androidTestDeviceIds),
         );
-        await MobileAds.instance.initialize();
+        final status = await MobileAds.instance.initialize();
         _sdkInitialized = true;
+        _logAdapters(status);
       }
       notifyListeners();
     } on Object catch (error) {

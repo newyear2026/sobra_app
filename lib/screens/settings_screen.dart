@@ -195,6 +195,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       );
   }
 
+  Future<void> _openAdInspector(AdMobConsentController consent) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final error = await consent.openAdInspector();
+    if (error == null || !mounted) return;
+    // Untranslated on purpose: only someone testing ads ever gets here.
+    messenger.showSnackBar(SnackBar(content: Text('Ad Inspector: $error')));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -553,11 +561,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           // No destination, so no chevron: this row is the answer, not a way
           // to one. It exists so a support question has a number to quote.
-          _SettingsRow(
-            icon: Icons.info_outline,
-            iconColor: AppColors.slate,
-            label: l10n.settingsVersion,
-            value: _version?.displayLabel ?? l10n.settingsVersionUnknown,
+          //
+          // A long press opens Google's Ad Inspector. Nothing on the row says
+          // so: it is for checking mediation on a registered test device,
+          // and the SDK refuses it on every other phone.
+          GestureDetector(
+            onLongPress: adConsent == null
+                ? null
+                : () => _openAdInspector(adConsent),
+            child: _SettingsRow(
+              icon: Icons.info_outline,
+              iconColor: AppColors.slate,
+              label: l10n.settingsVersion,
+              value: _version?.displayLabel ?? l10n.settingsVersionUnknown,
+            ),
           ),
           // Its own section: a design gallery is not data, and sitting beside
           // the backup row made it look like one.
