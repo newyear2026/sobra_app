@@ -2218,7 +2218,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onboardingFirstQuests => 'Suas primeiras missões';
 
   @override
-  String get onboardingWaitingAtHome => 'Te esperando em casa';
+  String get onboardingWaitingInActivity => 'Te esperando no Extrato';
 
   @override
   String get onboardingGoHome => 'Ir para o Início';

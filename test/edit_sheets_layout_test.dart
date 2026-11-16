@@ -190,6 +190,13 @@ void main() {
         // The cash count's expense is the newest row.
         await tester.drag(find.byType(ListView).first, const Offset(0, 3000));
         await tester.pump();
+        // Back at the top, the cash line and the chart fill this phone, so
+        // the list has not built a single row yet. Nudge it until one is.
+        for (var i = 0; i < 10; i++) {
+          if (find.byType(MovementRow).evaluate().isNotEmpty) break;
+          await tester.drag(find.byType(ListView).first, const Offset(0, -120));
+          await tester.pump();
+        }
         await openSheet(tester, find.byType(MovementRow).first);
 
         await tester.drag(find.byType(ListView).first, const Offset(0, 3000));

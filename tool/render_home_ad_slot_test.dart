@@ -25,7 +25,8 @@ import 'package:sobra_app/widgets/transaction_row.dart';
 /// NOT a live SDK impression: the card carries Google's own small-template
 /// reference image in the real, measured frame.
 const _directory = 'design/ads/home-slot';
-const _reference = 'design/ads/exit-popup-implemented/google-small-reference.png';
+const _reference =
+    'design/ads/exit-popup-implemented/google-small-reference.png';
 
 /// The phone this is measured on, matching the exit-dialog captures.
 const _viewport = Size(390, 844);
@@ -165,7 +166,9 @@ Future<void> _write(WidgetTester tester, GlobalKey key, String name) async {
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 2);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    await File('$_directory/$name.png').writeAsBytes(data!.buffer.asUint8List());
+    await File(
+      '$_directory/$name.png',
+    ).writeAsBytes(data!.buffer.asUint8List());
     image.dispose();
   });
 }
@@ -234,8 +237,10 @@ void main() {
           .position;
       final visible = position.viewportDimension;
       // ignore: avoid_print
-      print('[$name] one ${_viewport.height.toStringAsFixed(0)}pt screen '
-          'shows ${visible.toStringAsFixed(1)}pt of the column');
+      print(
+        '[$name] one ${_viewport.height.toStringAsFixed(0)}pt screen '
+        'shows ${visible.toStringAsFixed(1)}pt of the column',
+      );
       if (withAd) {
         expect(slot, findsOneWidget, reason: 'AppShell must open the visit');
         await tester.dragUntilVisible(
@@ -245,8 +250,10 @@ void main() {
         );
         await tester.pumpAndSettle();
         // ignore: avoid_print
-        print('[$name] phone scrolled ${position.pixels.toStringAsFixed(0)}pt '
-            'to bring the slot fully on screen');
+        print(
+          '[$name] phone scrolled ${position.pixels.toStringAsFixed(0)}pt '
+          'to bring the slot fully on screen',
+        );
         await _write(tester, phone, 'phone-slot-on-screen');
       }
 
@@ -260,31 +267,33 @@ void main() {
       expect(rows, findsNWidgets(3));
       final total = tester.getRect(rows.last).bottom + _listBottomPadding;
       // ignore: avoid_print
-      print('[$name] column ${total.toStringAsFixed(1)}pt = '
-          '${(total / visible).toStringAsFixed(2)} screens');
+      print(
+        '[$name] column ${total.toStringAsFixed(1)}pt = '
+        '${(total / visible).toStringAsFixed(2)} screens',
+      );
       for (final (label, finder) in [
         ('savings card', inColumn(find.byType(SavingsGoalCard))),
         ('level strip', inColumn(find.byType(LevelStrip))),
-        (
-          countedCash ? 'cash card (counted)' : 'cash card (NEVER COUNTED)',
-          inColumn(find.text(countedCash ? '예상 현금' : '현금 미설정')),
-        ),
         ('last row', rows.last),
       ]) {
         final rect = tester.getRect(finder.first);
         // ignore: avoid_print
-        print('[$name]   $label top ${rect.top.toStringAsFixed(0)}pt '
-            '(${(rect.top / visible).toStringAsFixed(2)} screens)');
+        print(
+          '[$name]   $label top ${rect.top.toStringAsFixed(0)}pt '
+          '(${(rect.top / visible).toStringAsFixed(2)} screens)',
+        );
       }
       if (withAd) {
         expect(slot, findsOneWidget);
         final frame = tester.getRect(slot);
         expect(frame.height, 124);
         // ignore: avoid_print
-        print('[$name]   >> AD SLOT top ${frame.top.toStringAsFixed(0)}pt '
-            '(${(frame.top / visible).toStringAsFixed(2)} screens), '
-            '${(visible - frame.top).toStringAsFixed(0)}pt of it already '
-            'on the first screen');
+        print(
+          '[$name]   >> AD SLOT top ${frame.top.toStringAsFixed(0)}pt '
+          '(${(frame.top / visible).toStringAsFixed(2)} screens), '
+          '${(visible - frame.top).toStringAsFixed(0)}pt of it already '
+          'on the first screen',
+        );
       }
 
       // Pass three: the whole column in one image, ruled by what one screen
@@ -292,7 +301,10 @@ void main() {
       tester.view.physicalSize = Size(_viewport.width, total.ceilToDouble());
       final capture = GlobalKey();
       await tester.pumpWidget(
-        RepaintBoundary(key: capture, child: tree(rulerStep: visible)),
+        RepaintBoundary(
+          key: capture,
+          child: tree(rulerStep: visible),
+        ),
       );
       await _settle(tester);
       expect(tester.takeException(), isNull);

@@ -3766,11 +3766,11 @@ abstract class AppLocalizations {
   /// **'Tus primeras misiones'**
   String get onboardingFirstQuests;
 
-  /// No description provided for @onboardingWaitingAtHome.
+  /// No description provided for @onboardingWaitingInActivity.
   ///
   /// In es, this message translates to:
-  /// **'Te espera en casa'**
-  String get onboardingWaitingAtHome;
+  /// **'Te espera en Movimientos'**
+  String get onboardingWaitingInActivity;
 
   /// No description provided for @onboardingGoHome.
   ///

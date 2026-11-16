@@ -685,7 +685,7 @@
   "onboardingCashIsBaseline": "이건 첫 집계예요. 수입이 아니에요.",
   "onboardingSettledIn": "비가 그쳤다. {name}가 네 옆에 자리를 잡았다.",
   "onboardingFirstQuests": "오늘의 퀘스트",
-  "onboardingWaitingAtHome": "집에서 기다리는 것",
+  "onboardingWaitingInActivity": "내역에서 기다리는 것",
   "onboardingGoHome": "홈으로",
   "onboardingPlanReady": "계획이 준비됐어요",
   "onboardingCanSpendToday": "오늘 쓸 수 있는 돈",

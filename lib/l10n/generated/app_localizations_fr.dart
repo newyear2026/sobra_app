@@ -2223,7 +2223,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingFirstQuests => 'Tes premières quêtes';
 
   @override
-  String get onboardingWaitingAtHome => 'T’attend à la maison';
+  String get onboardingWaitingInActivity => 'T’attend dans Activité';
 
   @override
   String get onboardingGoHome => 'Aller à l’Accueil';

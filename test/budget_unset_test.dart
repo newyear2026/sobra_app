@@ -364,6 +364,7 @@ void main() {
 
       await tap('Ir a Inicio');
       await tap('Aún no he gastado');
+      await tap('Movim.');
       expect(find.text('Efectivo sin configurar'), findsOneWidget);
     });
   });

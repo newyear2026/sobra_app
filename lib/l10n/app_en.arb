@@ -676,7 +676,7 @@
   "onboardingCashIsBaseline": "This will be your first count, not income.",
   "onboardingSettledIn": "The rain stopped. {name} settled in beside you.",
   "onboardingFirstQuests": "Your first quests",
-  "onboardingWaitingAtHome": "Waiting for you at home",
+  "onboardingWaitingInActivity": "Waiting for you in Activity",
   "onboardingGoHome": "Go to Home",
   "onboardingPlanReady": "Your plan is ready",
   "onboardingCanSpendToday": "You can spend today",

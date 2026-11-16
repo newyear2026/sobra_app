@@ -112,8 +112,14 @@ void main() {
     // the level celebration. Its dismissal is durable and does not expose
     // a backlog of older completed cycles.
     expect(find.byType(SettlementScreen), findsNothing);
-    expect(find.byKey(const ValueKey('goal-allocation-dialog')), findsOneWidget);
-    expect(find.byKey(const ValueKey('goal-allocation-create')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('goal-allocation-dialog')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('goal-allocation-create')),
+      findsOneWidget,
+    );
     expect(store.pendingSavingsGoalCycle, isNull);
     await tester.tap(find.byKey(const ValueKey('goal-allocation-later')));
     await tester.pumpAndSettle();
@@ -178,6 +184,8 @@ void main() {
     await tester.pumpWidget(SobraApp(store: store));
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('Movim.'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Efectivo estimado'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, '2000');

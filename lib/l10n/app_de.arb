@@ -646,7 +646,7 @@
   "onboardingCashIsBaseline": "Das wird dein erster Kassensturz, keine Einnahme.",
   "onboardingSettledIn": "Der Regen hörte auf. {name} machte es sich neben dir gemütlich.",
   "onboardingFirstQuests": "Deine ersten Quests",
-  "onboardingWaitingAtHome": "Wartet zu Hause auf dich",
+  "onboardingWaitingInActivity": "Wartet im Verlauf auf dich",
   "onboardingGoHome": "Zum Start",
   "onboardingPlanReady": "Dein Plan steht",
   "onboardingCanSpendToday": "Heute kannst du ausgeben",

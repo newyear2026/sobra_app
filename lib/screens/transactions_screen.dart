@@ -17,6 +17,7 @@ import '../widgets/pixel_ui.dart';
 import '../widgets/receipt_field.dart';
 import '../widgets/sobra_native_ad.dart';
 import '../widgets/transaction_row.dart';
+import 'cash_count_screen.dart';
 
 enum _LedgerKind { expense, income }
 
@@ -260,7 +261,9 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
             title: l10n.transactionsTitle,
             trailing: const LedgerExportButton(),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
+          _CashLine(store: store),
+          const SizedBox(height: 16),
           PixelSegmented<_LedgerKind>(
             segments: [
               PixelSegment(
@@ -899,6 +902,80 @@ class _DailyChartCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The way into the cash count, one line above the ledger.
+///
+/// It used to be a full card on Inicio, which left that screen with too
+/// many boxes stacked under the room. Cash is something read alongside the
+/// movements that change it, so the ledger is where it lives now: above the
+/// expense/income switch, because it belongs to neither side.
+class _CashLine extends StatelessWidget {
+  const _CashLine({required this.store});
+
+  final SobraStore store;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return PixelCard(
+      elevation: PixelElevation.none,
+      color: AppColors.cashSoft,
+      borderColor: AppColors.cashInk,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => const CashCountScreen())),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.account_balance_wallet,
+            color: AppColors.cashInk,
+            size: 24,
+          ),
+          const SizedBox(width: 10),
+          // A Wrap rather than a row of two: with a long label (de, fr) at a
+          // large text size the figure would squeeze the label to a column
+          // one letter wide. Here the figure drops under it instead.
+          Expanded(
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 10,
+              children: [
+                Text(
+                  store.hasCashBaseline
+                      ? l10n.homeCashEstimated
+                      : l10n.homeCashUnset,
+                  style: pixelText(
+                    size: 14,
+                    bold: true,
+                    color: AppColors.cashInk,
+                  ),
+                ),
+                if (store.hasCashBaseline)
+                  Text(
+                    // Without the code, like every figure in the ledger.
+                    formatMoney(
+                      store.currency,
+                      store.expectedCashCentavos,
+                      showCode: false,
+                    ),
+                    style: pixelText(
+                      size: 16,
+                      bold: true,
+                      color: AppColors.cashInk,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 4),
+          const Icon(Icons.chevron_right, color: AppColors.cashInk),
+        ],
+      ),
     );
   }
 }

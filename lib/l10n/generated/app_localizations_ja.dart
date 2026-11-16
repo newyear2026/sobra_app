@@ -2122,7 +2122,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingFirstQuests => '最初のクエスト';
 
   @override
-  String get onboardingWaitingAtHome => '家で待っています';
+  String get onboardingWaitingInActivity => '履歴で待っています';
 
   @override
   String get onboardingGoHome => 'ホームへ';

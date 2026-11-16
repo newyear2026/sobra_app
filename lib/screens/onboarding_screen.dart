@@ -1121,7 +1121,7 @@ class _ReadyPage extends StatelessWidget {
           const SizedBox(height: 4),
           // The biggest single reward in the app, and it is deliberately not
           // collectable here: the award is gated on onboarding being over.
-          _WaitingAtHome(l10n: l10n),
+          _WaitingInActivity(l10n: l10n),
         ],
       ),
     );
@@ -1214,8 +1214,8 @@ class _QuestRow extends StatelessWidget {
   );
 }
 
-class _WaitingAtHome extends StatelessWidget {
-  const _WaitingAtHome({required this.l10n});
+class _WaitingInActivity extends StatelessWidget {
+  const _WaitingInActivity({required this.l10n});
   final AppLocalizations l10n;
 
   @override
@@ -1231,7 +1231,7 @@ class _WaitingAtHome extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                l10n.onboardingWaitingAtHome,
+                l10n.onboardingWaitingInActivity,
                 style: pixelText(
                   size: 11,
                   bold: true,

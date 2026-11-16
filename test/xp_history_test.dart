@@ -141,6 +141,9 @@ void main() {
     await store.completeOnboarding();
 
     await tester.pumpWidget(SobraApp(store: store));
+    await tester.tap(find.text('Movim.'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
     await tester.tap(find.text('Efectivo estimado'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 350));

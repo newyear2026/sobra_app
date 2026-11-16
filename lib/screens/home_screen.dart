@@ -22,7 +22,6 @@ import '../widgets/savings_goal_card.dart';
 import '../widgets/sobra_native_ad.dart';
 import '../widgets/transaction_row.dart';
 import 'app_shell.dart';
-import 'cash_count_screen.dart';
 import 'collection_screen.dart';
 import 'daily_mission_screen.dart';
 import 'first_expense_screen.dart';
@@ -292,7 +291,7 @@ class HomeScreen extends StatelessWidget {
                 // the room, the savings card — stays above it, and a section
                 // boundary keeps a card-shaped ad from reading as one of the
                 // app's own cards. The foot of the screen was the other
-                // candidate: it sits past the cash card and the recent rows,
+                // candidate: it sits past the cycle bar and the recent rows,
                 // roughly three screens down, far enough that most sessions
                 // would never render it, and an ad nobody sees earns nothing.
                 //
@@ -300,14 +299,15 @@ class HomeScreen extends StatelessWidget {
                 // install opens on, and [AdMobConfig.nativeGraceDays] is zero,
                 // so without this the very first thing the app ever shows
                 // would have an ad in it.
-                if (homeAds != null && homeAds.shouldPlace && recent.isNotEmpty)
-                  ...[
-                    const SizedBox(height: 18),
-                    SobraNativeAd(
-                      key: ValueKey('home-native-ad-${homeAds.visitId}'),
-                      controller: homeAds,
-                    ),
-                  ],
+                if (homeAds != null &&
+                    homeAds.shouldPlace &&
+                    recent.isNotEmpty) ...[
+                  const SizedBox(height: 18),
+                  SobraNativeAd(
+                    key: ValueKey('home-native-ad-${homeAds.visitId}'),
+                    controller: homeAds,
+                  ),
+                ],
                 const SizedBox(height: 18),
                 LevelStrip(
                   level: xp.level,
@@ -420,81 +420,6 @@ class HomeScreen extends StatelessWidget {
                       showCode: false,
                     ),
                   ),
-                const SizedBox(height: 18),
-                PixelCard(
-                  // The one card on the screen that leads somewhere else, so
-                  // it takes the single hero depth step.
-                  elevation: PixelElevation.hero,
-                  color: AppColors.cashSoft,
-                  borderColor: AppColors.cashInk,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const CashCountScreen(),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.account_balance_wallet,
-                        color: AppColors.cashInk,
-                        size: 34,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              store.hasCashBaseline
-                                  ? l10n.homeCashEstimated
-                                  : l10n.homeCashUnset,
-                              style: pixelText(
-                                size: 13,
-                                bold: true,
-                                color: AppColors.cashInk,
-                              ),
-                            ),
-                            if (store.hasCashBaseline) ...[
-                              Text(
-                                formatMoney(
-                                  currency,
-                                  store.expectedCashCentavos,
-                                ),
-                                style: pixelText(
-                                  size: 23,
-                                  bold: true,
-                                  color: AppColors.cashInk,
-                                ),
-                              ),
-                              Text(
-                                l10n.homeLastCount(
-                                  formatMoney(
-                                    currency,
-                                    store.countedCashCentavos,
-                                    showCode: false,
-                                  ),
-                                ),
-                                style: pixelText(
-                                  size: 12,
-                                  color: AppColors.cashInk,
-                                ),
-                              ),
-                            ] else
-                              Text(
-                                l10n.homeFirstCountHint,
-                                style: pixelText(
-                                  size: 12,
-                                  color: AppColors.cashInk,
-                                  height: 1.45,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.chevron_right, color: AppColors.cashInk),
-                    ],
-                  ),
-                ),
                 const SizedBox(height: 18),
                 Row(
                   children: [

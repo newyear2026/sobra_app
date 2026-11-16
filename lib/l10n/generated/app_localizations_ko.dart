@@ -2122,7 +2122,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingFirstQuests => '오늘의 퀘스트';
 
   @override
-  String get onboardingWaitingAtHome => '집에서 기다리는 것';
+  String get onboardingWaitingInActivity => '내역에서 기다리는 것';
 
   @override
   String get onboardingGoHome => '홈으로';

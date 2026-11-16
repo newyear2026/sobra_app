@@ -956,7 +956,7 @@
     "placeholders": { "name": { "type": "String" } }
   },
   "onboardingFirstQuests": "Tus primeras misiones",
-  "onboardingWaitingAtHome": "Te espera en casa",
+  "onboardingWaitingInActivity": "Te espera en Movimientos",
   "onboardingGoHome": "Ir a Inicio",
   "onboardingPlanReady": "Tu plan está listo",
   "onboardingCanSpendToday": "Hoy puedes gastar",
