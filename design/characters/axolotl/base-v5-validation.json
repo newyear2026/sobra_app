@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-17",
+  "generator": "built-in Image Gen",
+  "status": "user-approved-for-animation",
+  "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-91b1d99c-667e-43ae-8ac6-ea9b26ba9b33.png",
+  "master": "/Users/jaewook/dev_app/sobra_app/design/characters/axolotl/base-v5.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "bbox_alpha_gt_16": [
+    178,
+    62,
+    1097,
+    1184
+  ],
+  "transparent_fraction": 0.5555034098222212,
+  "sha256": "4be0ccf711b95c6b0112f5619d128eba71d355c003c9f2a41f48e323d5100aac",
+  "original_copy_verified": true,
+  "runtime_integrated": true,
+  "animations_created_for_this_revision": true,
+  "reference_images": [
+    "design/characters/michi/base-v2.png",
+    "design/characters/platypus/base-v2.png",
+    "design/characters/axolotl/base-v4.png"
+  ],
+  "review": "Visible pixel-stepped contours and tonal bands are closer to Michi than v4. No fur texture was added. Style similarity is a visual judgment, not an exact quantitative match."
+}

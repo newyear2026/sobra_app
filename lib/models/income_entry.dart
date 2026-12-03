@@ -1,6 +1,6 @@
 import 'expense_entry.dart';
 
-enum IncomeKind { salary, extra, cash, refund }
+enum IncomeKind { salary, extra, cash, refund, budgetTransfer }
 
 enum IncomeAllocation { cycle, savings }
 
@@ -24,6 +24,9 @@ class IncomeEntry {
   final PaymentMethod destination;
   final IncomeAllocation allocation;
   final String? cashReconciliationId;
+
+  /// An internal allocation, not new money in the wallet or income chart.
+  bool get isBudgetTransfer => kind == IncomeKind.budgetTransfer;
 
   /// Whether this income exists because a physical cash count came up long.
   ///

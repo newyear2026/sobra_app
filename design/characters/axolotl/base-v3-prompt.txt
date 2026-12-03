@@ -1,0 +1,26 @@
+Use case: style-transfer.
+Perform a substantial RENDERING-STYLE MATCH, not another light touch-up. The user wants this existing axolotl to look painted by the exact same artist as their existing Michi cat.
+
+INPUT IMAGES:
+IMAGE 1 = MICHI CAT, the sole authoritative STYLE reference. Study its rendering closely.
+IMAGE 2 = AXOLOTL V2, the EDIT TARGET and authoritative character identity / shape / palette reference.
+No other style reference. Output ONLY the axolotl, not the cat and not a comparison board.
+
+PRIMARY GOAL:
+Repaint the axolotl using Michi's detailed hand-painted pixel-art rendering: clustered, short angular color strokes, deliberately stepped transitions, dimensional sculpted planes, confidently dark navy-purple shadows, selective sharp contour, and rich midtone detail. The current axolotl is overly smooth, shiny and airbrushed; this must visibly change. This is NOT a request for more blur, more plastic sheen, 3D rendering, flat vector art or a simple outline filter.
+
+PRESERVE IDENTITY:
+Preserve the axolotl's current exact round facial geometry, head tilt, eye size/placement, golden amber irises with black pupils and white reflections, tiny nostrils, W-shaped smile, forehead markings and pink cheek locations. Preserve pink/coral skin colors and cream belly, teal collar, bevelled square gold tag. Retain the reduced gill proportions from v2 with exactly three gill stalks on each side. Retain the long slim upward-curving finned tail on viewer left, same seated body proportions, four limbs, same paws and composition. No cat ears, whiskers, fur, cat tail, extra limbs or accessories.
+
+RENDERING CHANGES ACROSS THE WHOLE CHARACTER, INCLUDING FACE:
+- Replace large smooth gradient surfaces with visibly articulated PIXEL-PAINTED COLOR CLUSTERS. Match the finely stepped contours and directional short color planes that give Michi its hand-painted depth.
+- The silhouette should remain readable and smooth-skinned amphibian in subject matter: give skin subtle angular painted shading planes, NOT actual hairs, fur tufts or noisy surface speckles.
+- Introduce the same range of light, midtone, and deep colored shadow as Michi, translated into warm pink midtones, cooler dusty rose/mauve half-shadows and dark plum occlusion. Preserve the overall pink identity; do not recolor blue or turn the body gray.
+- Model the head's volume with layered shaped shadow planes toward lower cheek and jaw, keeping the face landmarks, blush marks and expression fixed.
+- Articulate shoulders, inner forearms, belly sides and seated thighs with crisp overlapping painted shadow clusters; under collar and at limb intersections deepen colored occlusion.
+- Remove the glossy plastic-looking isolated white oval shine marks on shoulders and thighs. Replace their rendering with smaller matte pale-pink clustered highlights integrated into the form. Eye glints and gold/teal accessory highlights stay like Michi.
+- Use selective navy contour with locally varied thickness and pixels that relate to the shading inside, matching Michi. No uniform thick sticker stroke and no white halo.
+- The gill lobes and tail fin need richer layered coral/rose shading with tiny crisp paint clusters, not pillow-like smooth inflations.
+
+QUALITY AND COMPOSITION:
+A richly modeled, high quality illustrated pixel character matching IMAGE 1's actual drawing technique and edge/detail density, not generic cute pixel art. Keep existing image 2 framing and body size. One full-body isolated character, genuine RGBA transparent background, square master canvas approximately 1254x1254, comfortable transparent margins, no cropping, no room, no text, no pedestal, no cast shadow. Face remains recognizably the same axolotl, but its entire rendering now belongs beside Michi.

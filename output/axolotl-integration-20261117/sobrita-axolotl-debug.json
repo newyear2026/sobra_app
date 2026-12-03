@@ -1,0 +1,17 @@
+{
+  "apk": "output/axolotl-integration-20261117/sobrita-axolotl-debug.apk",
+  "entryPoint": "lib/main.dart",
+  "buildMode": "debug",
+  "platform": "android-arm64",
+  "qaRewardProviderIncluded": false,
+  "motionAssetsMatchSource": {
+    "activity-12.webp": true,
+    "idle-8.webp": true,
+    "positive-12.webp": true,
+    "processing-12.webp": true,
+    "success-12.webp": true,
+    "warning-8.webp": true
+  },
+  "bytes": 235044235,
+  "sha256": "4a8dcd4391ff1e1e8af903ad5cdbcabd76079eab8bbc1a437d4557ccb6802462"
+}

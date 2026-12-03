@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.sobra.app.sobra_app.MediationPrivacyTest" tests="7" failures="0" errors="0" skipped="0" time="0.551" timestamp="2026-11-17T18:24:31" hostname="localhost">
+  <properties>
+    <property name="device" value="Sobra_Fresh_Test(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="malformedChoiceRestrictsBothSdksAndReportsFailure" classname="com.sobra.app.sobra_app.MediationPrivacyTest" time="0.008" />
+  <testcase name="allowThenRefuseThenReadPersistedChoiceThenAllow" classname="com.sobra.app.sobra_app.MediationPrivacyTest" time="0.002" />
+  <testcase name="nonUsChoiceDoesNotWriteAnInventedPermission" classname="com.sobra.app.sobra_app.MediationPrivacyTest" time="0.001" />
+  <testcase name="a_mergedManifestPreventsSdkStartupAndAutomaticCollection" classname="com.sobra.app.sobra_app.MetaStartupPrivacyTest" time="0.001" />
+  <testcase name="b_pauseDoesNotStartMetaOrAllowAutomaticFlushes" classname="com.sobra.app.sobra_app.MetaStartupPrivacyTest" time="0.002" />
+  <testcase name="c_refusalDoesNotInitializeTheRealSdk" classname="com.sobra.app.sobra_app.MetaStartupPrivacyTest" time="0.001" />
+  <testcase name="z_refusalUpdatesTheInitializedSdkProcessingOptions" classname="com.sobra.app.sobra_app.MetaStartupPrivacyTest" time="0.031" />
+</testsuite>

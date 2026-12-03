@@ -1,0 +1,32 @@
+{
+  "status": "user-approved-for-animation",
+  "date": "2026-11-17",
+  "selected_master": "design/characters/axolotl/base-v5.png",
+  "sha256": "4be0ccf711b95c6b0112f5619d128eba71d355c003c9f2a41f48e323d5100aac",
+  "size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "selection_method": "User approved v5 style revision and requested animations using this version.",
+  "runtime_integrated": true,
+  "integration_scope": "Renderer, collection, rewarded-ad acquisition, character selection, persistence and Android widgets.",
+  "previous_selection": {
+    "status": "user-selected",
+    "date": "2026-11-17",
+    "displayed_option": 3,
+    "source": "design/characters/axolotl/concepts-2026-11-17/03-compact-companion.png",
+    "selected_master": "design/characters/axolotl/base-v4.png",
+    "sha256": "81f91eca8913dd8294a9701506e974bcc29856a1fab1c733bcf853bcba6a5e40",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "selection_method": "exact copy of selected concept; no regeneration",
+    "runtime_integrated": false
+  },
+  "unlock_method": "rewardedAd",
+  "rewarded_ad_target": 2,
+  "unlock_method_user_confirmed": true
+}

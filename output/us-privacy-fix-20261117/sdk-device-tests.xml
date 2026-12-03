@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.sobra.app.sobra_app.MediationPrivacyTest" tests="3" failures="0" errors="0" skipped="0" time="0.599" timestamp="2026-11-17T17:37:26" hostname="localhost">
+  <properties>
+    <property name="device" value="Sobra_Fresh_Test(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="malformedChoiceRestrictsBothSdksAndReportsFailure" classname="com.sobra.app.sobra_app.MediationPrivacyTest" time="0.015" />
+  <testcase name="allowThenRefuseThenReadPersistedChoiceThenAllow" classname="com.sobra.app.sobra_app.MediationPrivacyTest" time="0.003" />
+  <testcase name="nonUsChoiceDoesNotWriteAnInventedPermission" classname="com.sobra.app.sobra_app.MediationPrivacyTest" time="0.001" />
+</testsuite>

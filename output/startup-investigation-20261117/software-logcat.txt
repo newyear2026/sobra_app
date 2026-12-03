@@ -1,0 +1,63 @@
+--------- beginning of system
+11-17 15:38:58.960   660  1782 I ActivityManager: Force stopping com.sobra.app.sobra_app appid=10225 user=0: from pid 3542
+11-17 15:38:58.980   660  1782 I ActivityManager: Killing 3122:com.sobra.app.sobra_app/u0a225 (adj 905): stop com.sobra.app.sobra_app due to from pid 3542
+11-17 15:38:59.882   660  1663 W ActivityTaskManager: callingPackage for (uid=2000, pid=3580) has no WPC
+--------- beginning of main
+11-17 15:38:59.924  2880  2893 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:38:59.929  2880  2893 I EGL_emulation: Opening libGLESv2_emulation.so
+11-17 15:39:00.018  2880  3008 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:39:00.018  2880  3008 I EGL_emulation: Opening libGLESv2_emulation.so
+11-17 15:39:00.022   660  1663 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.sobra.app.sobra_app/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-17 15:39:00.193   660   713 W ActivityManager: Slow operation: 133ms so far, now at startProcess: done creating new process record
+11-17 15:39:00.193   660   713 W ActivityManager: Slow operation: 133ms so far, now at startProcess: stepping in to startProcess
+11-17 15:39:00.202   660   713 W ActivityManager: Slow operation: 142ms so far, now at startProcess: done starting proc!
+11-17 15:39:00.243   660   720 I ActivityManager: Start proc 3586:com.sobra.app.sobra_app/u0a225 for next-top-activity {com.sobra.app.sobra_app/com.sobra.app.sobra_app.MainActivity}
+11-17 15:39:00.243   660   720 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:39:00.682   660  1664 W ActivityManager: Slow operation: 52ms so far, now at attachApplicationLocked: immediately before bindApplication
+11-17 15:39:00.718   660  1664 W ActivityManager: Slow operation: 88ms so far, now at attachApplicationLocked: immediately after bindApplication
+11-17 15:39:00.719   660  1664 W ActivityManager: Slow operation: 89ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+11-17 15:39:00.724   660  1664 W ActivityManager: Slow operation: 94ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+11-17 15:39:01.003   660  1782 I ActivityManager: Process com.google.android.dialer (pid 1355) has died: cch+95 CEM 
+11-17 15:39:01.084   660   685 W ActivityManager: Slow operation: 55ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+11-17 15:39:01.084   660   685 W ActivityManager: Slow operation: 55ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+11-17 15:39:01.085   660  1710 I ActivityManager: Process com.android.keychain (pid 1752) has died: cch+85 CEM 
+11-17 15:39:01.115   927  1125 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+11-17 15:39:01.157   660   685 I ActivityManager: Process com.google.android.onetimeinitializer (pid 2253) has died: cch+85 CEM 
+11-17 15:39:01.179  3586  3629 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:39:01.179  3586  3629 I EGL_emulation: Opening libGLESv2_emulation.so
+11-17 15:39:01.223   660  1710 I ActivityManager: Process com.android.imsserviceentitlement (pid 2000) has died: cch+85 CEM 
+11-17 15:39:01.254   660  1972 I ActivityManager: Process com.android.localtransport (pid 2026) has died: cch+85 CEM 
+11-17 15:39:01.265   660  1087 I ActivityManager: Process com.android.dynsystem (pid 2442) has died: cch+75 CEM 
+11-17 15:39:01.285   660  1783 I ActivityManager: Process com.android.devicediagnostics (pid 2404) has died: cch+75 CEM 
+11-17 15:39:01.341   660  1710 I ActivityManager: Process com.android.camera2 (pid 2305) has died: cch+75 CEM 
+11-17 15:39:01.527  3586  3636 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+11-17 15:39:01.609   660  1710 I ActivityManager: Process com.google.android.apps.restore (pid 2125) has died: cch+75 CEM 
+11-17 15:39:01.631   927  1125 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+11-17 15:39:01.635   660  1944 I ActivityManager: Process com.android.shell (pid 2559) has died: cch+65 CEM 
+11-17 15:39:01.649   660  1944 I ActivityManager: Process com.android.managedprovisioning (pid 2477) has died: cch+65 CEM 
+11-17 15:39:01.758   660  1944 I ActivityManager: Process com.android.dynsystem:dynsystem (pid 2466) has died: cch+65 CEM 
+11-17 15:39:01.776  3586  3628 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 691 ms
+11-17 15:39:01.776   660  1972 I ActivityManager: Process com.google.android.deskclock (pid 1690) has died: cch+65 CEM 
+11-17 15:39:03.136  3586  3628 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 9 ms
+11-17 15:39:06.707  3586  3586 I Choreographer: Skipped 211 frames!  The application may be doing too much work on its main thread.
+11-17 15:39:06.710  3586  3628 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 3 ms
+11-17 15:39:06.975   660   719 I ActivityManager: Waited long enough for: ServiceRecord{1f87b35 u0 com.android.settings/.SettingsDumpService c:com.android.settings}
+11-17 15:39:07.338   660   710 I ActivityTaskManager: Displayed com.sobra.app.sobra_app/.MainActivity for user 0: +7s241ms
+11-17 15:39:07.338   660   710 I ActivityTaskManager: Fully drawn com.sobra.app.sobra_app/.MainActivity: +7s241ms
+11-17 15:39:10.366   660   720 W ActivityManager: Slow operation: 51ms so far, now at startProcess: done updating battery stats
+11-17 15:39:10.367   660   720 W ActivityManager: Slow operation: 52ms so far, now at startProcess: building log message
+11-17 15:39:10.367   660   720 I ActivityManager: Start proc 3713:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.sobra.app.sobra_app/org.chromium.content.app.SandboxedProcessService0:0}
+11-17 15:39:10.367   660   720 W ActivityManager: Slow operation: 52ms so far, now at startProcess: starting to update pids map
+11-17 15:39:10.368   660   720 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:39:10.368   660   720 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating pids map
+11-17 15:39:14.245  3586  3586 I flutter : Ad adapter com.google.android.gms.ads.MobileAds: ready (0.09s) 
+11-17 15:39:14.245  3586  3586 I flutter : Ad adapter com.google.ads.mediation.vungle.VungleMediationAdapter: ready (0.37s) 
+11-17 15:39:14.245  3586  3586 I flutter : Ad adapter com.google.ads.mediation.unity.UnityMediationAdapter: ready (2.62s) 
+11-17 15:39:15.232   660  1795 W ActivityManager: Slow operation: 51ms so far, now at startProcess: building log message
+11-17 15:39:15.232   660  1795 I ActivityManager: Start proc 3894:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.gms/org.chromium.content.app.SandboxedProcessService0:0}
+11-17 15:39:15.232   660  1795 W ActivityManager: Slow operation: 51ms so far, now at startProcess: starting to update pids map
+11-17 15:39:15.232   660  1795 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:39:15.232   660  1795 W ActivityManager: Slow operation: 51ms so far, now at startProcess: done updating pids map
+11-17 15:39:15.248   660   720 W ActivityManager: Slow operation: 67ms so far, now at startProcess: returned from zygote!
+11-17 15:39:15.490  1192  3929 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:39:15.494  1192  3929 I EGL_emulation: Opening libGLESv2_emulation.so

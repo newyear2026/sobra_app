@@ -1,0 +1,24 @@
+Use case: stylized-concept.
+Create ONE polished concept board for a single coherent collectible character + room background + decor pack for the Sobrita mobile budget companion. Korean-language art recommendation sheet, NOT an app redesign or working UI.
+
+Title (verbatim): "햇살 홈카페"
+Subtitle: "레서판다와 보내는 느긋한 오후"
+Target dimensions landscape 1536 x 1024. Warm ivory editorial canvas, dark navy readable type, muted terracotta and teal accents. No option numbers.
+
+Input images are visual STYLE REFERENCES ONLY: original Michi cat and capybara define the character family, room defines straight-on scene perspective, wooden table defines crisply edged game furniture style. Preserve the rich pixel-art illustration treatment, stepped outline edges, navy contour, soft clustered shading, expressive glossy eyes and small rounded bodies. This is a new RED PANDA, not a recolored cat or raccoon. Not plastic 3D, not vector, not photoreal.
+
+Layout: upper left large title and subtitle. Left 56% large room vignette. Right 44% large standalone character at top, SIX isolated matching props in a spacious two-by-three grid below, with short Korean labels. Assets in the scene and catalog must match. One coherent theme only, no alternative designs or unrelated animal characters. Simple divider line only, no boxes around every object. No phone frame, dashboard, charts, navigation, prices, fake buttons or watermark.
+
+Hero character: a small cheerful seated RED PANDA, russet red fur, cream eyebrows and muzzle, clearly red-panda face with small rounded triangular ears edged cream, dark chocolate legs and belly, large fluffy red-and-copper striped tail curled to the side. Teal collar with small square gold tag as family signature. Warm dark brown eyes. Match reference proportions. Label "레서판다". One large full-body pose; tiny relaxed closed-eye smiling expression can appear beside it.
+
+Room: ivory plaster with warm honey oak floor, a tall wood-framed arch window with linen side curtains, soft afternoon sun. A tiny HOME cafe corner, not a public restaurant or commercial kitchen. Leave open central floor so the red panda sits fully visible on the rug, approximately 23% of vignette height. Coffee equipment fits on a simple existing low wood cabinet. Place two decor pieces on wall or cabinet so scene feels lived-in without clutter. Keep all scene perspective consistent with references.
+
+Exactly SIX new main decor pieces with labels:
+"미니 커피머신" — compact cream espresso machine with a single teal cup.
+"빵 바구니" — small wicker basket holding two concha-style sweet buns, pale sugar shell patterns, no packaging.
+"커피잔 러그" — cream oval floor rug with a simple terracotta coffee-cup motif woven into its center.
+"빈티지 라디오" — small walnut and teal retro radio with one round tuning dial.
+"메모 보드" — modest cork wall board with two simple clipped leaf illustrations and one small receipt-like note, no dense writing.
+"낮은 스툴" — low round honey-wood stool with a sage green fabric seat.
+
+Keep the warm palette related to the original app, contrasting copper character against pale room. Objects must read at small mobile sizes, substantial silhouettes, avoid intricate tiny detail. One scene, one character, six props. No additional furniture product lineup. Concept preview only, not a production sprite sheet.

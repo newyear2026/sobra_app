@@ -1,0 +1,38 @@
+[
+  {
+    "run": 1,
+    "total_ms": 1498,
+    "status": "ok",
+    "wall_seconds": 1.54
+  },
+  {
+    "run": 2,
+    "total_ms": 1013,
+    "status": "ok",
+    "wall_seconds": 1.06
+  },
+  {
+    "run": 3,
+    "total_ms": 1089,
+    "status": "ok",
+    "wall_seconds": 1.13
+  },
+  {
+    "run": 4,
+    "total_ms": 1049,
+    "status": "ok",
+    "wall_seconds": 1.1
+  },
+  {
+    "run": 5,
+    "total_ms": 1225,
+    "status": "ok",
+    "wall_seconds": 1.27
+  },
+  {
+    "run": 6,
+    "total_ms": 969,
+    "status": "ok",
+    "wall_seconds": 1.02
+  }
+]

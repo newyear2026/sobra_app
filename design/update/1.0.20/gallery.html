@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobrita 1.0.20 · 7개 언어 업데이트 시안</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#202848;color:#fffdf7;font:15px/1.6 system-ui,sans-serif}main{max-width:1040px;margin:32px auto;padding:0 20px}h1{font-size:25px;margin:0}p{color:#d8edea;margin:8px 0 20px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}button{font:inherit;border:1px solid #6fa79f;background:transparent;color:inherit;padding:8px 16px;cursor:pointer}button[aria-pressed=true]{background:#d8edea;color:#0b6660}img{display:block;max-width:100%;width:840px;height:auto;margin:auto}a{color:#d8edea}footer{margin:20px 0}
+</style>
+<main><h1>Sobrita 1.0.20 업데이트 안내</h1><p>실제 앱 화면 코드로 렌더링한 2페이지 시안입니다. 앱에서 선택한 언어에 따라 제목·설명·그림 속 상품명이 바뀝니다.</p>
+<nav aria-label="시안 언어"></nav><img id="preview" src="preview-ko.png" alt="한국어 업데이트 안내 1·2페이지"><footer><a id="original" href="preview-ko.png">원본 이미지 열기</a> · <a href="README.md">구현 및 이미지 제작 기록</a></footer></main>
+<script>
+const languages={ko:'한국어',es:'Español',en:'English',pt:'Português',ja:'日本語',de:'Deutsch',fr:'Français'};
+for(const [code,name] of Object.entries(languages)){const b=document.createElement('button');b.textContent=name;b.lang=code;b.setAttribute('aria-pressed',String(code==='ko'));b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.getElementById('preview').src=`preview-${code}.png`;document.getElementById('preview').alt=`${name} 업데이트 안내 1·2페이지`;document.getElementById('original').href=`preview-${code}.png`;};document.querySelector('nav').append(b);}
+</script></html>

@@ -1,0 +1,3 @@
+--------- beginning of main
+11-17 15:47:26.083  3742  3742 I SobraStartupArt: startup_cat_motion load_ms=377.849126 draw_ms=27.721291 type=AnimatedVectorDrawable
+11-17 15:47:26.097  3742  3742 I SobraStartupArt: startup_cat_00 load_ms=4.898833 draw_ms=9.164125 type=BitmapDrawable

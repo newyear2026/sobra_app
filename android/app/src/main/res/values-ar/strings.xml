@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sobrita</string>
+    <string name="quick_entry_channel_name">التسجيل السريع</string>
+    <string name="quick_entry_channel_description">اختصارات لإضافة الدخل والمصروفات</string>
+    <string name="fixed_channel_name">الدفعات الثابتة</string>
+    <string name="fixed_channel_description">تذكيرات قبل استحقاق الإيجار والفواتير</string>
+    <string name="news_channel_name">الهدايا والأخبار</string>
+    <string name="news_channel_description">تذكيرات بالهدايا الموسمية قبل انتهاء مدّتها</string>
+    <string name="quick_entry_question">ماذا تريد أن تضيف؟</string>
+    <string name="quick_entry_income">دخل</string>
+    <string name="quick_entry_expense">مصروف</string>
+    <string name="widget_today_remaining">المتاح لك اليوم</string>
+    <string name="widget_today_remaining_short">المتبقي اليوم</string>
+    <string name="widget_open_app">فتح Sobrita</string>
+    <string name="widget_cycle_balance">رصيد الدورة</string>
+    <string name="widget_cycle_balance_short">الرصيد</string>
+    <string name="widget_cycle_progress">تقدّم الدورة</string>
+    <string name="widget_recent_movements">أحدث الحركات</string>
+    <string name="widget_register_expense">إضافة مصروف</string>
+    <string name="widget_compact_description">Sobrita: المبلغ المتبقي اليوم</string>
+    <string name="widget_summary_description">Sobrita: المبلغ المتبقي وتقدّم الدورة</string>
+    <string name="widget_cat_description">قطة Sobrita</string>
+    <string name="widget_poodle_description">كلب البودل في Sobrita</string>
+    <string name="widget_schnauzer_description">كلب الشناوتسر في Sobrita</string>
+    <string name="widget_guinea_pig_description">خنزير غينيا في Sobrita</string>
+    <string name="widget_axolotl_description">أكسولوتل في Sobrita</string>
+    <string name="widget_preview_days">٨ أيام</string>
+    <string name="widget_preview_register">+ إضافة مصروف</string>
+    <plurals name="widget_days">
+        <item quantity="zero">٠ يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <string name="daily_reminder_channel_name">التذكير المسائي</string>
+    <string name="daily_reminder_channel_description">يذكّرك رفيقك بالتسجيل الساعة الثامنة والنصف مساءً.</string>
+</resources>

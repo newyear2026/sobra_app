@@ -1,0 +1,6 @@
+gradle.projectsEvaluated {
+    def app = gradle.rootProject.findProject(':app')
+    if (app != null && app.extensions.findByName('android') != null) {
+        app.android.sourceSets.androidTest.java.srcDir('/private/tmp/sobra-unity-privacy/probe')
+    }
+}

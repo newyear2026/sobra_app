@@ -1,0 +1,77 @@
+{
+  "device": "emulator-5554",
+  "screen": [
+    1080,
+    2400
+  ],
+  "rewardProvider": "simulated",
+  "flutterTestsPassed": 146,
+  "originalPreferencesUnchanged": true,
+  "checkpoints": {
+    "01-home-before": {
+      "characterId": "axolotl",
+      "cloudRugOwned": false,
+      "cloudRugAdProgress": 0,
+      "selectedRugId": "casa-clara-default-rug",
+      "simulatedRewardsThisRun": 0,
+      "errors": []
+    },
+    "02-collection-locked": {
+      "characterId": "axolotl",
+      "cloudRugOwned": false,
+      "cloudRugAdProgress": 0,
+      "selectedRugId": "casa-clara-default-rug",
+      "simulatedRewardsThisRun": 0,
+      "errors": []
+    },
+    "03-first-reward": {
+      "characterId": "axolotl",
+      "cloudRugOwned": false,
+      "cloudRugAdProgress": 1,
+      "selectedRugId": "casa-clara-default-rug",
+      "simulatedRewardsThisRun": 1,
+      "errors": []
+    },
+    "04-owned": {
+      "characterId": "axolotl",
+      "cloudRugOwned": true,
+      "cloudRugAdProgress": 0,
+      "selectedRugId": "casa-clara-default-rug",
+      "simulatedRewardsThisRun": 2,
+      "errors": []
+    },
+    "05-rug-picker": {
+      "characterId": "axolotl",
+      "cloudRugOwned": true,
+      "cloudRugAdProgress": 0,
+      "selectedRugId": "casa-clara-default-rug",
+      "simulatedRewardsThisRun": 2,
+      "errors": []
+    },
+    "06-room-placed": {
+      "characterId": "axolotl",
+      "cloudRugOwned": true,
+      "cloudRugAdProgress": 0,
+      "selectedRugId": "decor-cloud-rug",
+      "simulatedRewardsThisRun": 2,
+      "errors": []
+    },
+    "08-home-recovered": {
+      "characterId": "axolotl",
+      "cloudRugOwned": true,
+      "cloudRugAdProgress": 0,
+      "selectedRugId": "decor-cloud-rug",
+      "simulatedRewardsThisRun": 0,
+      "errors": []
+    }
+  },
+  "androidRestartAnr": {
+    "observed": true,
+    "loggedReceiver": "SobraSeasonalReminderReceiver",
+    "loggedAction": "BOOT_COMPLETED",
+    "recoveredAfterWait": true,
+    "rootCauseConfirmed": false,
+    "receiverModified": false,
+    "cleanRestartPass": false
+  }
+}

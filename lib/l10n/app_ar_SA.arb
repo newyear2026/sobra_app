@@ -1,0 +1,27 @@
+{
+  "@@locale": "ar_SA",
+  "xpRuleDaysUnderDailyLimit": "عدد الأيام ({count}) × ٥ نقاط خبرة",
+  "@xpRuleDaysUnderDailyLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "xpRuleFirstSuccessfulCycle": "مكافأة ٥٠ نقطة خبرة لمرة واحدة",
+  "daysCount": "{count, plural, =0{٠ يوم} =1{يوم واحد} =2{يومان} few{{count} أيام} other{{count} يومًا}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "onboardingCycleHelperSemiMonthly": "موعدان شهريًا: يوم ١٥ وآخر يوم من الشهر.",
+  "releaseTourChristmasOffer": "من ٣٠ نوفمبر إلى ٣١ ديسمبر ٢٠٢٦، احصل على أزياء عيد الميلاد الثلاثة عشر معًا مجانًا ودون إعلانات.",
+  "goalNameRequired": "أدخل اسمًا لا يتجاوز ٦٠ حرفًا.",
+  "goalItemsLimit": "يمكن إضافة ١٠٠ عنصر لكل هدف.",
+  "settingsDailyReminderHint": "الساعة ٨:٣٠ مساءً بالتوقيت المحلي. يُتخطّى التذكير إذا سجّلت حركة اليوم."
+}

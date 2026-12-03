@@ -1,0 +1,331 @@
+{
+  "characters": 13,
+  "note": "Generated low-alpha fringe pixels can reach the canvas edge. Visible silhouettes (alpha >=128) are inset. Preview concepts, not production sprite sheets.",
+  "outputs": [
+    {
+      "file": "01-michi.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        0,
+        1240,
+        1254
+      ],
+      "visible_bounds_alpha_gte_128": [
+        306,
+        126,
+        957,
+        1111
+      ],
+      "sha256": "71c08daf29958f7657c03162416cf32a9d461f066fe08068213b7a4fe8310d11",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "02-poodle.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        0,
+        1218,
+        1228
+      ],
+      "visible_bounds_alpha_gte_128": [
+        284,
+        70,
+        946,
+        1188
+      ],
+      "sha256": "95e5679180451ff0c74c20b2498c6c2f1a9fdc326b67c0a105c6b43a51fcfd98",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "03-schnauzer.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        41,
+        39,
+        1138,
+        1212
+      ],
+      "visible_bounds_alpha_gte_128": [
+        295,
+        78,
+        907,
+        1155
+      ],
+      "sha256": "1d42c12925defa6b67aaf1cd51c2f805290a9d6e2a139511e63a7d2826d40e30",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "04-guinea-pig.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        9,
+        1176,
+        1254
+      ],
+      "visible_bounds_alpha_gte_128": [
+        206,
+        111,
+        999,
+        1124
+      ],
+      "sha256": "b5cf14979951119969b9a3894f6a3a245a1598a372c5d70a124d14a1cf2eedda",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "05-capybara.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        35,
+        1218,
+        1230
+      ],
+      "visible_bounds_alpha_gte_128": [
+        240,
+        88,
+        977,
+        1169
+      ],
+      "sha256": "2dfd69f68d8acb0c97b7fda437c0ef2a424d1993efffe4b7c8a926b19d26f7a5",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "06-alpaca.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "visible_bounds_alpha_gte_128": [
+        336,
+        114,
+        894,
+        1177
+      ],
+      "sha256": "64de683c274a46e02c334d48498ca0b356f67aa0958c01e2d95c0d35790a1dab",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "07-raccoon.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        0,
+        1234,
+        1254
+      ],
+      "visible_bounds_alpha_gte_128": [
+        119,
+        135,
+        991,
+        1113
+      ],
+      "sha256": "aa5d625e0b34e7b58c65a43668f9a1a8a15fcb0e66a8ba37a255ca5bd3c5e423",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "08-platypus.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        23,
+        1240,
+        1254
+      ],
+      "visible_bounds_alpha_gte_128": [
+        193,
+        189,
+        1018,
+        1118
+      ],
+      "sha256": "fe302ad803e20c711641b192efd327d7ca2c92589eb4fe1527079787b87614c2",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "09-rabbit.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        31,
+        1224,
+        1254
+      ],
+      "visible_bounds_alpha_gte_128": [
+        281,
+        76,
+        891,
+        1141
+      ],
+      "sha256": "6d02064501288e6db46f04f94bbc961297a5a1bd05b4e44513f9b472faaf8dc9",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "10-penguin.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        19,
+        1220,
+        1230
+      ],
+      "visible_bounds_alpha_gte_128": [
+        342,
+        166,
+        929,
+        1141
+      ],
+      "sha256": "7180bca5a5de355a39e408c4a37e6f6d070ce95a2954e40508bd9e92962ae0b0",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "11-quokka.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        41,
+        23,
+        1232,
+        1230
+      ],
+      "visible_bounds_alpha_gte_128": [
+        217,
+        74,
+        894,
+        1178
+      ],
+      "sha256": "e13ee40402bead1e59a9f24b1b9b73e22911dbadc5939299e3fb7cf19130938e",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "12-maltese.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        57,
+        19,
+        1240,
+        1254
+      ],
+      "visible_bounds_alpha_gte_128": [
+        277,
+        111,
+        995,
+        1133
+      ],
+      "sha256": "2b93ee13651c413e727eba6acf70aa173abdbbe24a0f7d2e4262080b40183627",
+      "original_bytes_preserved": true
+    },
+    {
+      "file": "13-axolotl.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "raw_alpha_bounds": [
+        0,
+        7,
+        1234,
+        1254
+      ],
+      "visible_bounds_alpha_gte_128": [
+        245,
+        126,
+        1000,
+        1143
+      ],
+      "sha256": "fbec9298fa0b309b52a51a2f366685434513b67e77e9c338ddeffbb2e4f19c51",
+      "original_bytes_preserved": true
+    }
+  ]
+}

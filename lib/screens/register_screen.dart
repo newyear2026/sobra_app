@@ -5,18 +5,62 @@ import 'package:flutter/material.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../l10n/labels.dart';
 import '../models/expense_entry.dart';
+import '../services/app_telemetry.dart';
+import '../services/sobra_quick_entry.dart';
 import '../models/income_entry.dart';
 import '../models/pay_schedule.dart';
+import '../models/store_failure.dart';
 import '../state/sobra_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cat_sprite.dart';
 import '../widgets/pixel_ui.dart';
+import '../widgets/receipt_field.dart';
+import '../widgets/record_toast.dart';
 
-enum _RegisterMode { expense, income }
+enum RegisterMode { expense, income }
+
+enum _SavingsSource { newIncome, budget }
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key, required this.onSaved});
+  const RegisterScreen({
+    super.key,
+    required this.onSaved,
+    this.initialMode = RegisterMode.expense,
+    this.initialIncomeAllocation = IncomeAllocation.cycle,
+    this.focusAmountOnOpen = false,
+    this.title,
+    this.onBack,
+    this.goalId,
+  });
+
   final VoidCallback onSaved;
+  final RegisterMode initialMode;
+  final IncomeAllocation initialIncomeAllocation;
+  final bool focusAmountOnOpen;
+
+  /// The top bar's title; the tab's own "Registrar" when null.
+  final String? title;
+
+  /// Set when the form is pushed over another screen: the top bar then gets
+  /// a back arrow, as every pushed screen in the app has.
+  final VoidCallback? onBack;
+
+  final String? goalId;
+
+  static Future<void> openGoalSavings(BuildContext context, String goalId) =>
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (context) => Scaffold(
+            backgroundColor: AppColors.surface,
+            body: RegisterScreen(
+              goalId: goalId,
+              title: AppLocalizations.of(context).goalRecordSavings,
+              onBack: () => Navigator.of(context).pop(),
+              onSaved: () => Navigator.of(context).pop(),
+            ),
+          ),
+        ),
+      );
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -26,18 +70,49 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _amountController = TextEditingController();
   final _noteController = TextEditingController();
-  _RegisterMode _mode = _RegisterMode.expense;
+  final _amountFocusNode = FocusNode();
+  late RegisterMode _mode;
   ExpenseCategory _category = ExpenseCategory.food;
   PaymentMethod _paymentMethod = PaymentMethod.cash;
   IncomeKind _incomeKind = IncomeKind.salary;
   IncomeAllocation _incomeAllocation = IncomeAllocation.cycle;
   DateTime? _date;
+  String? _receiptFileName;
   bool _saving = false;
+  _SavingsSource? _source;
+  bool get _goalMode => widget.goalId != null;
+  bool get _fromBudget => _source == _SavingsSource.budget;
+  bool get _isSavings =>
+      _mode == RegisterMode.income &&
+      _incomeAllocation == IncomeAllocation.savings;
+
+  @override
+  void initState() {
+    super.initState();
+    _mode = _goalMode ? RegisterMode.income : widget.initialMode;
+    _incomeAllocation = _goalMode
+        ? IncomeAllocation.savings
+        : widget.initialIncomeAllocation;
+    if (_goalMode) {
+      _incomeKind = IncomeKind.extra;
+      _paymentMethod = PaymentMethod.card;
+    }
+    // The income choices preview what the typed amount will do.
+    _amountController.addListener(() {
+      if (_mode == RegisterMode.income) setState(() {});
+    });
+    if (widget.focusAmountOnOpen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _amountFocusNode.requestFocus();
+      });
+    }
+  }
 
   @override
   void dispose() {
     _amountController.dispose();
     _noteController.dispose();
+    _amountFocusNode.dispose();
     super.dispose();
   }
 
@@ -47,7 +122,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
       initialDate: _date ?? store.today,
       firstDate: DateTime(store.today.year - 1),
       lastDate: store.today,
-      locale: const Locale('es', 'MX'),
     );
     if (selected != null && mounted) setState(() => _date = selected);
   }
@@ -63,7 +137,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     int amountCentavos,
   ) async {
     final pending = store.latestPendingCashExpense;
-    if (_mode != _RegisterMode.expense ||
+    if (_mode != RegisterMode.expense ||
         _paymentMethod != PaymentMethod.cash ||
         pending == null ||
         pending.amountCentavos != amountCentavos) {
@@ -78,7 +152,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           title: Text(l10n.registerReconcileQuestion),
           content: Text(
             l10n.registerReconcileBody(
-              formatMoney(currency, pending.amountCentavos),
+              l10n.money(currency, pending.amountCentavos),
             ),
           ),
           actions: [
@@ -99,14 +173,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   Future<void> _save() async {
     if (_saving || !_formKey.currentState!.validate()) return;
-    final amount = parseAmount(_amountController.text);
-    if (amount == null) return;
     final store = SobraScope.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context);
+    final amount = l10n.readAmount(store.currency, _amountController.text);
+    if (amount == null || (_goalMode && _source == null)) return;
+    final messenger = ScaffoldMessenger.of(context);
     final reducedMotion = reducedMotionOf(context);
     final usePending = await _shouldUsePendingDifference(store, amount);
-    if (!mounted) return;
+    if (!mounted || _saving) return;
+    final before = _Figures.of(store);
     setState(() => _saving = true);
     // Whatever happens, the button comes back. Leaving _saving true on a throw
     // disables Guardar for the rest of the session with no way to recover.
@@ -120,18 +195,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
             note: _noteController.text,
           );
         }
-        if (_mode == _RegisterMode.expense) {
+        if (_mode == RegisterMode.expense) {
           return store.addExpense(
             amountCentavos: amount,
             category: _category,
             note: _noteController.text,
             occurredAt: _occurredAt(store),
             paymentMethod: _paymentMethod,
+            receiptFileName: _receiptFileName,
           );
         }
         return store.addIncome(
           amountCentavos: amount,
-          kind: _incomeKind,
+          kind: _fromBudget ? IncomeKind.budgetTransfer : _incomeKind,
+          expectedGoalId: widget.goalId,
           note: _noteController.text,
           occurredAt: _occurredAt(store),
           destination: _paymentMethod,
@@ -143,7 +220,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
     // Nothing was written, and guardStoreWrite has already said so. Celebrating
     // and clearing the form here would throw the entry away twice over.
-    if (!saved || !mounted) return;
+    if (!saved) return;
+    if (!usePending && !_fromBudget) {
+      unawaited(
+        AppTelemetry.instance.event(
+          _mode == RegisterMode.expense
+              ? TelemetryEvent.expenseRecorded
+              : TelemetryEvent.incomeRecorded,
+        ),
+      );
+    }
+    if (!mounted) return;
     // The dialog closes itself on a timer. Awaiting a dialog that something
     // else has to pop deadlocks: the await only finishes once the route is
     // gone, so the line that pops it never runs.
@@ -151,13 +238,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => _SavedDialog(
-        motion: _mode == _RegisterMode.expense
+        motion: _mode == RegisterMode.expense
             ? CatMotion.walk
             : CatMotion.celebrate,
         message: usePending
             ? l10n.registerDifferenceReconciled
-            : _mode == _RegisterMode.expense
+            : _mode == RegisterMode.expense
             ? l10n.registerExpenseSaved
+            : _isSavings
+            ? l10n.savedIncomeSavingsToast(
+                l10n.money(store.currency, amount, showCode: false),
+              )
             : l10n.registerIncomeSaved,
         animate: !reducedMotion,
         duration: reducedMotion
@@ -171,14 +262,141 @@ class _RegisterScreenState extends State<RegisterScreen> {
     setState(() {
       _category = ExpenseCategory.food;
       _date = null;
+      // The photo belongs to the expense that just saved, not to the next one.
+      _receiptFileName = null;
     });
     widget.onSaved();
+    if (!usePending) _announce(messenger, l10n, store, amount, before);
+    unawaited(SobraQuickEntry.offerAfterRecord());
+  }
+
+  _IncomePreview _incomePreview(
+    SobraStore store,
+    AppLocalizations l10n,
+    int? amount,
+    SavingsPreview preview,
+  ) {
+    if (amount == null || amount <= 0) return const _IncomePreview();
+    String money(int value) =>
+        l10n.money(store.currency, value, showCode: false);
+    final from = store.savingsGoalPercentWith(0);
+    final to = preview.goalPercent;
+    return _IncomePreview(
+      budget: store.hasBudget && preview.inCurrentCycle
+          ? l10n.budgetChange(
+              money(store.totalBudgetCentavos),
+              money(store.totalBudgetCentavos + amount),
+            )
+          : null,
+      savings: [
+        if (preview.inCurrentCycle)
+          l10n.savingsChange(
+            money(store.savedThisCycleCentavos),
+            money(preview.cycleCentavos),
+          )
+        else
+          l10n.savingsOtherCycle,
+        if (from != null &&
+            to != null &&
+            (to != from || !preview.appliesToGoal))
+          l10n.goalPercentChange(
+            l10n.displayDigits('$from'),
+            l10n.displayDigits('$to'),
+          ),
+      ].join('\n'),
+    );
+  }
+
+  /// Says what the record did to the figure it moved; see [recordSnackBar].
+  void _announce(
+    ScaffoldMessengerState messenger,
+    AppLocalizations l10n,
+    SobraStore store,
+    int amount,
+    _Figures before,
+  ) {
+    final after = _Figures.of(store);
+    String money(int centavos) =>
+        l10n.money(store.currency, centavos, showCode: false);
+    // A backdated record can land in a closed cycle and move nothing on
+    // screen; then the toast only confirms it and claims no change.
+    String? change(int from, int to, String Function(String, String) line) =>
+        from == to ? null : line(money(from), money(to));
+    final String title;
+    final List<String?> details;
+    if (_mode == RegisterMode.expense) {
+      title = l10n.savedExpenseToast(money(amount));
+      details = [
+        if (store.hasBudget)
+          change(
+            before.left,
+            after.left,
+            (from, to) => l10n.savedLeftChange(
+              storeCycleLeftLabel(l10n, store),
+              from,
+              to,
+            ),
+          ),
+      ];
+    } else if (_incomeAllocation == IncomeAllocation.cycle) {
+      title = l10n.savedIncomeBudgetToast(money(amount));
+      details = [
+        if (store.hasBudget)
+          change(before.budget, after.budget, l10n.budgetChange),
+      ];
+    } else {
+      title = l10n.savedIncomeSavingsToast(money(amount));
+      details = [
+        change(before.saved, after.saved, l10n.savingsChange),
+        if (_fromBudget)
+          change(
+            before.left,
+            after.left,
+            (from, to) => l10n.savedLeftChange(l10n.savingsBudget, from, to),
+          ),
+        if (before.goalPercent case final from?)
+          if (after.goalPercent case final to? when to != from)
+            l10n.goalPercentChange(
+              l10n.displayDigits('$from'),
+              l10n.displayDigits('$to'),
+            ),
+      ];
+    }
+    // One change per line, as the income preview lays them out. A joining
+    // dot read as a zero beside Saudi digits.
+    final detail = details.whereType<String>().join('\n');
+    showRecordSnackBar(
+      messenger,
+      store,
+      title: title,
+      detail: detail.isEmpty ? null : detail,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final store = SobraScope.of(context);
     final l10n = AppLocalizations.of(context);
+    final date = _date ?? store.today;
+    final amount = l10n.readAmount(store.currency, _amountController.text);
+    final goal = store.activeSavingsGoal;
+    final preview = _mode == RegisterMode.income
+        ? store.previewSavings(
+            occurredAt: date,
+            amountCentavos: amount ?? 0,
+            fromBudget: _fromBudget,
+          )
+        : null;
+    final failure = _goalMode && goal?.id != widget.goalId
+        ? StoreFailure.savingsGoalChanged
+        : preview?.failure;
+    final beforeGoal = _isSavings && goal != null && !preview!.appliesToGoal;
+    final disabled =
+        _saving ||
+        failure != null ||
+        (_goalMode && (_source == null || amount == null));
+    String money(int value) =>
+        l10n.money(store.currency, value, showCode: false);
     return SafeArea(
       bottom: false,
       child: SingleChildScrollView(
@@ -189,35 +407,43 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PixelTopBar(title: l10n.registerTitle),
-              const SizedBox(height: 14),
-              PixelSegmented<_RegisterMode>(
-                segments: [
-                  PixelSegment(
-                    value: _RegisterMode.expense,
-                    label: l10n.registerExpense,
-                    icon: Icons.remove_circle_outline,
-                  ),
-                  PixelSegment(
-                    value: _RegisterMode.income,
-                    label: l10n.registerIncome,
-                    icon: Icons.add_circle_outline,
-                  ),
-                ],
-                selected: _mode,
-                onChanged: (value) => setState(() => _mode = value),
+              PixelTopBar(
+                title: widget.title ?? l10n.registerTitle,
+                onBack: widget.onBack,
               ),
-              const SizedBox(height: 22),
-              Text(l10n.amount, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 14),
+              if (!_goalMode) ...[
+                PixelSegmented<RegisterMode>(
+                  segments: [
+                    PixelSegment(
+                      value: RegisterMode.expense,
+                      label: l10n.registerExpense,
+                      icon: Icons.remove_circle_outline,
+                    ),
+                    PixelSegment(
+                      value: RegisterMode.income,
+                      label: l10n.registerIncome,
+                      icon: Icons.add_circle_outline,
+                    ),
+                  ],
+                  selected: _mode,
+                  onChanged: (value) => setState(() => _mode = value),
+                ),
+                const SizedBox(height: 22),
+              ],
+              Text(
+                _goalMode ? l10n.savingsAmount : l10n.amount,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _amountController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
+                focusNode: _amountFocusNode,
+                keyboardType: amountKeyboardType(store.currency),
+                inputFormatters: l10n.amountFormatters(store.currency),
                 style: pixelText(size: 34, bold: true),
                 decoration: InputDecoration(
-                  hintText: '${store.currency.symbol}0',
+                  hintText: l10n.displayDigits('${store.currency.symbol}0'),
                   // The hint has to sit on the same baseline as the 34px
                   // value it stands in for, not on the 14px default.
                   hintStyle: pixelText(
@@ -225,14 +451,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     bold: true,
                     color: AppColors.muted,
                   ),
-                  suffixText: store.currency.code,
+                  suffixText: l10n.currencyUnit(store.currency),
                 ),
-                validator: (value) => parseAmount(value ?? '') == null
+                validator: (value) =>
+                    l10n.readAmount(store.currency, value ?? '') == null
                     ? l10n.registerAmountAboveZero
                     : null,
               ),
               const SizedBox(height: 22),
-              if (_mode == _RegisterMode.expense)
+              if (_mode == RegisterMode.expense)
                 _ExpenseFields(
                   category: _category,
                   paymentMethod: _paymentMethod,
@@ -241,10 +468,66 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   onPaymentChanged: (value) =>
                       setState(() => _paymentMethod = value),
                 )
-              else
+              else if (_goalMode) ...[
+                Text(
+                  l10n.savingsSource,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                for (final source in _SavingsSource.values) ...[
+                  _AllocationOption(
+                    key: ValueKey('savings-source-${source.name}'),
+                    selected: _source == source,
+                    icon: source == _SavingsSource.budget
+                        ? Icons.account_balance_wallet_outlined
+                        : Icons.add_card,
+                    title: source == _SavingsSource.budget
+                        ? l10n.savingsBudget
+                        : l10n.savingsNew,
+                    hint: source == _SavingsSource.budget
+                        ? l10n.savingsBudgetHint
+                        : l10n.savingsNewHint,
+                    preview: null,
+                    onTap: () => setState(() => _source = source),
+                  ),
+                  if (source == _SavingsSource.newIncome)
+                    const SizedBox(height: 8),
+                ],
+                if (_source == _SavingsSource.newIncome)
+                  ExpansionTile(
+                    key: const PageStorageKey("savings-income-details"),
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(
+                      '${_incomeKind.label(l10n)} · ${_paymentMethod == PaymentMethod.card ? l10n.registerAccount : PaymentMethod.cash.label(l10n)}',
+                      style: pixelText(size: 14, bold: true),
+                    ),
+                    children: [
+                      PixelSegmented<IncomeKind>(
+                        segments: [
+                          for (final kind in const [
+                            IncomeKind.extra,
+                            IncomeKind.salary,
+                          ])
+                            PixelSegment(value: kind, label: kind.label(l10n)),
+                        ],
+                        selected: _incomeKind,
+                        onChanged: (value) =>
+                            setState(() => _incomeKind = value),
+                      ),
+                      const SizedBox(height: 8),
+                      _PaymentSelector(
+                        value: _paymentMethod,
+                        accountLabel: l10n.registerAccount,
+                        onChanged: (value) =>
+                            setState(() => _paymentMethod = value),
+                      ),
+                    ],
+                  ),
+              ] else
                 _IncomeFields(
                   kind: _incomeKind,
                   allocation: _incomeAllocation,
+                  preview: _incomePreview(store, l10n, amount, preview!),
                   destination: _paymentMethod,
                   onKindChanged: (value) => setState(() => _incomeKind = value),
                   onAllocationChanged: (value) =>
@@ -252,24 +535,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   onDestinationChanged: (value) =>
                       setState(() => _paymentMethod = value),
                 ),
-              const SizedBox(height: 22),
-              Text(l10n.note, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 8),
-              TextFormField(
-                controller: _noteController,
-                decoration: InputDecoration(
-                  hintText: _mode == _RegisterMode.expense
-                      ? l10n.registerNoteExpenseExample
-                      : l10n.registerNoteIncomeExample,
+              if (!_goalMode) ...[
+                const SizedBox(height: 22),
+                Text(l10n.note, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _noteController,
+                  decoration: InputDecoration(
+                    hintText: _mode == RegisterMode.expense
+                        ? l10n.registerNoteExpenseExample
+                        : l10n.registerNoteIncomeExample,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 18),
-              Text(
-                l10n.registerDate,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              ],
+              // Expenses only. An income has no ticket to photograph, and a
+              // camera button on that tab would just be noise.
+              if (_mode == RegisterMode.expense) ...[
+                const SizedBox(height: 18),
+                ReceiptField(
+                  fileName: _receiptFileName,
+                  onChanged: (value) =>
+                      setState(() => _receiptFileName = value),
+                ),
+              ],
+              if (!_goalMode) ...[
+                const SizedBox(height: 18),
+                Text(
+                  l10n.registerDate,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ],
               const SizedBox(height: 8),
               PixelCard(
+                key: const ValueKey('register-date'),
                 elevation: PixelElevation.none,
                 onTap: () => _pickDate(store),
                 child: Row(
@@ -289,19 +587,203 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.registerNoFutureMovements,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 10),
+              if (failure != null)
+                Text(
+                  describeStoreFailure(l10n, SobraStoreException(failure)),
+                  key: const ValueKey('savings-error'),
+                  style: pixelText(
+                    size: 14,
+                    color: AppColors.dangerInk,
+                    bold: true,
+                  ),
+                )
+              else if (beforeGoal)
+                Text(
+                  l10n.savingsBeforeGoal(fullDate(l10n, goal.createdAt)),
+                  key: const ValueKey('savings-before-goal'),
+                  style: pixelText(
+                    size: 14,
+                    color: AppColors.cashInk,
+                    bold: true,
+                  ),
+                )
+              else if (!_goalMode)
+                Text(
+                  l10n.registerNoFutureMovements,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              if (beforeGoal || failure == StoreFailure.savingsOutsideCycle)
+                TextButton(
+                  onPressed: () => _pickDate(store),
+                  child: Text(l10n.savingsChangeDate),
+                ),
+              if (_goalMode &&
+                  goal != null &&
+                  failure == null &&
+                  _source != null &&
+                  amount != null)
+                _GoalPreview(
+                  preview: preview!,
+                  fromBudget: _fromBudget,
+                  amount: amount,
+                ),
+              const SizedBox(height: 16),
               PixelButton(
-                label: _saving ? l10n.saving : l10n.save,
+                key: const ValueKey('register-save'),
+                // An income button says where the money goes. A bare "Save"
+                // under the old "Save it" choice read as the same word twice.
+                label: _saving
+                    ? l10n.saving
+                    : beforeGoal
+                    ? l10n.savingsGeneral
+                    : _goalMode && goal != null && amount != null
+                    ? l10n.savingsSubmit(money(amount), goal.name)
+                    : switch ((_mode, _incomeAllocation)) {
+                        (RegisterMode.expense, _) => l10n.save,
+                        (_, IncomeAllocation.cycle) => l10n.registerSaveIncome,
+                        (_, IncomeAllocation.savings) => l10n.goalRecordSavings,
+                      },
                 icon: Icons.save,
-                onPressed: _saving ? null : _save,
+                maxLines: 2,
+                onPressed: disabled ? null : _save,
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GoalPreview extends StatelessWidget {
+  const _GoalPreview({
+    required this.preview,
+    required this.fromBudget,
+    required this.amount,
+  });
+  final SavingsPreview preview;
+  final bool fromBudget;
+  final int amount;
+
+  @override
+  Widget build(BuildContext context) {
+    final store = SobraScope.of(context);
+    final goal = store.activeSavingsGoal!;
+    final l10n = AppLocalizations.of(context);
+    String money(int value) =>
+        l10n.money(store.currency, value, showCode: false);
+    return Semantics(
+      liveRegion: true,
+      child: PixelCard(
+        key: const ValueKey('goal-savings-preview'),
+        color: AppColors.tealSoft,
+        borderColor: AppColors.teal,
+        elevation: PixelElevation.none,
+        child: Column(
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.savings_outlined, color: AppColors.tealInk),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    goal.name,
+                    style: pixelText(size: 16, bold: true),
+                  ),
+                ),
+                Text(
+                  l10n.displayDigits('${preview.goalPercent}%'),
+                  style: pixelText(
+                    size: 18,
+                    bold: true,
+                    color: AppColors.tealInk,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              '${money(preview.goalCentavos)} / ${money(goal.targetCentavos)}',
+              style: pixelText(size: 19, bold: true, color: AppColors.tealInk),
+            ),
+            const SizedBox(height: 6),
+            LinearProgressIndicator(
+              value: (preview.goalCentavos / goal.targetCentavos).clamp(
+                0.0,
+                1.0,
+              ),
+              minHeight: 9,
+              color: AppColors.teal,
+              backgroundColor: AppColors.surface,
+            ),
+            if (!preview.appliesToGoal || !preview.inCurrentCycle) ...[
+              const SizedBox(height: 8),
+              Text(
+                preview.inCurrentCycle
+                    ? l10n.savingsChange(
+                        money(store.savedThisCycleCentavos),
+                        money(preview.cycleCentavos),
+                      )
+                    : l10n.savingsOtherCycle,
+                textAlign: TextAlign.center,
+              ),
+            ],
+            if (store.hasBudget) ...[
+              const Divider(height: 20),
+              Text(l10n.savingsBudget, style: pixelText(size: 14, bold: true)),
+              Semantics(
+                label: l10n.savedLeftChange(
+                  l10n.savingsBudget,
+                  money(store.remainingBudgetCentavos),
+                  money(preview.remainingCentavos),
+                ),
+                excludeSemantics: true,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        money(store.remainingBudgetCentavos),
+                        style: pixelText(
+                          size: 19,
+                          bold: true,
+                          color: AppColors.tealInk,
+                        ),
+                      ),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 6),
+                        child: Icon(
+                          Icons.arrow_forward,
+                          size: 21,
+                          color: AppColors.tealInk,
+                        ),
+                      ),
+                      Text(
+                        money(preview.remainingCentavos),
+                        key: const ValueKey('savings-remaining'),
+                        style: pixelText(
+                          size: 19,
+                          bold: true,
+                          color: fromBudget
+                              ? AppColors.cashInk
+                              : AppColors.tealInk,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Text(
+                fromBudget
+                    ? l10n.savingsBudgetDeduct(money(amount))
+                    : l10n.savingsBudgetSame,
+                textAlign: TextAlign.center,
+                style: pixelText(size: 13),
+              ),
+            ],
+          ],
         ),
       ),
     );
@@ -409,6 +891,7 @@ class _IncomeFields extends StatelessWidget {
   const _IncomeFields({
     required this.kind,
     required this.allocation,
+    required this.preview,
     required this.destination,
     required this.onKindChanged,
     required this.onAllocationChanged,
@@ -416,6 +899,7 @@ class _IncomeFields extends StatelessWidget {
   });
   final IncomeKind kind;
   final IncomeAllocation allocation;
+  final _IncomePreview preview;
   final PaymentMethod destination;
   final ValueChanged<IncomeKind> onKindChanged;
   final ValueChanged<IncomeAllocation> onAllocationChanged;
@@ -467,19 +951,29 @@ class _IncomeFields extends StatelessWidget {
         style: Theme.of(context).textTheme.titleMedium,
       ),
       const SizedBox(height: 8),
-      PixelSegmented<IncomeAllocation>(
-        segments: [
-          PixelSegment(
-            value: IncomeAllocation.cycle,
-            label: AppLocalizations.of(context).registerThisCycle,
-          ),
-          PixelSegment(
-            value: IncomeAllocation.savings,
-            label: AppLocalizations.of(context).registerSaveIt,
-          ),
-        ],
-        selected: allocation,
-        onChanged: onAllocationChanged,
+      // Two short segments ("This cycle" / "Save it") left the savings
+      // choice easy to miss and its effect unstated; a reviewer's extra
+      // income went to the budget by default and never showed up as
+      // savings. Each choice now says what it does, and the chosen one
+      // shows the figures it will move.
+      _AllocationOption(
+        key: const ValueKey('allocation-cycle'),
+        selected: allocation == IncomeAllocation.cycle,
+        icon: Icons.account_balance_wallet_outlined,
+        title: AppLocalizations.of(context).registerAddToBudget,
+        hint: AppLocalizations.of(context).registerAddToBudgetHint,
+        preview: preview.budget,
+        onTap: () => onAllocationChanged(IncomeAllocation.cycle),
+      ),
+      const SizedBox(height: 10),
+      _AllocationOption(
+        key: const ValueKey('allocation-savings'),
+        selected: allocation == IncomeAllocation.savings,
+        icon: Icons.savings_outlined,
+        title: AppLocalizations.of(context).registerPutInSavings,
+        hint: AppLocalizations.of(context).registerPutInSavingsHint,
+        preview: preview.savings,
+        onTap: () => onAllocationChanged(IncomeAllocation.savings),
       ),
       const SizedBox(height: 18),
       Text(
@@ -493,6 +987,88 @@ class _IncomeFields extends StatelessWidget {
         accountLabel: AppLocalizations.of(context).registerAccount,
       ),
     ],
+  );
+}
+
+/// The before → after lines for each income choice; see
+/// [_RegisterScreenState._incomePreview].
+class _IncomePreview {
+  const _IncomePreview({this.budget, this.savings});
+
+  final String? budget;
+  final String? savings;
+}
+
+class _AllocationOption extends StatelessWidget {
+  const _AllocationOption({
+    super.key,
+    required this.selected,
+    required this.icon,
+    required this.title,
+    required this.hint,
+    required this.preview,
+    required this.onTap,
+  });
+
+  final bool selected;
+  final IconData icon;
+  final String title;
+  final String hint;
+  final String? preview;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    selected: selected,
+    button: true,
+    child: PixelCard(
+      elevation: PixelElevation.none,
+      color: selected ? AppColors.tealSoft : AppColors.surface,
+      borderColor: selected ? AppColors.teal : AppColors.ink,
+      onTap: onTap,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: AppColors.teal),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: pixelText(size: 15, bold: true)),
+                const SizedBox(height: 2),
+                Text(
+                  hint,
+                  style: pixelText(
+                    size: 12,
+                    color: AppColors.muted,
+                    height: 1.4,
+                  ),
+                ),
+                if (selected && preview != null) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    preview!,
+                    key: const ValueKey('allocation-preview'),
+                    style: pixelText(
+                      size: 13,
+                      bold: true,
+                      color: AppColors.tealInk,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(
+            selected ? Icons.check_circle : Icons.radio_button_off,
+            color: selected ? AppColors.teal : AppColors.ink,
+          ),
+        ],
+      ),
+    ),
   );
 }
 
@@ -580,11 +1156,15 @@ class _SavedDialogState extends State<_SavedDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CatSprite(
-              motion: widget.motion,
-              width: 142,
-              loop: false,
-              animate: widget.animate,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: CatSprite(
+                motion: widget.motion,
+                width: 142,
+                loop: false,
+                animate: widget.animate,
+                reserveMotionSpace: true,
+              ),
             ),
             const SizedBox(height: 12),
             Text(widget.message, style: pixelText(size: 18, bold: true)),
@@ -593,4 +1173,26 @@ class _SavedDialogState extends State<_SavedDialog> {
       ),
     ),
   );
+}
+
+/// The figures a record can move, read before and after it is saved.
+class _Figures {
+  const _Figures({
+    required this.left,
+    required this.budget,
+    required this.saved,
+    required this.goalPercent,
+  });
+
+  factory _Figures.of(SobraStore store) => _Figures(
+    left: store.remainingBudgetCentavos,
+    budget: store.totalBudgetCentavos,
+    saved: store.savedThisCycleCentavos,
+    goalPercent: store.savingsGoalPercentWith(0),
+  );
+
+  final int left;
+  final int budget;
+  final int saved;
+  final int? goalPercent;
 }

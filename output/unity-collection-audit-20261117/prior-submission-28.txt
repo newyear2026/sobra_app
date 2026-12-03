@@ -1,0 +1,90 @@
+- progressbar
+- generic: Google Play Console 로드 중
+- banner:
+  - link "Google Play Console 로고":
+    - /url: /console/u/1/developers/8167178996186484652/home
+    - button "Google Play Console 로고"
+  - button "알림 알림 센터 열기":
+    - img: notifications
+    - generic: 알림
+  - button "개발자 계정 전환":
+    - img: more_vert
+  - 'button "Google 계정: 오재욱 (asdf8071@gmail.com)"':
+- navigation:
+  - list:
+    - listitem "홈":
+      - button "홈":
+        - img: home
+    - listitem "계정 관리":
+      - button "계정 관리":
+        - img: badge
+    - listitem "Sobrita - Gastos y amiguitos":
+      - button "Sobrita - Gastos y amiguitos":
+        - img: play_prism
+    - listitem "대시보드":
+      - button "대시보드":
+        - img: dashboard
+    - listitem "통계":
+      - button "통계":
+        - img: bar_chart
+    - listitem "게시 개요":
+      - button "게시 개요":
+        - img: overview
+    - listitem "Google Play로 보호됨":
+      - button "Google Play로 보호됨":
+        - img: shield
+    - listitem "테스트 및 출시":
+      - button "테스트 및 출시":
+        - img: rocket_launch
+    - listitem "모니터링 및 개선":
+      - button "모니터링 및 개선":
+        - img: vital_signs
+    - listitem "사용자 늘리기":
+      - button "사용자 늘리기":
+        - img: finance_mode
+    - listitem "Play를 통한 수익 창출":
+      - button "Play를 통한 수익 창출":
+        - img: sell
+- link "제출 활동 페이지로 돌아가기":
+  - /url: /console/u/1/developers/8167178996186484652/app/4972093298137756985/publishing/submission-activity
+  - img: keyboard_backspace
+  - generic: 제출 활동
+- heading "제출 28" [level=1]
+- heading "변경사항 1개" [level=2]
+- grid "Changes":
+  - row "변경된 항목 설명":
+    - columnheader "변경된 항목"
+    - columnheader "설명"
+  - row "앱 콘텐츠":
+    - img: android_security_privacy_safe
+    - gridcell "앱 콘텐츠"
+  - row "데이터 보안 데이터 보안 설문지 작성":
+    - gridcell "데이터 보안":
+      - generic: 데이터 보안
+    - gridcell "데이터 보안 설문지 작성":
+      - generic: 데이터 보안 설문지 작성
+- paragraph: 제출 ID
+- paragraph: "28"
+- paragraph: 소스
+- paragraph: Play Console
+- paragraph: 변경사항 제출됨
+- paragraph: 11월 17, 2026, 11:43 오전
+- paragraph: 상태
+- img: play_store_installed
+- paragraph: 출시됨
+- paragraph: 11월 17, 2026, 12:21 오후
+- link "제품 업데이트":
+  - /url: https://play.google.com/console/about/whats-new/
+- link "상태 대시보드":
+  - /url: https://status.play.google.com/
+- link "Google Play 측정항목":
+  - /url: /console/metrics
+- link "도움말":
+  - /url: /console/u/1/developers/8167178996186484652/help-and-support?app=4972093298137756985
+- generic: © 2026 Google
+- link "개인 정보 보호":
+  - /url: https://www.google.com/policies/privacy/
+- link "개발자 배포 계약":
+  - /url: https://play.google.com/about/developer-distribution-agreement.html
+- link "서비스 약관":
+  - /url: https://play.google.com/about/console/terms-of-service/

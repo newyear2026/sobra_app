@@ -1,0 +1,24 @@
+Use case: stylized-concept.
+Create ONE polished visual art concept board for a single coherent new character + room background + decor pack for the existing Sobrita mobile budget companion. Korean-language asset recommendation sheet, NOT a website or app UI redesign.
+
+Title exactly: "포근한 작은 공방"
+Subtitle exactly: "고슴도치와 차곡차곡 만드는 하루"
+Target dimensions: landscape 1536 x 1024. Ivory editorial canvas, generous white space, dark navy Korean typography, dusty lilac and sage accents, warm wood. NO option number.
+
+References supplied: Michi and capybara are original character STYLE references; the room is a camera and background STYLE reference; wood table is a furniture rendering STYLE reference. Use the same refined pixel-art illustration language with visible crisp stepped edge contours, rich clustered shading, friendly expressive eyes, navy outlines and chubby animal proportions. Create a NEW HEDGEHOG, not another cat, not a brown recolor of the capybara. Avoid 3D toy rendering, photorealism, smooth flat vector, excessive fuzz.
+
+Composition: left 56% a large finished room vignette under the title. Right 44% a large isolated full-body character on top, then six isolated decor pieces in a clean 2x3 layout with readable Korean labels. One cohesive theme only. Match hero and objects between room scene and isolated showcase. Objects have ample margin. No app navigation, cards within cards, phone bezel, prices, controls, logos or watermark.
+
+Hero: very cute small seated HEDGEHOG, round cocoa-brown spiny back with tidy soft triangular spine clusters, pale oat face and round belly, tiny rounded ears, little black nose, dark shiny eyes, tiny brown paws. Clearly hedgehog silhouette with spines, not bear or porcupine. Signature teal collar with a small square gold tag. Round compact body, warm reassuring smile. Label "고슴도치". Include one tiny secondary delighted expression alongside the hero if space permits.
+
+Background scene: a cozy home hobby corner with warm ivory wall, honey wood floor, square wood window with pale lavender curtains, sunlit quiet greenery outside. Existing small wooden shelf may support supplies. Simple side table or cabinet can display the sewing machine. Leave open floor where the hedgehog sits fully visible on the soft rug in lower center, about 23% of the scene height. Mild handmade atmosphere but not cluttered, not an industrial workshop. Props are decorative; no character tools held in paws.
+
+SIX new decor pieces:
+"미니 재봉틀" — adorable compact sage green tabletop sewing machine with one small piece of cream cloth.
+"실타래 바구니" — small basket with three large yarn balls in lavender, cream and teal, no long tangled string.
+"자수 액자" — round wooden wall embroidery hoop showing a very simple leaf sprig.
+"패치워크 러그" — low flat rounded rectangular quilt rug with six broad pastel patches, readable texture, no tiny busy pattern.
+"그림 이젤" — small floor-standing honey-wood artist easel carrying a tiny simple green hill painting.
+"반짇고리" — compact open wooden sewing box with clearly visible thread spools and big round buttons, no sharp needles.
+
+Maintain the grounded room perspective and palette compatibility of the reference assets. Distinct large silhouettes and uncluttered objects suitable for mobile collection thumbnails. One character, one scene and six matched props. Make the result feel cozy, collectible and feasible as separate room assets. Concept preview, not an animation sprite sheet.

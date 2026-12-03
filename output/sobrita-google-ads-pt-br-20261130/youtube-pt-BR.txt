@@ -1,0 +1,10 @@
+Título
+Até o cafezinho entra na conta | Registre seus gastos com o Michi no Sobrita
+
+Descrição
+Um café com pão por R$ 12,50. Quanto sobra para o resto do dia?
+
+Neste exemplo, você começa o dia com R$ 80,00 para gastar. Depois de registrar o lanche no Sobrita, a tela mostra que ainda restam R$ 67,50. O Michi, seu gatinho em pixel art, acompanha você em cada registro.
+
+Baixe o Sobrita no Google Play 👇
+https://play.google.com/store/apps/details?id=com.sobra.app.sobra_app

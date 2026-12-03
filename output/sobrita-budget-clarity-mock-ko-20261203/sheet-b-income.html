@@ -1,0 +1,97 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="stylesheet" href="sheet.css">
+<style>
+.phone.now img{margin-top:-6px}
+.hd{display:flex;align-items:center;gap:12px;font-family:PixB;font-size:22px;margin-bottom:14px}
+.mseg{display:flex;border:3px solid #202848;margin-bottom:4px}
+.mseg span{flex:1;text-align:center;padding:9px;font-family:PixB;font-size:15px;background:#fff}
+.mseg span.on{background:#0e7a72;color:#fff}
+.jar{display:flex;gap:14px;align-items:center}
+.jar .ic{width:70px;height:70px;border:3px solid #0b6660;background:#d8edea;display:flex;align-items:center;justify-content:center;font-size:36px}
+.pbar{height:16px;border:3px solid #202848;background:#fff;margin:10px 0 6px;position:relative}
+.pbar b{position:absolute;left:0;top:0;bottom:0;width:40%;background:#0e7a72}
+.list{border:3px solid #202848;background:#fff}
+.list div{padding:11px 12px;border-bottom:2px solid #e7ddc8;display:flex;justify-content:space-between;font-size:15px}
+.list div:last-child{border-bottom:none}
+</style>
+<h1>수입 · 저축 — 돈이 어디로 가는지 보이게 — 시안</h1>
+<div class="sub">리뷰 "추가 수입을 넣어도 저축에 안 들어간다"에 대한 답 · 예시 숫자: 예산 $1,000 · 추가 수입 $200 · 여행 목표 $500 · 2026-12-03</div>
+<div class="cols">
+
+<div class="col">
+<h2 class="now">지금</h2>
+<p class="d">기본값이 <b>이번 주기</b>라 그냥 저장하면 예산이 늘 뿐 저축은 0이에요. 영어로는 "Save it"과 아래 "Save" 버튼이 같은 말처럼 보여요.</p>
+<div class="phone now"><img src="../review-budget-20261203/default-income.png"></div>
+</div>
+
+<div class="col">
+<h2>① 예산에 더하기</h2>
+<p class="d">두 칸짜리 버튼을 <b>설명이 붙은 선택지</b>로 바꿔요. 고른 쪽에는 저장하면 숫자가 어떻게 바뀌는지 미리 보여줘요.</p>
+<div class="phone"><div class="scr">
+ <div class="mseg"><span>지출</span><span class="on">수입</span></div>
+ <div class="sec">금액</div>
+ <div class="field amt">200 <small>USD</small></div>
+ <div class="sec">수입 종류</div>
+ <div class="seg"><span>평소 월급</span><span class="on" style="border-right:none;border-left:3px solid #202848">추가 수입</span></div>
+ <div class="sec">이 돈을 어디에 둘까요?</div>
+ <div class="opt sel"><div class="radio"></div><div><div class="ot">예산에 더하기</div><div class="os">이번 주기에 쓸 수 있는 돈이 늘어요</div><div class="prev">예산 $1,000 → $1,200</div></div></div>
+ <div class="opt"><div class="radio"></div><div><div class="ot">저축하기</div><div class="os">예산은 그대로, 저축과 목표에 쌓여요</div></div></div>
+ <div class="sec">받은 곳</div>
+ <div class="seg"><span class="on">💵 현금</span><span>🏦 계좌</span></div>
+ <div style="height:16px"></div>
+ <div class="btn">+ $200 수입 기록하기</div>
+</div><div class="nav"><span><i>⌂</i>홈</span><span><i>☰</i>내역</span><span class="plus">+</span><span><i>▮▮</i>예산</span><span><i>⚙</i>내 Sobrita</span></div></div>
+</div>
+
+<div class="col">
+<h2>② 저축하기</h2>
+<p class="d">저축을 고르면 <b>목표가 얼마나 차는지</b>까지 보여줘요. 버튼도 "Save" 대신 고른 쪽에 맞춰 "저축 기록하기"로 바뀌어 선택지와 헷갈리지 않아요.</p>
+<div class="phone"><div class="scr">
+ <div class="mseg"><span>지출</span><span class="on">수입</span></div>
+ <div class="sec">금액</div>
+ <div class="field amt">200 <small>USD</small></div>
+ <div class="sec">수입 종류</div>
+ <div class="seg"><span>평소 월급</span><span class="on" style="border-right:none;border-left:3px solid #202848">추가 수입</span></div>
+ <div class="sec">이 돈을 어디에 둘까요?</div>
+ <div class="opt"><div class="radio"></div><div><div class="ot">예산에 더하기</div><div class="os">이번 주기에 쓸 수 있는 돈이 늘어요</div></div></div>
+ <div class="opt sel"><div class="radio"></div><div><div class="ot">저축하기</div><div class="os">예산은 그대로, 저축과 목표에 쌓여요</div><div class="prev">저축 $0 → $200<br>🚩 여행 목표 0% → 40%</div></div></div>
+ <div class="sec">받은 곳</div>
+ <div class="seg"><span class="on">💵 현금</span><span>🏦 계좌</span></div>
+ <div style="height:16px"></div>
+ <div class="btn">+ $200 저축 기록하기</div>
+ <div class="toast" style="bottom:86px;display:none"></div>
+</div><div class="nav"><span><i>⌂</i>홈</span><span><i>☰</i>내역</span><span class="plus">+</span><span><i>▮▮</i>예산</span><span><i>⚙</i>내 Sobrita</span></div></div>
+</div>
+
+<div class="col">
+<h2>③ 저축 목표 화면</h2>
+<p class="d">지금 <b>저축 기록하기</b>는 ✏️ 수정 화면 맨 아래에만 있어서 목표 화면에서는 안 보여요. 진행 카드 바로 아래로 꺼내고, 최근 저축 내역도 보여줘요.</p>
+<div class="phone"><div class="scr">
+ <div class="hd" style="justify-content:space-between"><span>←</span><span>내 목표</span><span style="font-size:20px">⟲ ✎</span></div>
+ <div class="card" style="background:#d8edea;box-shadow:none">
+  <div class="b" style="font-size:22px">여행</div>
+  <div class="row" style="margin-top:8px"><span class="b" style="font-size:17px">$200 / $500 USD</span><span class="b" style="color:#0b6660">40%</span></div>
+  <div class="pbar" style="border:none"><b></b></div>
+  <div class="small" style="color:#0b6660">$300 남았어요 · 살 것 1개</div>
+ </div>
+ <div style="height:14px"></div>
+ <div class="btn">+ 저축 기록하기</div>
+ <div class="sec" style="margin-top:20px">최근 저축</div>
+ <div class="list">
+  <div><span>12월 2일 · 추가 수입</span><span class="b" style="color:#0b6660">+$200</span></div>
+ </div>
+ <div class="sec" style="margin-top:20px">살 것</div>
+ <div class="list">
+  <div><span><b class="b">여행</b> $500<br><span class="small">직접 입력 · 40% 모임</span></span><span>⋮</span></div>
+ </div>
+ <div style="height:12px"></div>
+ <div class="btn sec2">+ 살 것 추가</div>
+</div><div class="nav"><span><i>⌂</i>홈</span><span><i>☰</i>내역</span><span class="plus">+</span><span class="on"><i>▮▮</i>예산</span><span><i>⚙</i>내 Sobrita</span></div></div>
+</div>
+
+</div>
+<div class="rules"><b>규칙 초안</b> · 기본 선택은 지금처럼 "예산에 더하기", 대신 미리보기로 결과를 보여줌 · 목표가 있으면 저축 쪽에 목표 진행률도 표시 · 버튼은 고른 쪽에 따라 "수입 기록하기 / 저축 기록하기" · 예산이 없어도 예산 탭 위에 "이번 주기에 저축한 돈" 카드 · 새 목표를 만들 때 이번 주기 저축이 있으면 "이미 모은 금액"에 $200 넣기를 제안
+<table style="margin-top:8px;font-size:16px"><tr><th></th><th>선택지 1</th><th>선택지 2</th><th>저장 버튼</th></tr>
+<tr><td>ko</td><td>예산에 더하기</td><td>저축하기</td><td>수입 기록하기 / 저축 기록하기</td></tr>
+<tr><td>en</td><td>Add to my budget</td><td>Put it in savings</td><td>Add income / Add to savings</td></tr>
+<tr><td>es</td><td>Sumar a mi presupuesto</td><td>Guardarlo en ahorros</td><td>Registrar ingreso / Registrar ahorro</td></tr></table></div>
+</html>

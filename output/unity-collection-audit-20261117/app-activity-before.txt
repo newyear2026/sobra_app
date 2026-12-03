@@ -1,0 +1,217 @@
+- progressbar
+- generic: Google Play Console 로드 중
+- banner:
+  - link "Google Play Console 로고":
+    - /url: /console/u/1/developers/8167178996186484652/home
+    - button "Google Play Console 로고"
+  - button "알림 알림 센터 열기":
+    - img: notifications
+    - generic: 알림
+  - button "개발자 계정 전환":
+    - img: more_vert
+  - 'button "Google 계정: 오재욱 (asdf8071@gmail.com)"':
+- navigation:
+  - list:
+    - listitem "홈":
+      - button "홈":
+        - img: home
+    - listitem "계정 관리":
+      - button "계정 관리":
+        - img: badge
+    - listitem "Sobrita - Gastos y amiguitos":
+      - button "Sobrita - Gastos y amiguitos":
+        - img: play_prism
+    - listitem "대시보드":
+      - button "대시보드":
+        - img: dashboard
+    - listitem "통계":
+      - button "통계":
+        - img: bar_chart
+    - listitem "게시 개요":
+      - button "게시 개요":
+        - img: overview
+    - listitem "Google Play로 보호됨":
+      - button "Google Play로 보호됨":
+        - img: shield
+    - listitem "테스트 및 출시":
+      - button "테스트 및 출시":
+        - img: rocket_launch
+    - listitem "모니터링 및 개선":
+      - button "모니터링 및 개선":
+        - img: vital_signs
+    - listitem "사용자 늘리기":
+      - button "사용자 늘리기":
+        - img: finance_mode
+    - listitem "Play를 통한 수익 창출":
+      - button "Play를 통한 수익 창출":
+        - img: sell
+- link "앱 콘텐츠 페이지로 돌아가기":
+  - /url: /console/u/1/developers/8167178996186484652/app/4972093298137756985/app-content/overview
+  - img: keyboard_backspace
+  - generic: 앱 콘텐츠
+- heading "데이터 보안" [level=1]
+- button "CSV 파일로 내보내기":
+  - generic: CSV 파일로 내보내기
+- button "CSV에서 가져오기":
+  - generic: CSV에서 가져오기
+- tablist:
+  - tab "1/5단계, 개요" [disabled]:
+    - img: check
+    - generic: 개요
+  - tab "2/5단계, 데이터 수집 및 보안" [disabled]:
+    - img: check
+    - generic: 데이터 수집 및 보안
+  - tab "3/5단계, 데이터 유형" [selected]:
+    - generic: "3"
+    - generic: 데이터 유형
+  - tab "4/5단계, 데이터 취급 및 처리" [disabled]:
+    - generic: "4"
+    - generic: 데이터 취급 및 처리
+  - tab "5/5단계, 미리보기" [disabled]:
+    - generic: "5"
+    - generic: 미리보기
+- tabpanel:
+  - heading "데이터 유형" [level=2]
+  - paragraph:
+    - text: 앱에서 수집하거나 공유하는 사용자 데이터 유형을 모두 선택하세요.
+    - link "데이터 유형에 관해 자세히 알아보기, 새 탭에서 열기":
+      - /url: https://support.google.com/googleplay/android-developer/answer/10787469?hl=ko#collection
+      - text: 자세히 알아보기
+  - paragraph: 다음을 선택해야 합니다.
+  - list:
+    - listitem: 수집 및 공유되는 모든 사용자 데이터 유형
+    - listitem: 앱 내 라이브러리 또는 SDK에 의해 사용자 기기에서 외부로 전송되는 사용자 데이터(정보가 개발자 또는 타사로 전송되는지는 관계없음)
+    - listitem: 개발자 서버에서 타사로 전송되거나 동일한 기기에 있는 다른 타사 앱으로 전송되는 사용자 데이터
+    - listitem: 사용자가 오픈 웹을 탐색하는 경우를 제외하고 앱에서 열 수 있는 WebView를 통해 수집 또는 전송되는 사용자 데이터
+  - paragraph:
+    - text: 일부 데이터 수집 및 전송 유형은 제외됩니다.
+    - link "예외 보기, 새 탭에서 열기":
+      - /url: https://support.google.com/googleplay/android-developer/answer/10787469?hl=ko#types
+      - text: 예외 보기
+  - paragraph: 앱에서 수집 또는 공유하는 사용자 데이터 유형을 모두 선택했다면 다음을 선택합니다.
+  - heading "위치" [level=3]
+  - 'button "콘텐츠 표시: 위치"':
+    - generic: 표시
+    - img: expand_more
+  - img: check_circle
+  - generic: 데이터 유형 2개 중 1개 선택됨
+  - heading "개인 정보" [level=3]
+  - 'button "콘텐츠 표시: 개인 정보"':
+    - generic: 표시
+    - img: expand_more
+  - img: check_circle
+  - generic: 데이터 유형 9개 중 1개 선택됨
+  - heading "금융 정보" [level=3]
+  - 'button "콘텐츠 표시: 금융 정보"':
+    - generic: 표시
+    - img: expand_more
+  - img: check_circle
+  - generic: 데이터 유형 4개 중 1개 선택됨
+  - heading "건강 및 피트니스" [level=3]
+  - 'button "콘텐츠 표시: 건강 및 피트니스"':
+    - generic: 표시
+    - img: expand_more
+  - img: info
+  - generic: 데이터 유형 2개 중 0개 선택됨
+  - heading "메시지" [level=3]
+  - 'button "콘텐츠 표시: 메시지"':
+    - generic: 표시
+    - img: expand_more
+  - img: info
+  - generic: 데이터 유형 3개 중 0개 선택됨
+  - heading "사진 및 동영상" [level=3]
+  - 'button "콘텐츠 표시: 사진 및 동영상"':
+    - generic: 표시
+    - img: expand_more
+  - img: info
+  - generic: 데이터 유형 2개 중 0개 선택됨
+  - heading "오디오 파일" [level=3]
+  - 'button "콘텐츠 표시: 오디오 파일"':
+    - generic: 표시
+    - img: expand_more
+  - img: info
+  - generic: 데이터 유형 3개 중 0개 선택됨
+  - heading "파일 및 문서" [level=3]
+  - 'button "콘텐츠 표시: 파일 및 문서"':
+    - generic: 표시
+    - img: expand_more
+  - img: info
+  - generic: 데이터 유형 1개 중 0개 선택됨
+  - heading "Calendar" [level=3]
+  - 'button "콘텐츠 표시: Calendar"':
+    - generic: 표시
+    - img: expand_more
+  - img: info
+  - generic: 데이터 유형 1개 중 0개 선택됨
+  - heading "연락처" [level=3]
+  - 'button "콘텐츠 표시: 연락처"':
+    - generic: 표시
+    - img: expand_more
+  - img: info
+  - generic: 데이터 유형 1개 중 0개 선택됨
+  - heading "앱 활동" [level=3]
+  - 'button "콘텐츠 숨기기: 앱 활동" [expanded] [active]':
+    - generic: 숨기기
+    - img: expand_less
+  - checkbox "앱 상호작용 자세히" [checked]
+  - generic: 앱 상호작용
+  - button "자세히":
+    - img: help
+  - checkbox "앱 내 검색 기록 자세히"
+  - generic: 앱 내 검색 기록
+  - button "자세히":
+    - img: help
+  - checkbox "설치된 앱 자세히"
+  - generic: 설치된 앱
+  - button "자세히":
+    - img: help
+  - checkbox "기타 사용자 제작 콘텐츠 자세히"
+  - generic: 기타 사용자 제작 콘텐츠
+  - button "자세히":
+    - img: help
+  - checkbox "기타 작업 자세히"
+  - generic: 기타 작업
+  - button "자세히":
+    - img: help
+  - heading "웹 탐색" [level=3]
+  - 'button "콘텐츠 표시: 웹 탐색"':
+    - generic: 표시
+    - img: expand_more
+  - img: info
+  - generic: 데이터 유형 1개 중 0개 선택됨
+  - heading "앱 정보 및 성능" [level=3]
+  - 'button "콘텐츠 표시: 앱 정보 및 성능"':
+    - generic: 표시
+    - img: expand_more
+  - img: check_circle
+  - generic: 데이터 유형 3개 중 2개 선택됨
+  - heading "기기 또는 기타 ID" [level=3]
+  - 'button "콘텐츠 표시: 기기 또는 기타 ID"':
+    - generic: 표시
+    - img: expand_more
+  - img: check_circle
+  - generic: 데이터 유형 1개 중 1개 선택됨
+- generic: 3/5단계, 데이터 유형
+- button "다음":
+  - generic: 다음
+- button "뒤로":
+  - generic: 뒤로
+- button "임시저장" [disabled]:
+  - generic: 임시저장
+- button "변경사항 취소" [disabled]:
+  - generic: 변경사항 취소
+- link "제품 업데이트":
+  - /url: https://play.google.com/console/about/whats-new/
+- link "상태 대시보드":
+  - /url: https://status.play.google.com/
+- link "Google Play 측정항목":
+  - /url: /console/metrics
+- link "도움말":
+  - /url: /console/u/1/developers/8167178996186484652/help-and-support?app=4972093298137756985
+- generic: © 2026 Google
+- link "개인 정보 보호":
+  - /url: https://www.google.com/policies/privacy/
+- link "개발자 배포 계약":
+  - /url: https://play.google.com/about/developer-distribution-agreement.html
+- link "서비스 약관":
+  - /url: https://play.google.com/about/console/terms-of-service/

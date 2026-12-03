@@ -1,0 +1,16 @@
+{
+  "normalApkRestored": true,
+  "installedSha256": "8a6e4998dc5714cd3470d6cae36bfa72e08b939bafb90d07087cbd872619a0dd",
+  "settingsRestored": {
+    "show_ime_with_hard_keyboard": "null",
+    "stylus_handwriting_enabled": "null"
+  },
+  "fontScale": "1.0",
+  "avdName": "Pixel_3",
+  "androidRelease": "16",
+  "sdk": "36",
+  "webviewVersion": "157.0.8103.50",
+  "normalAppRunning": true,
+  "fatalRuntimeException": false,
+  "noNewAnrAfterQaRestart": true
+}

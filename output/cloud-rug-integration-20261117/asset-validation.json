@@ -1,0 +1,22 @@
+{
+  "source": "design/rooms/rainy_window/items/cloud_rug-v1.png",
+  "packagingSource": "design/png-sources/rooms/shared_items/cloud_rug.png",
+  "asset": "assets/rooms/shared_items/cloud_rug.webp",
+  "sourceUnchanged": true,
+  "size": [
+    1774,
+    887
+  ],
+  "bytes": 95558,
+  "alphaExact": true,
+  "visiblePsnrDb": 43.14,
+  "assetSha256": "542394d1bbf078b4b593c561f6847bffb0a7ab52e2536da5582fe5af8dab5534",
+  "catalogId": "decor-cloud-rug",
+  "unlockMethod": "rewardedAd",
+  "rewardedAdTarget": 2,
+  "surfaces": [
+    "rug"
+  ],
+  "category": "wallAndFloor",
+  "flutterTestsPassed": 146
+}

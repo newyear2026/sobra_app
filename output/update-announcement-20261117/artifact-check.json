@@ -1,0 +1,45 @@
+{
+  "version_name": "1.0.20",
+  "version_code": "33",
+  "debuggable": "false",
+  "bytes": 125958302,
+  "sha256": "966761fe6be12c6d0166a10c5b9bf5b8bb55925768c1081287076556ee81cc65",
+  "assets": {
+    "assets/events/update-goals-2026.png": {
+      "matches_source": true,
+      "bytes": 1512387
+    },
+    "assets/events/update-companion-2026.png": {
+      "matches_source": true,
+      "bytes": 1639209
+    },
+    "assets/rooms/shared_items/cloud_rug.webp": {
+      "matches_source": true,
+      "bytes": 95558
+    },
+    "assets/characters/axolotl/activity-12.webp": {
+      "matches_source": true,
+      "bytes": 296674
+    },
+    "assets/characters/axolotl/success-12.webp": {
+      "matches_source": true,
+      "bytes": 322808
+    },
+    "assets/characters/axolotl/idle-8.webp": {
+      "matches_source": true,
+      "bytes": 200510
+    },
+    "assets/characters/axolotl/processing-12.webp": {
+      "matches_source": true,
+      "bytes": 306864
+    },
+    "assets/characters/axolotl/warning-8.webp": {
+      "matches_source": true,
+      "bytes": 201654
+    },
+    "assets/characters/axolotl/positive-12.webp": {
+      "matches_source": true,
+      "bytes": 367876
+    }
+  }
+}

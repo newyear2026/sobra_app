@@ -1,0 +1,10 @@
+{
+  "productionPreferencesCount": 8,
+  "productionPreferencesSha256": "1ce3c662743fbd2c957cb03bf7f9a58ba40ef231f19afa36d8b8dc759188777c",
+  "settings": {
+    "show_ime_with_hard_keyboard": null,
+    "stylus_handwriting_enabled": null,
+    "font_scale": "1.0"
+  },
+  "comparison": "XML type, attributes and value; excludes formatting whitespace"
+}

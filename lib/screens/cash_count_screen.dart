@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import '../l10n/labels.dart';
 import '../models/cash_reconciliation.dart';
+import '../models/currency.dart';
 import '../models/expense_entry.dart';
 import '../models/income_entry.dart';
 import '../models/xp_event.dart';
@@ -35,10 +34,12 @@ class _CashCountScreenState extends State<CashCountScreen> {
     super.dispose();
   }
 
-  int? get _actual => parseNonNegativeAmount(_controller.text);
+  int? _actualIn(Currency currency) => AppLocalizations.of(
+    context,
+  ).readNonNegativeAmount(currency, _controller.text);
 
   Future<void> _confirm(SobraStore store) async {
-    final actual = _actual;
+    final actual = _actualIn(store.currency);
     if (actual == null || _saving) return;
     final difference = store.hasCashBaseline
         ? actual - store.expectedCashCentavos
@@ -68,7 +69,15 @@ class _CashCountScreenState extends State<CashCountScreen> {
           note: _noteController.text,
           incomeAllocation: _incomeAllocation,
         );
-        xpNotice = store.takePendingXpNotice();
+        final pending = store.pendingXpNotice;
+        // A level-up stays queued so AppShell can celebrate on a living
+        // route. Taking it here and then popping would show the card
+        // against a deactivated context — and consume the only copy.
+        if (pending?.newLevel == null) {
+          xpNotice = store.takePendingXpNotice();
+        } else {
+          xpNotice = pending;
+        }
       });
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -76,22 +85,18 @@ class _CashCountScreenState extends State<CashCountScreen> {
     // The count screen stays put on a failure. Popping back to Inicio would
     // show the old estimate as though the recount had been accepted.
     if (!saved || !mounted) return;
-    Navigator.pop(context);
     final notice = xpNotice;
-    final newLevel = notice?.newLevel;
-    if (newLevel != null) {
-      // The count that crossed a level boundary: celebrate over the screen
-      // underneath instead of racing a toast against the pop transition.
-      unawaited(showLevelUpCelebration(context, newLevel));
+    if (notice?.newLevel != null) {
+      Navigator.pop(context);
       return;
     }
+    final bar = notice == null
+        ? SnackBar(content: Text(l10n.cashCountSavedWithoutDuplicates))
+        : xpSnackBar(context, notice);
+    Navigator.pop(context);
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        notice == null
-            ? SnackBar(content: Text(l10n.cashCountSavedWithoutDuplicates))
-            : xpSnackBar(notice),
-      );
+      ..showSnackBar(bar);
   }
 
   @override
@@ -99,7 +104,7 @@ class _CashCountScreenState extends State<CashCountScreen> {
     final l10n = AppLocalizations.of(context);
     final store = SobraScope.of(context);
     final currency = store.currency;
-    final actual = _actual;
+    final actual = _actualIn(currency);
     final difference = actual == null || !store.hasCashBaseline
         ? null
         : actual - store.expectedCashCentavos;
@@ -131,15 +136,14 @@ class _CashCountScreenState extends State<CashCountScreen> {
                 TextField(
                   controller: _controller,
                   onChanged: (_) => setState(() => _resolution = null),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
+                  keyboardType: amountKeyboardType(currency),
+                  inputFormatters: l10n.amountFormatters(currency),
                   textAlign: TextAlign.center,
                   style: pixelText(size: 38, bold: true, color: AppColors.teal),
                   decoration: InputDecoration(
                     prefixText: currency.symbol,
                     hintText: '—',
-                    suffixText: currency.code,
+                    suffixText: l10n.currencyUnit(currency),
                   ),
                 ),
                 const SizedBox(height: 18),
@@ -211,10 +215,10 @@ class _CashCountScreenState extends State<CashCountScreen> {
                           ? l10n.cashCountBalanced
                           : isMissing
                           ? l10n.cashCountShort(
-                              formatMoney(currency, difference.abs()),
+                              l10n.money(currency, difference.abs()),
                             )
                           : l10n.cashCountExtra(
-                              formatMoney(currency, difference!.abs()),
+                              l10n.money(currency, difference!.abs()),
                             ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
@@ -372,10 +376,10 @@ class _AmountCard extends StatelessWidget {
           Text(label, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 4),
           FittedBox(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             fit: BoxFit.scaleDown,
             child: Text(
-              formatMoney(currency, value),
+              AppLocalizations.of(context).money(currency, value),
               style: pixelText(size: 19, bold: true),
             ),
           ),

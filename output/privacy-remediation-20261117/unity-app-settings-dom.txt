@@ -1,0 +1,158 @@
+- alert:
+  - generic: Enable Developer Data collection and usage to unlock advanced optimization, insights and full product capabilities
+  - button: Configure Developer Data Settings
+  - button:
+- banner:
+  - link:
+    - /url: /organizations/4674138126444
+    - generic: Unity
+  - textbox:
+    - /placeholder: Search...
+  - generic: ⌘ K
+  - link:
+    - /url: /organizations/4674138126444/dashboard-support
+  - button:
+  - button:
+  - button:
+    - generic: asdf8071
+    - generic: 오
+- link:
+  - /url: /organizations/4674138126444/dashboard
+  - heading [level=4]: Home
+- link:
+  - /url: /organizations/4674138126444/projects/372ffbab-685d-4507-845a-612d818848cb
+  - heading [level=4]: Development
+- link:
+  - /url: /organizations/4674138126444/acquire-v2/overview
+  - heading [level=4]: User Acquisition
+- link:
+  - /url: /organizations/4674138126444/monetization-v2/overview
+  - heading [level=4]: Monetization
+- link:
+  - /url: /organizations/4674138126444/monetization-v2/overview
+  - generic: Overview
+- link:
+  - /url: /organizations/4674138126444/monetization-v2/placements
+  - generic: Placements
+- link:
+  - /url: /organizations/4674138126444/monetization-v2/apps
+  - generic: Apps
+- link:
+  - /url: /organizations/4674138126444/monetization-v2/reporting/performance
+  - generic: Performance
+- link:
+  - /url: /organizations/4674138126444/projects/372ffbab-685d-4507-845a-612d818848cb/monetization/ad-blocking-combined
+  - generic: Ad controls
+- link:
+  - /url: /organizations/4674138126444/monetization-v2/payments
+  - generic: Payments
+- link:
+  - /url: /organizations/4674138126444/webshop
+  - generic: Webshop
+- button:
+  - generic: Settings
+- link:
+  - /url: /organizations/4674138126444/monetization-v2/test-devices
+  - generic: Test device
+- link:
+  - /url: /organizations/4674138126444/monetization-v2/api-management
+  - generic: API management
+- link:
+  - /url: /organizations/4674138126444/monetization-v2/settings
+  - generic: Organization
+- button: Share feedback
+- button:
+- main:
+  - button:
+  - heading [level=1]: "Sobrita: Pixel Pet Budget"
+  - generic: Google Play
+  - heading [level=2]: General settings
+  - rowgroup:
+    - generic: Project
+    - link:
+      - /url: /organizations/4674138126444/projects/372ffbab-685d-4507-845a-612d818848cb
+      - text: "Sobrita: Pixel Pet Budget"
+    - generic: Store ID
+    - paragraph:
+      - link:
+        - /url: https://play.google.com/store/apps/details?id=com.sobra.app.sobra_app
+        - text: com.sobra.app.sobra_app
+    - button:
+    - button:
+    - row:
+      - generic: App name
+      - cell:
+        - paragraph: "Sobrita: Pixel Pet Budget"
+        - button:
+      - button:
+    - row:
+      - text: API purchase key
+      - cell: Not set yet
+      - button:
+  - tablist:
+    - tab [selected]: User Acquisition
+    - tab: Monetization
+  - heading [level=2]: MMP settings
+  - text: Game ID
+  - text: "800436544"
+  - button:
+  - generic: Attribution provider
+  - generic: Not set
+  - button:
+  - generic: Click URL
+  - generic: Not set
+  - generic: Start (Impression) URL
+  - generic: Not set
+  - heading [level=2]: Child-directed ad network settings
+  - text: Child-directed designation
+  - paragraph: This is a general audience app that is not directed to children
+  - button:
+- iframe [id="intercom-frame"]
+- dialog "Put your data to work Unified data. Smarter optimization. Full control. We've made recommendations for collection and usage settings to help you make the most of Developer Data. Customize your default Developer Data settings for new projects created in your Unity organization. You can modify your settings at any time. Apply your organization's default settings to all 15 unconfigured projects, or adjust them before saving. Select projects close":
+  - heading "Put your data to work Unified data. Smarter optimization. Full control." [level=3]:
+    - paragraph: Put your data to work
+    - paragraph: Unified data. Smarter optimization. Full control.
+  - paragraph:
+    - text: We've made recommendations for collection and usage settings to help you make the most of Developer Data. Customize your default
+    - link "Developer Data":
+      - /url: https://docs.unity.com/cloud/en-us/developer-data-framework/developer-data-settings
+      - text: Developer Data
+    - text: settings for new projects created in your Unity organization. You can modify your settings at any time.
+    - text: Apply your organization's default settings to all 15 unconfigured projects, or adjust them before saving.
+    - button "Select projects"
+  - button "close" [active]:
+  - generic: Developer Data collection
+  - text: Allow Unity to collect the following Developer Data on your behalf.
+  - link "Learn more":
+    - /url: https://docs.unity.com/en-us/cloud/developer-data/collection-settings
+    - text: Learn more
+  - button "Manage"
+  - separator
+  - button "Essential data":
+    - generic: Essential data
+  - button "Additional recommended data":
+    - generic: Additional recommended data
+  - generic: Developer Data usage
+  - text: Allow Unity to use your Developer Data for the following purposes.
+  - link "Learn more":
+    - /url: https://docs.unity.com/en-us/cloud/developer-data/data-usage-settings
+    - text: Learn more
+  - button "Manage"
+  - separator
+  - button "Your Unity products and services":
+    - generic: Your Unity products and services
+  - button "Modeling contributions and aggregated insights":
+    - generic: Modeling contributions and aggregated insights
+  - button "Customer facing features and functionality":
+    - generic: Customer facing features and functionality
+  - button "Technical Support":
+    - generic: Technical Support
+  - button "Recommendations for your business":
+    - generic: Recommendations for your business
+  - checkbox "As the result of my settings, I acknowledge that data will be shared with Unity as an independent controller under the Unity Data Processing Addendum."
+  - text: As the result of my settings, I acknowledge that data will be shared with Unity as an independent controller under the
+  - link "Unity Data Processing Addendum.":
+    - /url: https://unity.com/legal/unity-data-processing-addendum-dpa
+    - text: Unity Data Processing Addendum.
+  - button "Remind me later"
+  - button "Save" [disabled]

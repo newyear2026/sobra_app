@@ -1,0 +1,23 @@
+Use case: stylized-concept.
+Create one polished visual concept board for a single coherent new collectible character + background + decor pack for the existing Sobrita mobile budget companion. This is a Korean-language art recommendation sheet, NOT an app redesign or working UI.
+
+Theme title (verbatim, large readable Korean): "비 오는 창가"
+Small subtitle: "아홀로틀과 함께하는 작은 휴식"
+Target dimensions: landscape 1536 x 1024. Elegant warm ivory canvas, dark navy typography, teal accents, spacious editorial hierarchy. NO option number.
+
+Input images are visual STYLE REFERENCES ONLY: existing Michi cat and capybara define the family resemblance; the existing empty room defines perspective and furniture scale; the round wooden table defines decor pixel treatment. Do not redraw the cat or capybara as the new character. Match the existing richly shaded pixel-art illustration, crisp stepped edges, dark navy outlines, chubby body, expressive eyes, charming non-3D shading. Not flat vector, not plastic 3D, not watercolor.
+
+Composition: one coherent pack, generous spacing. Left approximately 56%: a large room vignette, straight-on wall and gently receding floor matching the room reference. Right approximately 44%: a large isolated hero character at top and a neatly spaced 2x3 collection of SIX isolated props below. Scene and isolated assets must show the same designs. Small Korean names beneath objects. No phone frame, dashboard, charts, navigation, prices, badges, statistics, fake buttons, or visual clutter.
+
+New character: a pastel blush-pink AXOLOTL, three soft coral external gill branches on each side of its head, round face, glossy deep brown expressive eyes, cream belly, tiny seated feet and paws, gently curving visible finned tail, familiar teal collar and square gold tag. Friendly and readable at small app size, animal-like rather than human. Label "아홀로틀". Show one main seated pose, optionally one tiny smiling expression beside it, not a sprite sheet.
+
+Room vignette: cozy ivory room with honey oak floor, large teal-trim window showing gentle rain over a soft blue city skyline, muted blue-gray daylight and one warm small light. Leave open floor around the little axolotl in the lower center; animal is 23% of scene height. Put props naturally around it without obscuring the character or turning the floor into an aquarium. Existing simple side table may support a tabletop prop.
+
+SIX new decor assets, each visibly distinct and plausible in this room:
+"구름 러그" — rounded pale blue cloud-shaped floor rug.
+"빗방울 모빌" — small hanging mobile of three blue glass raindrops and a cloud.
+"수초 유리병" — closed tabletop glass aquatic plant jar with two green stems and pebbles, no fish.
+"버섯 무드등" — squat coral mushroom lamp with warm cream underside.
+"조개 쿠션" — soft ivory scallop-shaped floor cushion.
+"찻잔 트레이" — small oval wood tray with one mint tea mug and folded napkin.
+Maintain coherent soft coral/teal/ivory palette, all object edges crisp and visible, high quality small game decor feel. Do not add props beyond the six and one simple support table. No logos or watermark. This board is a concept preview, not a production sprite sheet.

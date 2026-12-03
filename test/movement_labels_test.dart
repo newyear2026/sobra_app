@@ -237,7 +237,7 @@ void main() {
 
     // The home widget is the one surface that cannot look up its own words.
     // This is the seam that carries them to it, end to end.
-    testWidgets('the running app hands the sync its labeller', (tester) async {
+    testWidgets('the running app hands the sync its words', (tester) async {
       useSpanishDevice(tester);
       final store = await seeded();
       await store.addExpense(
@@ -273,6 +273,10 @@ void main() {
       await tester.pump();
 
       expect(updates.last['movement1Title'], 'Comida');
+      // Named after the schedule, as Inicio's headline is; a schedule with
+      // no fixed payday is named by the cycle's last day.
+      expect(updates.last['todayLeftText'], 'Te queda hasta el 15 sep');
+      expect(updates.last['registerExpenseText'], 'Registrar gasto');
     });
   });
 }

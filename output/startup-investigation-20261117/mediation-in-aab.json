@@ -1,0 +1,10 @@
+{
+  "bundle": "/Users/jaewook/dev_app/sobra_app/output/update-announcement-20261117/sobrita-1.0.20+33-release.aab",
+  "sha256": "966761fe6be12c6d0166a10c5b9bf5b8bb55925768c1081287076556ee81cc65",
+  "defined_classes": {
+    "Lcom/google/ads/mediation/unity/UnityMediationAdapter;": "base/dex/classes.dex",
+    "Lcom/google/ads/mediation/vungle/VungleMediationAdapter;": "base/dex/classes.dex",
+    "Lcom/unity3d/ads/UnityAds;": "base/dex/classes.dex",
+    "Lcom/vungle/ads/VungleAds;": "base/dex/classes.dex"
+  }
+}

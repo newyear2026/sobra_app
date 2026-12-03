@@ -67,12 +67,13 @@ void main() {
     await tester.pumpWidget(SobraApp(store: store));
     await tester.pump();
 
-    expect(find.text('Hoy te queda'), findsOneWidget);
-    expect(find.text('\$1,142.85 MXN'), findsOneWidget);
-    expect(
-      find.text('Límite de hoy \$1,142.85 · Quedan \$8,000 en el ciclo'),
-      findsOneWidget,
-    );
+    // The headline is the quincena's money; the day has a tile of its own.
+    expect(find.text('Te queda esta quincena'), findsOneWidget);
+    expect(find.text('\$8,000 MXN'), findsOneWidget);
+    expect(find.text('Llevas \$1,000 de \$9,000'), findsOneWidget);
+    expect(find.text('Hoy puedes gastar'), findsOneWidget);
+    expect(find.text('\$1,142.85'), findsOneWidget);
+    expect(find.text('Límite de hoy \$1,142.85'), findsOneWidget);
   });
 
   testWidgets('Inicio reads back the today case exactly', (tester) async {
@@ -81,9 +82,10 @@ void main() {
     await tester.pumpWidget(SobraApp(store: store));
     await tester.pump();
 
-    expect(find.text('\$285.71 MXN'), findsOneWidget);
+    expect(find.text('\$8,000 MXN'), findsOneWidget);
+    expect(find.text('\$285.71'), findsOneWidget);
     expect(
-      find.text('Límite de hoy \$1,285.71 · Quedan \$8,000 en el ciclo'),
+      find.text('Límite de hoy \$1,285.71 · gastaste \$1,000'),
       findsOneWidget,
     );
   });

@@ -1,0 +1,89 @@
+{
+  "result": "passed",
+  "device": "Pixel_3",
+  "android": "16 / API 36",
+  "pixels": [
+    1080,
+    2160
+  ],
+  "density": 2.75,
+  "input": "Android adb input with on-screen keyboard; read-only Dart VM snapshots",
+  "financialCheckpoints": [
+    {
+      "name": "04-goal-before",
+      "available": 420000,
+      "expenses": 0,
+      "cash": 500000,
+      "passed": true
+    },
+    {
+      "name": "06-purchased",
+      "available": 305000,
+      "expenses": 1,
+      "cash": 500000,
+      "passed": true
+    },
+    {
+      "name": "08-edited",
+      "available": 310000,
+      "expenses": 1,
+      "cash": 500000,
+      "passed": true
+    },
+    {
+      "name": "09-deleted",
+      "available": 420000,
+      "expenses": 0,
+      "cash": 500000,
+      "passed": true
+    },
+    {
+      "name": "10-undo",
+      "available": 310000,
+      "expenses": 1,
+      "cash": 500000,
+      "passed": true
+    },
+    {
+      "name": "11-reordered",
+      "available": 310000,
+      "expenses": 1,
+      "cash": 500000,
+      "passed": true
+    },
+    {
+      "name": "13-restarted",
+      "available": 310000,
+      "expenses": 1,
+      "cash": 500000,
+      "passed": true
+    },
+    {
+      "name": "14-cash-purchase",
+      "available": 210000,
+      "expenses": 2,
+      "cash": 400000,
+      "passed": true
+    },
+    {
+      "name": "15-cash-deleted",
+      "available": 310000,
+      "expenses": 1,
+      "cash": 500000,
+      "passed": true
+    }
+  ],
+  "todayRemainingCentavos": 42857,
+  "cycleBudgetCentavos": 300000,
+  "originalLedgerUnchanged": true,
+  "nativePersistence": true,
+  "nativeBackNavigation": true,
+  "normalAppRestored": true,
+  "keyboardReturnFixed": true,
+  "multipleItemsCopyFixed": true,
+  "largeSystemFontScale": 1.3,
+  "effectiveTextScaleAt16sp": 1.2625000476837158,
+  "limitations": [
+    "No real merchant checkout or automatic price import was exercised."
+  ]
+}

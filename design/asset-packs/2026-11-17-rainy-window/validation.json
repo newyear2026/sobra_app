@@ -1,0 +1,145 @@
+{
+  "design/characters/axolotl/base-v1.png": {
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      56,
+      61,
+      1165,
+      1174
+    ],
+    "fully_transparent_fraction": 0.4973,
+    "partially_transparent_fraction": 0.5022,
+    "opaque_fraction": 0.0005,
+    "max_edge_alpha": 1,
+    "checks_passed": [
+      "RGBA",
+      "transparent_background",
+      "visible_content_inside_canvas_at_alpha_16"
+    ],
+    "note": "Low alpha (1/255) pixels exist at canvas edges, as in existing source art; preserve original and clean during future sprite normalization."
+  },
+  "design/rooms/rainy_window/items/cloud_rug-v1.png": {
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      62,
+      213,
+      1712,
+      695
+    ],
+    "fully_transparent_fraction": 0.6022,
+    "partially_transparent_fraction": 0.397,
+    "opaque_fraction": 0.0008,
+    "max_edge_alpha": 1,
+    "checks_passed": [
+      "RGBA",
+      "transparent_background",
+      "visible_content_inside_canvas_at_alpha_16"
+    ],
+    "note": "Low alpha (1/255) pixels exist at canvas edges, as in existing source art; preserve original and clean during future sprite normalization."
+  },
+  "design/rooms/rainy_window/items/raindrop_mobile-v1.png": {
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      279,
+      61,
+      975,
+      1193
+    ],
+    "fully_transparent_fraction": 0.7794,
+    "partially_transparent_fraction": 0.2189,
+    "opaque_fraction": 0.0018,
+    "max_edge_alpha": 1,
+    "checks_passed": [
+      "RGBA",
+      "transparent_background",
+      "visible_content_inside_canvas_at_alpha_16"
+    ],
+    "note": "Low alpha (1/255) pixels exist at canvas edges, as in existing source art; preserve original and clean during future sprite normalization."
+  },
+  "design/rooms/rainy_window/items/mushroom_lamp-v1.png": {
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      179,
+      203,
+      1076,
+      1094
+    ],
+    "fully_transparent_fraction": 0.659,
+    "partially_transparent_fraction": 0.3399,
+    "opaque_fraction": 0.0012,
+    "max_edge_alpha": 1,
+    "checks_passed": [
+      "RGBA",
+      "transparent_background",
+      "visible_content_inside_canvas_at_alpha_16"
+    ],
+    "note": "Low alpha (1/255) pixels exist at canvas edges, as in existing source art; preserve original and clean during future sprite normalization."
+  },
+  "design/characters/michi/base-v2.png": {
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      234,
+      28,
+      1101,
+      1206
+    ],
+    "fully_transparent_fraction": 0.5513,
+    "partially_transparent_fraction": 0.4482,
+    "opaque_fraction": 0.0005,
+    "max_edge_alpha": 1
+  },
+  "design/characters/capybara/base-v1.png": {
+    "size": [
+      1306,
+      1205
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      257,
+      170,
+      1096,
+      1094
+    ],
+    "fully_transparent_fraction": 0.6516,
+    "partially_transparent_fraction": 0.3482,
+    "opaque_fraction": 0.0003,
+    "max_edge_alpha": 0
+  },
+  "assets/rooms/shared_items/round_side_table.webp": {
+    "size": [
+      1230,
+      1278
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      147,
+      273,
+      1083,
+      1084
+    ],
+    "fully_transparent_fraction": 0.684,
+    "partially_transparent_fraction": 0.3149,
+    "opaque_fraction": 0.0011,
+    "max_edge_alpha": 1
+  }
+}

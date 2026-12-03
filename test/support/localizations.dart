@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sobra_app/l10n/generated/app_localizations.dart';
+import 'package:sobra_app/l10n/gulf_numbers.dart';
 
 /// What `SobraApp` installs, so a test that renders one screen resolves text
 /// the same way the running app does.
@@ -9,7 +10,7 @@ import 'package:sobra_app/l10n/generated/app_localizations.dart';
 /// A widget that looks up [AppLocalizations] throws without these, which is
 /// the failure mode a test harness should not have to rediscover.
 const sobraLocalizationsDelegates = <LocalizationsDelegate<Object?>>[
-  AppLocalizations.delegate,
+  SobraLocalizationsDelegate(),
   GlobalMaterialLocalizations.delegate,
   GlobalWidgetsLocalizations.delegate,
   GlobalCupertinoLocalizations.delegate,
