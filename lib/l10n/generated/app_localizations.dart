@@ -5858,6 +5858,48 @@ abstract class AppLocalizations {
   /// **'Al guardar un gasto o un ingreso ves cómo cambió tu dinero. Los ingresos van al presupuesto o a tus ahorros, tú eliges.'**
   String get releaseNote1022Saved;
 
+  /// No description provided for @releaseTourExpenseTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira cuánto te queda\ntras cada gasto'**
+  String get releaseTourExpenseTitle;
+
+  /// No description provided for @releaseTourCoffee.
+  ///
+  /// In es, this message translates to:
+  /// **'Un café'**
+  String get releaseTourCoffee;
+
+  /// No description provided for @releaseTourExpenseHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Al guardar el gasto, verás cuánto te queda.'**
+  String get releaseTourExpenseHint;
+
+  /// No description provided for @releaseTourSavingsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige de dónde\nsale tu ahorro'**
+  String get releaseTourSavingsTitle;
+
+  /// No description provided for @releaseTourSavingsExample.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejemplo · Si ahorras {amount}'**
+  String releaseTourSavingsExample(String amount);
+
+  /// No description provided for @releaseTourUnchanged.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin cambios'**
+  String get releaseTourUnchanged;
+
+  /// No description provided for @releaseTourMoneyDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get releaseTourMoneyDone;
+
   /// No description provided for @releaseTourGoalsTitle.
   ///
   /// In es, this message translates to:

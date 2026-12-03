@@ -3316,6 +3316,29 @@ class AppLocalizationsJa extends AppLocalizations {
       '支出や収入を保存すると、お金がどう変わったかを表示します。収入は予算に追加するか貯金するかを選べます。';
 
   @override
+  String get releaseTourExpenseTitle => '支出を記録すると\n残りの金額がわかります';
+
+  @override
+  String get releaseTourCoffee => 'コーヒー代';
+
+  @override
+  String get releaseTourExpenseHint => '保存するとすぐに残高を確認できます。';
+
+  @override
+  String get releaseTourSavingsTitle => 'どのお金から貯めるか\n選べます';
+
+  @override
+  String releaseTourSavingsExample(String amount) {
+    return '例 · $amountを貯めるとき';
+  }
+
+  @override
+  String get releaseTourUnchanged => '生活費はそのまま';
+
+  @override
+  String get releaseTourMoneyDone => 'わかりました';
+
+  @override
   String get releaseTourGoalsTitle => 'ほしいものを\nひとつの目標に';
 
   @override

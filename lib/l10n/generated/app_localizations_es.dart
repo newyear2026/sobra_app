@@ -3436,6 +3436,30 @@ class AppLocalizationsEs extends AppLocalizations {
       'Al guardar un gasto o un ingreso ves cómo cambió tu dinero. Los ingresos van al presupuesto o a tus ahorros, tú eliges.';
 
   @override
+  String get releaseTourExpenseTitle => 'Mira cuánto te queda\ntras cada gasto';
+
+  @override
+  String get releaseTourCoffee => 'Un café';
+
+  @override
+  String get releaseTourExpenseHint =>
+      'Al guardar el gasto, verás cuánto te queda.';
+
+  @override
+  String get releaseTourSavingsTitle => 'Elige de dónde\nsale tu ahorro';
+
+  @override
+  String releaseTourSavingsExample(String amount) {
+    return 'Ejemplo · Si ahorras $amount';
+  }
+
+  @override
+  String get releaseTourUnchanged => 'Sin cambios';
+
+  @override
+  String get releaseTourMoneyDone => 'Entendido';
+
+  @override
   String get releaseTourGoalsTitle => 'Todo lo que quieres,\nen una sola meta';
 
   @override

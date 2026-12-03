@@ -3432,6 +3432,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Saving an expense or income shows how your money changed. You choose whether income goes to your budget or your savings.';
 
   @override
+  String get releaseTourExpenseTitle => 'See what’s left after\neach expense';
+
+  @override
+  String get releaseTourCoffee => 'Coffee';
+
+  @override
+  String get releaseTourExpenseHint =>
+      'Check your balance as soon as you save an expense.';
+
+  @override
+  String get releaseTourSavingsTitle => 'Choose where your\nsavings come from';
+
+  @override
+  String releaseTourSavingsExample(String amount) {
+    return 'Example · Saving $amount';
+  }
+
+  @override
+  String get releaseTourUnchanged => 'Budget unchanged';
+
+  @override
+  String get releaseTourMoneyDone => 'Got it';
+
+  @override
   String get releaseTourGoalsTitle => 'Everything you want,\none savings goal';
 
   @override

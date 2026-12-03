@@ -6,6 +6,7 @@ import '../data/release_notes.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_theme.dart';
 import 'pixel_ui.dart';
+import 'release_money_example.dart';
 
 /// Shared by the once-per-update announcement and its Settings replay.
 /// Images contain no words; even the illustrated product labels use l10n.
@@ -52,12 +53,19 @@ class _ReleaseHighlightsDialogState extends State<ReleaseHighlightsDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final count = widget.note.highlights.length;
+    final moneyTour =
+        widget.note.highlights.firstOrNull?.isMoneyExample ?? false;
     final isLast = _page == count - 1;
-    final actionLabel = isLast
-        ? (widget.onViewGift == null
-              ? l10n.releaseAnnouncementDone
-              : l10n.seasonalGiftView)
-        : l10n.releaseTourNext;
+    final actionLabel = switch ((
+      isLast,
+      widget.onViewGift != null,
+      moneyTour,
+    )) {
+      (false, _, _) => l10n.releaseTourNext,
+      (true, true, _) => l10n.seasonalGiftView,
+      (true, false, true) => l10n.releaseTourMoneyDone,
+      _ => l10n.releaseAnnouncementDone,
+    };
     void advance() {
       if (isLast) {
         if (widget.onViewGift case final viewGift?) {
@@ -73,13 +81,23 @@ class _ReleaseHighlightsDialogState extends State<ReleaseHighlightsDialog> {
     final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     final version = Text(
       'v${widget.note.version}',
-      style: pixelText(size: 13, bold: true, color: AppColors.tealInk),
+      style: pixelText(
+        size: moneyTour ? 15 : 13,
+        bold: true,
+        color: AppColors.tealInk,
+      ),
     );
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      insetPadding: EdgeInsets.symmetric(
+        horizontal: moneyTour ? 10 : 16,
+        vertical: 24,
+      ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 440, maxHeight: 740),
+        constraints: BoxConstraints(
+          maxWidth: 440,
+          maxHeight: moneyTour ? 784 : 740,
+        ),
         child: PixelCard(
           elevation: PixelElevation.hero,
           child: Column(
@@ -92,7 +110,10 @@ class _ReleaseHighlightsDialogState extends State<ReleaseHighlightsDialog> {
                       children: [
                         Text(
                           l10n.releaseNotesTitle,
-                          style: pixelText(size: 20, bold: true),
+                          style: pixelText(
+                            size: moneyTour ? 22 : 20,
+                            bold: true,
+                          ),
                         ),
                         if (largeText) version,
                       ],
@@ -186,6 +207,16 @@ class _HighlightPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final (title, lines, hint) = switch (highlight) {
+      ReleaseHighlight.expenseBalance => (
+        l10n.releaseTourExpenseTitle,
+        const <String>[],
+        l10n.releaseTourExpenseHint,
+      ),
+      ReleaseHighlight.savingsSources => (
+        l10n.releaseTourSavingsTitle,
+        const <String>[],
+        l10n.goalRecordSavings,
+      ),
       ReleaseHighlight.goalItems => (
         l10n.releaseTourGoalsTitle,
         [l10n.releaseTourGoalsOrder, l10n.releaseTourGoalsTrack],
@@ -220,68 +251,97 @@ class _HighlightPage extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: pixelText(
-              size: l10n.localeName == 'ko' ? 30 : 25,
+              size: l10n.localeName == 'ko'
+                  ? (highlight.isMoneyExample ? 35 : 30)
+                  : 25,
               bold: true,
-              height: 1.3,
+              height: highlight.isMoneyExample ? 1.2 : 1.3,
             ),
           ),
           const SizedBox(height: 14),
-          _HighlightArt(highlight: highlight),
-          const SizedBox(height: 12),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.tealSoft.withValues(alpha: 0.6),
-              border: Border.all(color: AppColors.tealInk, width: 2),
-            ),
-            child: Column(
-              children: [
-                for (final (index, line) in lines.indexed) ...[
-                  if (index > 0)
-                    const Divider(
-                      height: 1,
-                      thickness: 1,
-                      color: AppColors.tealInk,
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 10,
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.chevron_right,
-                          color: AppColors.tealInk,
-                          size: 20,
-                        ),
-                        const SizedBox(width: 4),
-                        Expanded(
-                          child: Text(
-                            line,
-                            style: pixelText(size: 17, bold: true, height: 1.4),
+          if (highlight.isMoneyExample)
+            ReleaseMoneyExample(highlight: highlight)
+          else ...[
+            _HighlightArt(highlight: highlight),
+            const SizedBox(height: 12),
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.tealSoft.withValues(alpha: 0.6),
+                border: Border.all(color: AppColors.tealInk, width: 2),
+              ),
+              child: Column(
+                children: [
+                  for (final (index, line) in lines.indexed) ...[
+                    if (index > 0)
+                      const Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: AppColors.tealInk,
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.chevron_right,
+                            color: AppColors.tealInk,
+                            size: 20,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              line,
+                              style: pixelText(
+                                size: 17,
+                                bold: true,
+                                height: 1.4,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
+          ],
           const SizedBox(height: 10),
           ColoredBox(
             color: AppColors.tealSoft,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-              child: Text(
-                hint,
+              padding: EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: highlight.isMoneyExample ? 9 : 12,
+              ),
+              child: DefaultTextStyle(
                 textAlign: TextAlign.center,
                 style: pixelText(
-                  size: 16,
+                  size: highlight.isMoneyExample ? 19 : 16,
                   bold: true,
                   color: AppColors.tealInk,
                   height: 1.4,
                 ),
+                child: highlight == ReleaseHighlight.savingsSources
+                    ? Wrap(
+                        key: const ValueKey('release-tour-goal-path'),
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 6,
+                        children: [
+                          Text(l10n.goalTitle),
+                          const Icon(
+                            Icons.arrow_forward,
+                            size: 20,
+                            color: AppColors.tealInk,
+                          ),
+                          Text(hint),
+                        ],
+                      )
+                    : Text(hint),
               ),
             ),
           ),

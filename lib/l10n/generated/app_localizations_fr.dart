@@ -3470,6 +3470,31 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quand tu enregistres une dépense ou un revenu, tu vois comment ton argent a changé. Tu choisis si le revenu va au budget ou à l’épargne.';
 
   @override
+  String get releaseTourExpenseTitle =>
+      'Vois ce qu’il te reste\naprès chaque dépense';
+
+  @override
+  String get releaseTourCoffee => 'Un café';
+
+  @override
+  String get releaseTourExpenseHint =>
+      'Ton solde s’affiche dès que tu enregistres la dépense.';
+
+  @override
+  String get releaseTourSavingsTitle => 'Choisis d’où vient\nton épargne';
+
+  @override
+  String releaseTourSavingsExample(String amount) {
+    return 'Exemple · Tu épargnes $amount';
+  }
+
+  @override
+  String get releaseTourUnchanged => 'Budget inchangé';
+
+  @override
+  String get releaseTourMoneyDone => 'Compris';
+
+  @override
   String get releaseTourGoalsTitle => 'Toutes tes envies,\nun seul objectif';
 
   @override

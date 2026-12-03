@@ -3609,6 +3609,29 @@ class AppLocalizationsAr extends AppLocalizations {
       'عند حفظ مصروف أو دخل ترى كيف تغيّر مالك. وتختار إن كان الدخل يذهب إلى الميزانية أو إلى المدخرات.';
 
   @override
+  String get releaseTourExpenseTitle => 'اعرف كم تبقّى لك\nبعد كل مصروف';
+
+  @override
+  String get releaseTourCoffee => 'فنجان قهوة';
+
+  @override
+  String get releaseTourExpenseHint => 'يظهر المبلغ المتبقي فور حفظ المصروف.';
+
+  @override
+  String get releaseTourSavingsTitle => 'اختر مصدر\nمدّخراتك';
+
+  @override
+  String releaseTourSavingsExample(String amount) {
+    return 'مثال · عند ادّخار $amount';
+  }
+
+  @override
+  String get releaseTourUnchanged => 'الميزانية كما هي';
+
+  @override
+  String get releaseTourMoneyDone => 'فهمت';
+
+  @override
   String get releaseTourGoalsTitle => 'كل ما تتمنّاه\nفي هدف ادّخار واحد';
 
   @override

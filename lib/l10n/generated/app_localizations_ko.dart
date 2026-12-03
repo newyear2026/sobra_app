@@ -3320,6 +3320,29 @@ class AppLocalizationsKo extends AppLocalizations {
       '지출이나 수입을 저장하면 돈이 어떻게 바뀌었는지 알려 줘요. 수입은 예산에 더할지 저축할지 고를 수 있어요.';
 
   @override
+  String get releaseTourExpenseTitle => '지출을 기록하면\n남은 돈이 바로 보여요';
+
+  @override
+  String get releaseTourCoffee => '커피 한 잔';
+
+  @override
+  String get releaseTourExpenseHint => '내역을 저장하면 바로 확인할 수 있어요.';
+
+  @override
+  String get releaseTourSavingsTitle => '어디에서 저축할지\n직접 고를 수 있어요';
+
+  @override
+  String releaseTourSavingsExample(String amount) {
+    return '예시 · $amount 저축할 때';
+  }
+
+  @override
+  String get releaseTourUnchanged => '생활비 그대로';
+
+  @override
+  String get releaseTourMoneyDone => '확인했어요';
+
+  @override
   String get releaseTourGoalsTitle => '사고 싶은 물건을\n한 목표에 모아요';
 
   @override

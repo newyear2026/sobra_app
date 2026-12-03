@@ -233,3 +233,14 @@ final result: three sampled product imports passed
 - All eight production preference values remained unchanged under isolated QA. Restored the original installed APK and keyboard settings. A first-install debug startup ANR recovered; no new ANR occurred on the QA restart.
 - Hardened the Android QA input tool against truncated long-URL input. No production price-extraction changes were needed. Existing import/item regression tests: 28 passed; targeted QA-entry static analysis: no issues.
 - Evidence and scope: `output/goal-import-pixel3-20261117/README.md`, `gallery.html`, `validation.json`, `restoration.json`. Actual checkout, all merchant products, physical-device performance and CAPTCHA completion remain outside this check.
+
+## 2026-12-03 · v1.0.22 새로운 소식 · 지출과 저축
+
+- 선택한 순서는 3번 지출 예시 → 1번 저축 출처 비교다. [지출 시안](output/update-tour-1022/reference-expense.png)과 [저축 시안](output/update-tour-1022/reference-savings.png)을 기준으로 삼았다.
+- [안내 대화상자](lib/widgets/release_highlights_dialog.dart)와 [금액 예시](lib/widgets/release_money_example.dart)를 [버전별 소식](lib/data/release_notes.dart)에 연결했다. 이미지에는 글자가 없고, 예시 금액과 문구는 앱의 통화와 언어를 따른다.
+- [Flutter 테스트](test/release_money_tour_test.dart)에서 한국어와 USD를 설정하고 v1.0.21 사용자의 업데이트를 재현했다. 홈 위에 뜬 [첫 장](output/update-tour-1022/01-expense-ko.png)과 [둘째 장](output/update-tour-1022/02-savings-ko.png)을 390 × 844 화면에서 2배로 캡처했다. 실기기 캡처는 아니다.
+- 시안 852 × 1846과 구현 화면 780 × 1688을 각각 390 × 844 기준으로 맞춰 좌우로 비교했다. [1차 지출](output/update-tour-1022/compare-1-first.png)과 [1차 저축](output/update-tour-1022/compare-2-first.png)에서 경로 화살표가 네모로 표시됐고 영수증 하단 톱니와 글자 크기에 차이가 있었다. 방향을 따르는 기본 아이콘으로 교체하고 톱니를 16개로 맞춘 다음 제목, 금액, 삽화 아이콘을 키웠다.
+- [2차 지출](output/update-tour-1022/compare-1-second.png)과 [2차 저축](output/update-tour-1022/compare-2-second.png)에서 두 장의 순서, 페이지 표시, 다음과 확인했어요 버튼을 확인했다. 가로 780 기준 y=870부터 704 × 540 영역의 [영수증](output/update-tour-1022/detail-1.png)과 [저축 비교표](output/update-tour-1022/detail-2.png)도 비교했다. 금액과 경로가 잘리거나 깨지지 않는다. 시안과 남은 차이는 영수증 실선, 앱 글꼴과 크기, 다시 그린 삽화의 자세와 소품, 뒤에 보이는 실제 홈 화면이다.
+- 업데이트 시 한 번 표시, 신규 설치 시 생략, 설정에서 첫 장부터 다시 보기, 닫기, 안내 전후 잔액·저축액·거래 건수 유지를 확인했다. 320 × 568에서 글자 200%로 지원 언어 및 지역 설정 10개 모두 두 장의 본문과 버튼에 접근할 수 있었다.
+
+final result: passed

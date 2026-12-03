@@ -24,6 +24,8 @@ enum ReleaseNoteArt {
 
 /// Illustrated feature pages. Unlike seasonal art, these do not expire.
 enum ReleaseHighlight {
+  expenseBalance('assets/events/update-expense-1022.webp'),
+  savingsSources('assets/events/update-savings-1022.webp'),
   goalItems('assets/events/update-goals-2026.png'),
   companionAndRug('assets/events/update-companion-2026.png'),
   christmasGift('assets/events/christmas-gift-2026.webp'),
@@ -31,6 +33,8 @@ enum ReleaseHighlight {
 
   const ReleaseHighlight(this.asset);
   final String asset;
+
+  bool get isMoneyExample => this == expenseBalance || this == savingsSources;
 }
 
 class ReleaseNote {
@@ -97,6 +101,10 @@ final releaseNotes = <ReleaseNote>[
   ReleaseNote(
     version: '1.0.22',
     releasedOn: DateTime(2026, 12, 3),
+    highlights: [
+      ReleaseHighlight.expenseBalance,
+      ReleaseHighlight.savingsSources,
+    ],
     lines: [
       (l10n) => l10n.releaseNote1022Cycle,
       (l10n) => l10n.releaseNote1022Saved,

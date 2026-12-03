@@ -3462,6 +3462,31 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beim Speichern einer Ausgabe oder Einnahme siehst du, wie sich dein Geld verändert hat. Einnahmen gehen ins Budget oder ins Ersparte – du entscheidest.';
 
   @override
+  String get releaseTourExpenseTitle =>
+      'Nach jeder Ausgabe\nsiehst du den Rest';
+
+  @override
+  String get releaseTourCoffee => 'Ein Kaffee';
+
+  @override
+  String get releaseTourExpenseHint =>
+      'Direkt nach dem Speichern siehst du, wie viel übrig ist.';
+
+  @override
+  String get releaseTourSavingsTitle => 'Wähle, wovon du\nsparen möchtest';
+
+  @override
+  String releaseTourSavingsExample(String amount) {
+    return 'Beispiel · Du sparst $amount';
+  }
+
+  @override
+  String get releaseTourUnchanged => 'Budget bleibt gleich';
+
+  @override
+  String get releaseTourMoneyDone => 'Verstanden';
+
+  @override
   String get releaseTourGoalsTitle =>
       'Alles, was du möchtest,\nin einem Sparziel';
 
