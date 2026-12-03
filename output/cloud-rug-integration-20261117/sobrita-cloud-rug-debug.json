@@ -1,0 +1,11 @@
+{
+  "apk": "output/cloud-rug-integration-20261117/sobrita-cloud-rug-debug.apk",
+  "entryPoint": "lib/main.dart",
+  "buildMode": "debug",
+  "platform": "android-arm64",
+  "qaRewardProviderIncluded": false,
+  "cloudRugMatchesSource": true,
+  "axolotlIncluded": true,
+  "bytes": 166982271,
+  "sha256": "c218648273895ead9f47bc775aba38d3e69d82cef83954962938e11fb6608171"
+}

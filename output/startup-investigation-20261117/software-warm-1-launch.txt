@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.sobra.app.sobra_app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.sobra.app.sobra_app/.MainActivity
+TotalTime: 3011
+WaitTime: 3014
+Complete

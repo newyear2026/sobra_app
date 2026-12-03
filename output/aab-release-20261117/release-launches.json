@@ -1,0 +1,14 @@
+[
+  {
+    "run": 1,
+    "amStart": "Starting: Intent { cmp=com.sobra.app.sobra_app/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.sobra.app.sobra_app/.MainActivity\nTotalTime: 1955\nWaitTime: 1986\nComplete\n"
+  },
+  {
+    "run": 2,
+    "amStart": "Starting: Intent { cmp=com.sobra.app.sobra_app/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.sobra.app.sobra_app/.MainActivity\nTotalTime: 1815\nWaitTime: 1842\nComplete\n"
+  },
+  {
+    "run": 3,
+    "amStart": "Starting: Intent { cmp=com.sobra.app.sobra_app/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.sobra.app.sobra_app/.MainActivity\nTotalTime: 2412\nWaitTime: 2437\nComplete\n"
+  }
+]

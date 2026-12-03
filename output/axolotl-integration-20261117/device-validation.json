@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-17",
+  "device": "Pixel_3",
+  "rewardProvider": "simulated",
+  "flutterTestsPassed": 148,
+  "originalPreferencesUnchanged": true,
+  "checkpoints": {
+    "01-home-before": {
+      "characterId": "michi",
+      "axolotlOwned": false,
+      "axolotlAdProgress": 0,
+      "simulatedRewardsThisRun": 0,
+      "errors": []
+    },
+    "02-collection-locked": {
+      "characterId": "michi",
+      "axolotlOwned": false,
+      "axolotlAdProgress": 0,
+      "simulatedRewardsThisRun": 0,
+      "errors": []
+    },
+    "03-after-first-reward": {
+      "characterId": "michi",
+      "axolotlOwned": false,
+      "axolotlAdProgress": 1,
+      "simulatedRewardsThisRun": 1,
+      "errors": []
+    },
+    "04-unlocked": {
+      "characterId": "michi",
+      "axolotlOwned": true,
+      "axolotlAdProgress": 0,
+      "simulatedRewardsThisRun": 2,
+      "errors": []
+    },
+    "05-character-picker": {
+      "characterId": "michi",
+      "axolotlOwned": true,
+      "axolotlAdProgress": 0,
+      "simulatedRewardsThisRun": 2,
+      "errors": []
+    },
+    "06-room-selected": {
+      "characterId": "axolotl",
+      "axolotlOwned": true,
+      "axolotlAdProgress": 0,
+      "simulatedRewardsThisRun": 2,
+      "errors": []
+    },
+    "07-home-restarted": {
+      "characterId": "axolotl",
+      "axolotlOwned": true,
+      "axolotlAdProgress": 0,
+      "simulatedRewardsThisRun": 0,
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "unity-4.21.0.0.jar": {
+    "IABGPP": [],
+    "IABUSPrivacy": [],
+    "GppString": [],
+    "privacy.consent": [],
+    "ccpa_status": []
+  },
+  "unity-ads-4.20.1.jar": {
+    "IABGPP": [],
+    "IABUSPrivacy": [],
+    "GppString": [],
+    "privacy.consent": [
+      "com/unity3d/ads/core/data/datasource/AndroidDeveloperConsentDataSource.class"
+    ],
+    "ccpa_status": []
+  },
+  "unity-ads-4.21.0.jar": {
+    "IABGPP": [],
+    "IABUSPrivacy": [],
+    "GppString": [],
+    "privacy.consent": [
+      "com/unity3d/ads/core/data/datasource/AndroidDeveloperConsentDataSource.class"
+    ],
+    "ccpa_status": []
+  },
+  "vungle-ads-7.7.9.jar": {
+    "IABGPP": [],
+    "IABUSPrivacy": [],
+    "GppString": [],
+    "privacy.consent": [],
+    "ccpa_status": [
+      "com/vungle/ads/internal/privacy/PrivacyManager.class"
+    ]
+  }
+}

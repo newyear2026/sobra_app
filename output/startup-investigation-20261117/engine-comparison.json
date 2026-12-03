@@ -1,0 +1,16 @@
+{
+  "base/lib/arm64-v8a/libflutter.so": {
+    "sha256": [
+      "b80ef6a7b99dc31ffe021d03737f7ea9a374f214f426c8fc8fdb172eddf63e8a",
+      "b80ef6a7b99dc31ffe021d03737f7ea9a374f214f426c8fc8fdb172eddf63e8a"
+    ],
+    "unchanged": true
+  },
+  "base/dex/classes.dex": {
+    "sha256": [
+      "a3401b84862966a5fe016ff890d2d543da25686f0c00fe8295e58136bb622a4f",
+      "a3401b84862966a5fe016ff890d2d543da25686f0c00fe8295e58136bb622a4f"
+    ],
+    "unchanged": true
+  }
+}

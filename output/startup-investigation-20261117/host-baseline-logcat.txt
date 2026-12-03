@@ -1,0 +1,149 @@
+--------- beginning of system
+11-17 15:34:58.381   667  1721 I ActivityManager: Force stopping com.sobra.app.sobra_app appid=10225 user=0: from pid 4662
+11-17 15:34:58.388   667  1721 I ActivityManager: Killing 4133:com.sobra.app.sobra_app/u0a225 (adj 0): stop com.sobra.app.sobra_app due to from pid 4662
+11-17 15:34:58.407   667  1721 I ActivityManager: Killing 4219:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a225i2 (adj 1): isolated not needed
+11-17 15:34:58.412   667  1721 W ActivityTaskManager: Force removing ActivityRecord{121654236 u0 com.sobra.app.sobra_app/.MainActivity t43 f}}: app died, no saved state
+11-17 15:34:58.555   667   719 W ActivityManager: setHasOverlayUi called on unknown pid: 4133
+11-17 15:34:59.027   667  2165 W ActivityManager: pid 667 system sent binder code 7 with flags 1 to frozen apps and got error -32
+11-17 15:34:59.339   667   900 W ActivityTaskManager: callingPackage for (uid=2000, pid=4677) has no WPC
+11-17 15:34:59.351   667   900 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.sobra.app.sobra_app/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-17 15:34:59.400   667   726 I ActivityManager: Start proc 4680:com.sobra.app.sobra_app/u0a225 for next-top-activity {com.sobra.app.sobra_app/com.sobra.app.sobra_app.MainActivity}
+11-17 15:34:59.400   667   726 I ActivityManager: ProcessObserver broadcast disabled
+--------- beginning of main
+11-17 15:34:59.739  4680  4714 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 85 ms
+11-17 15:34:59.746  4680  4715 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:34:59.747  4680  4715 I EGL_emulation: Opening libGLESv2_emulation.so
+11-17 15:34:59.844  4680  4723 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+11-17 15:35:00.781  4680  4714 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 6 ms
+11-17 15:35:00.792  4680  4680 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+11-17 15:35:00.841   667   716 I ActivityTaskManager: Displayed com.sobra.app.sobra_app/.MainActivity for user 0: +1s498ms
+11-17 15:35:00.841   667   716 I ActivityTaskManager: Fully drawn com.sobra.app.sobra_app/.MainActivity: +1s498ms
+11-17 15:35:00.853  4680  4714 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 2 ms
+11-17 15:35:01.586   667  2165 I ActivityManager: Start proc 4763:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.sobra.app.sobra_app/org.chromium.content.app.SandboxedProcessService0:0}
+11-17 15:35:01.587   667  2165 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:03.972  4680  4680 I flutter : Ad adapter com.google.android.gms.ads.MobileAds: ready (0.01s) 
+11-17 15:35:03.972  4680  4680 I flutter : Ad adapter com.google.ads.mediation.vungle.VungleMediationAdapter: ready (0.14s) 
+11-17 15:35:03.972  4680  4680 I flutter : Ad adapter com.google.ads.mediation.unity.UnityMediationAdapter: ready (1.13s) 
+11-17 15:35:04.129   667   726 I ActivityManager: Start proc 4922:com.google.android.webview:webview_service/u0a167 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+11-17 15:35:04.130   667   726 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:05.931   667   900 I ActivityManager: Force stopping com.sobra.app.sobra_app appid=10225 user=0: from pid 4984
+11-17 15:35:05.939   667   900 I ActivityManager: Killing 4680:com.sobra.app.sobra_app/u0a225 (adj 0): stop com.sobra.app.sobra_app due to from pid 4984
+11-17 15:35:05.960   667   900 W ActivityTaskManager: Force removing ActivityRecord{15373135 u0 com.sobra.app.sobra_app/.MainActivity t44 f}}: app died, no saved state
+11-17 15:35:06.018   667   900 W ActivityManager: pid 667 system sent binder code 41 with flags 1 to frozen apps and got error -32
+11-17 15:35:06.021   667   900 I ActivityManager: Killing 4763:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a225i3 (adj 0): isolated not needed
+11-17 15:35:06.043   667   719 W ActivityManager: setHasOverlayUi called on unknown pid: 4680
+11-17 15:35:06.475   667  1274 W ActivityManager: pid 667 system sent binder code 7 with flags 1 to frozen apps and got error -32
+11-17 15:35:06.882   667  2165 W ActivityTaskManager: callingPackage for (uid=2000, pid=4992) has no WPC
+11-17 15:35:06.891   667  2165 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.sobra.app.sobra_app/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-17 15:35:06.902   667   726 I ActivityManager: Start proc 4995:com.sobra.app.sobra_app/u0a225 for next-top-activity {com.sobra.app.sobra_app/com.sobra.app.sobra_app.MainActivity}
+11-17 15:35:06.904   667   726 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:07.047  4995  5024 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 58 ms
+11-17 15:35:07.063  4995  5030 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:35:07.063  4995  5030 I EGL_emulation: Opening libGLESv2_emulation.so
+11-17 15:35:07.111  4995  5030 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+11-17 15:35:07.163  4995  5024 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 3 ms
+11-17 15:35:07.854  4995  4995 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+11-17 15:35:07.857  4995  5024 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 3 ms
+11-17 15:35:07.897   667   716 I ActivityTaskManager: Displayed com.sobra.app.sobra_app/.MainActivity for user 0: +1s13ms
+11-17 15:35:07.898   667   716 I ActivityTaskManager: Fully drawn com.sobra.app.sobra_app/.MainActivity: +1s13ms
+11-17 15:35:08.298   667  1622 I ActivityManager: Start proc 5067:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.sobra.app.sobra_app/org.chromium.content.app.SandboxedProcessService0:0}
+11-17 15:35:08.298   667  1622 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:11.485  4995  4995 I flutter : Ad adapter com.google.android.gms.ads.MobileAds: ready (0.01s) 
+11-17 15:35:11.485  4995  4995 I flutter : Ad adapter com.google.ads.mediation.vungle.VungleMediationAdapter: ready (0.12s) 
+11-17 15:35:11.485  4995  4995 I flutter : Ad adapter com.google.ads.mediation.unity.UnityMediationAdapter: ready (2.01s) 
+11-17 15:35:12.953   667  1274 I ActivityManager: Force stopping com.sobra.app.sobra_app appid=10225 user=0: from pid 5240
+11-17 15:35:12.956   667  1274 I ActivityManager: Killing 4995:com.sobra.app.sobra_app/u0a225 (adj 0): stop com.sobra.app.sobra_app due to from pid 5240
+11-17 15:35:12.960   667  1274 W ActivityTaskManager: Force removing ActivityRecord{209431661 u0 com.sobra.app.sobra_app/.MainActivity t45 f}}: app died, no saved state
+11-17 15:35:12.976   667  1274 I ActivityManager: Killing 5067:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a225i4 (adj 0): isolated not needed
+11-17 15:35:12.991   667   719 W ActivityManager: setHasOverlayUi called on unknown pid: 4995
+11-17 15:35:13.374   667   900 W ActivityManager: pid 667 system sent binder code 7 with flags 1 to frozen apps and got error -32
+11-17 15:35:13.822   667   900 W ActivityTaskManager: callingPackage for (uid=2000, pid=5250) has no WPC
+11-17 15:35:13.827   667   900 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.sobra.app.sobra_app/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-17 15:35:13.839   667   726 I ActivityManager: Start proc 5253:com.sobra.app.sobra_app/u0a225 for next-top-activity {com.sobra.app.sobra_app/com.sobra.app.sobra_app.MainActivity}
+11-17 15:35:13.839   667   726 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:13.964  5253  5283 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:35:13.964  5253  5283 I EGL_emulation: Opening libGLESv2_emulation.so
+11-17 15:35:13.994  5253  5282 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 64 ms
+11-17 15:35:14.009  5253  5288 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+11-17 15:35:14.882  5253  5282 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 3 ms
+11-17 15:35:14.896  5253  5253 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+11-17 15:35:14.914   667   716 I ActivityTaskManager: Displayed com.sobra.app.sobra_app/.MainActivity for user 0: +1s89ms
+11-17 15:35:14.914   667   716 I ActivityTaskManager: Fully drawn com.sobra.app.sobra_app/.MainActivity: +1s89ms
+11-17 15:35:14.918  5253  5282 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 2 ms
+11-17 15:35:15.304   667  1622 I ActivityManager: Start proc 5322:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.sobra.app.sobra_app/org.chromium.content.app.SandboxedProcessService0:0}
+11-17 15:35:15.304   667  1622 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:16.877  5253  5253 I flutter : Ad adapter com.google.android.gms.ads.MobileAds: ready (0.01s) 
+11-17 15:35:16.877  5253  5253 I flutter : Ad adapter com.google.ads.mediation.vungle.VungleMediationAdapter: ready (0.09s) 
+11-17 15:35:16.877  5253  5253 I flutter : Ad adapter com.google.ads.mediation.unity.UnityMediationAdapter: ready (0.56s) 
+11-17 15:35:19.971   667   696 I ActivityManager: Force stopping com.sobra.app.sobra_app appid=10225 user=0: from pid 5513
+11-17 15:35:19.973   667   696 I ActivityManager: Killing 5253:com.sobra.app.sobra_app/u0a225 (adj 0): stop com.sobra.app.sobra_app due to from pid 5513
+11-17 15:35:19.981   667   696 W ActivityTaskManager: Force removing ActivityRecord{244051425 u0 com.sobra.app.sobra_app/.MainActivity t46 f}}: app died, no saved state
+11-17 15:35:19.997   667   696 I ActivityManager: Killing 5322:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a225i5 (adj 0): isolated not needed
+11-17 15:35:20.045   667   719 W ActivityManager: setHasOverlayUi called on unknown pid: 5253
+11-17 15:35:20.409   667  1037 W ActivityManager: pid 667 system sent binder code 7 with flags 1 to frozen apps and got error -32
+11-17 15:35:20.860   667  1037 W ActivityTaskManager: callingPackage for (uid=2000, pid=5522) has no WPC
+11-17 15:35:20.867   667  1037 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.sobra.app.sobra_app/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-17 15:35:20.893   667   726 I ActivityManager: Start proc 5525:com.sobra.app.sobra_app/u0a225 for next-top-activity {com.sobra.app.sobra_app/com.sobra.app.sobra_app.MainActivity}
+11-17 15:35:20.893   667   726 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:21.061  5525  5556 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:35:21.061  5525  5556 I EGL_emulation: Opening libGLESv2_emulation.so
+11-17 15:35:21.063  5525  5555 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 66 ms
+11-17 15:35:21.125  5525  5561 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+11-17 15:35:21.883  5525  5555 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 8 ms
+11-17 15:35:21.887  5525  5525 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+11-17 15:35:21.911   667   716 I ActivityTaskManager: Displayed com.sobra.app.sobra_app/.MainActivity for user 0: +1s49ms
+11-17 15:35:21.911   667   716 I ActivityTaskManager: Fully drawn com.sobra.app.sobra_app/.MainActivity: +1s49ms
+11-17 15:35:21.915  5525  5555 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 2 ms
+11-17 15:35:22.251   667  1271 I ActivityManager: Start proc 5597:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.sobra.app.sobra_app/org.chromium.content.app.SandboxedProcessService0:0}
+11-17 15:35:22.251   667  1271 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:23.718  5525  5525 I flutter : Ad adapter com.google.android.gms.ads.MobileAds: ready (0.01s) 
+11-17 15:35:23.718  5525  5525 I flutter : Ad adapter com.google.ads.mediation.vungle.VungleMediationAdapter: ready (0.08s) 
+11-17 15:35:23.718  5525  5525 I flutter : Ad adapter com.google.ads.mediation.unity.UnityMediationAdapter: ready (0.57s) 
+11-17 15:35:26.964   667  1125 I ActivityManager: Force stopping com.sobra.app.sobra_app appid=10225 user=0: from pid 5798
+11-17 15:35:26.968   667  1125 I ActivityManager: Killing 5525:com.sobra.app.sobra_app/u0a225 (adj 0): stop com.sobra.app.sobra_app due to from pid 5798
+11-17 15:35:26.980   667  1125 I ActivityManager: Killing 5597:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a225i6 (adj 1): isolated not needed
+11-17 15:35:26.988   667  1125 W ActivityTaskManager: Force removing ActivityRecord{256337258 u0 com.sobra.app.sobra_app/.MainActivity t47 f}}: app died, no saved state
+11-17 15:35:27.018   667   719 W ActivityManager: setHasOverlayUi called on unknown pid: 5525
+11-17 15:35:27.372   667  1622 W ActivityManager: pid 667 system sent binder code 7 with flags 1 to frozen apps and got error -32
+11-17 15:35:27.851   667  1037 W ActivityTaskManager: callingPackage for (uid=2000, pid=5804) has no WPC
+11-17 15:35:27.861   667  1037 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.sobra.app.sobra_app/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-17 15:35:27.876   667   726 I ActivityManager: Start proc 5807:com.sobra.app.sobra_app/u0a225 for next-top-activity {com.sobra.app.sobra_app/com.sobra.app.sobra_app.MainActivity}
+11-17 15:35:27.886   667   726 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:28.155  5807  5839 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:35:28.155  5807  5839 I EGL_emulation: Opening libGLESv2_emulation.so
+11-17 15:35:28.173  5807  5838 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 78 ms
+11-17 15:35:28.230  5807  5844 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+11-17 15:35:28.345  5807  5838 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 6 ms
+11-17 15:35:29.036  5807  5807 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+11-17 15:35:29.042  5807  5838 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 7 ms
+11-17 15:35:29.077   667   716 I ActivityTaskManager: Displayed com.sobra.app.sobra_app/.MainActivity for user 0: +1s225ms
+11-17 15:35:29.077   667   716 I ActivityTaskManager: Fully drawn com.sobra.app.sobra_app/.MainActivity: +1s225ms
+11-17 15:35:29.444   667  1037 I ActivityManager: Start proc 5879:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.sobra.app.sobra_app/org.chromium.content.app.SandboxedProcessService0:0}
+11-17 15:35:29.444   667  1037 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:30.707  5807  5807 I flutter : Ad adapter com.google.android.gms.ads.MobileAds: ready (0.01s) 
+11-17 15:35:30.707  5807  5807 I flutter : Ad adapter com.google.ads.mediation.vungle.VungleMediationAdapter: ready (0.06s) 
+11-17 15:35:30.707  5807  5807 I flutter : Ad adapter com.google.ads.mediation.unity.UnityMediationAdapter: ready (0.58s) 
+11-17 15:35:34.118   667  1622 I ActivityManager: Force stopping com.sobra.app.sobra_app appid=10225 user=0: from pid 6074
+11-17 15:35:34.121   667  1622 I ActivityManager: Killing 5807:com.sobra.app.sobra_app/u0a225 (adj 0): stop com.sobra.app.sobra_app due to from pid 6074
+11-17 15:35:34.123   667  1622 I ActivityManager: Killing 5879:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a225i7 (adj 1): isolated not needed
+11-17 15:35:34.125   667  1622 W ActivityTaskManager: Force removing ActivityRecord{94654769 u0 com.sobra.app.sobra_app/.MainActivity t48 f}}: app died, no saved state
+11-17 15:35:34.175   667   719 W ActivityManager: setHasOverlayUi called on unknown pid: 5807
+11-17 15:35:34.524   667  1720 W ActivityManager: pid 667 system sent binder code 7 with flags 1 to frozen apps and got error -32
+11-17 15:35:34.987   667  1720 W ActivityTaskManager: callingPackage for (uid=2000, pid=6080) has no WPC
+11-17 15:35:34.993   667  1720 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.sobra.app.sobra_app/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-17 15:35:34.999   667   726 I ActivityManager: Start proc 6083:com.sobra.app.sobra_app/u0a225 for next-top-activity {com.sobra.app.sobra_app/com.sobra.app.sobra_app.MainActivity}
+11-17 15:35:35.001   667   726 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:35.100  6083  6111 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 43 ms
+11-17 15:35:35.116  6083  6117 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+11-17 15:35:35.116  6083  6117 I EGL_emulation: Opening libGLESv2_emulation.so
+11-17 15:35:35.169  6083  6117 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+11-17 15:35:35.218  6083  6111 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 11 ms
+11-17 15:35:35.926  6083  6083 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+11-17 15:35:35.932  6083  6111 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 6 ms
+11-17 15:35:35.962   667   716 I ActivityTaskManager: Displayed com.sobra.app.sobra_app/.MainActivity for user 0: +969ms
+11-17 15:35:35.962   667   716 I ActivityTaskManager: Fully drawn com.sobra.app.sobra_app/.MainActivity: +969ms
+11-17 15:35:36.232   667  1720 I ActivityManager: Start proc 6154:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.sobra.app.sobra_app/org.chromium.content.app.SandboxedProcessService0:0}
+11-17 15:35:36.232   667  1720 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:35:37.191  6083  6083 I flutter : Ad adapter com.google.android.gms.ads.MobileAds: ready (0.01s) 
+11-17 15:35:37.191  6083  6083 I flutter : Ad adapter com.google.ads.mediation.vungle.VungleMediationAdapter: ready (0.04s) 
+11-17 15:35:37.191  6083  6083 I flutter : Ad adapter com.google.ads.mediation.unity.UnityMediationAdapter: ready (0.57s) 

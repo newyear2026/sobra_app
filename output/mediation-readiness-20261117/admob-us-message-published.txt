@@ -1,0 +1,180 @@
+- button "메인 콘텐츠로 건너뛰기":
+  - generic: 메인 콘텐츠로 건너뛰기
+- banner:
+  - button "메뉴" [expanded]:
+    - img: menu
+  - link "AdMob 홈으로 이동":
+    - /url: /v2/home?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+  - img: search
+  - generic: 앱, 광고 단위, 미디에이션 그룹, 보고서, 캠페인 검색
+  - combobox "앱, 광고 단위, 미디에이션 그룹, 보고서, 캠페인을 찾을 수 있는 검색창"
+  - button "알림 열기":
+    - img: notifications
+  - button "메뉴":
+    - img: help_outline
+  - button "메뉴":
+    - img: feedback
+  - button "Google 계정":
+    - img "Google 계정 (jacoboh7307@gmail.com)"
+- navigation:
+  - navigation "사이드바":
+    - link "홈":
+      - /url: /v2/home?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: home
+      - generic: 홈
+    - link "앱":
+      - /url: /v2/apps/list?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: apps
+      - generic: 앱
+    - link "보고서":
+      - /url: /v2/reports/library?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: analytics
+      - generic: 보고서
+    - link "미디에이션":
+      - /url: /v2/mediation/groups/list?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: arrow_split
+      - generic: 미디에이션
+    - link "캠페인":
+      - /url: /v2/campaigns/list?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: campaign
+      - generic: 캠페인
+    - link "정책 센터":
+      - /url: /v2/policycenter?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: verified_user
+      - generic: 정책 센터
+    - link "개인 정보 보호 및 메시지":
+      - /url: /v2/privacymessaging?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - generic: 개인 정보 보호 및 메시지
+    - link "게시자 데이터":
+      - /url: /v2/first-party-data-controls/list?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: badge
+      - generic: 게시자 데이터
+    - link "차단 관리":
+      - /url: /v2/pubcontrols?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: block
+      - generic: 차단 관리
+    - link "지급":
+      - /url: /v2/payments/overview?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: payments
+      - generic: 지급
+    - link "변경 내역":
+      - /url: /v2/changehistory?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: history
+      - generic: 변경 내역
+    - link "설정":
+      - /url: /v2/settings/personal-settings?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: settings
+      - generic: 설정
+    - link "실험실":
+      - /url: /v2/labs/list?subid=mx-es-ha-z-g-a-pu-aipro-ln2abm1-abmnut!o3~24423778499~201411122629~google+admob~e&_gl=1*1qnnh82*_ga*OTY2MTk5MzU3LjE3ODc0MTY1NzY.*_ga_6R1K8XRD9P*czE3OTQ5MzA0MzUkbzEyMyRnMCR0MTc5NDkzMDQzNSRqNjAkbDAkaDA.
+      - img: stream_science
+      - generic: 실험실
+- main:
+  - iframe [active]:
+    - button "개인 정보 보호 및 메시지":
+      - generic: 개인 정보 보호 및 메시지
+    - generic: keyboard_arrow_right
+    - button "미국 주":
+      - generic: 미국 주
+    - heading "미국 주 규정" [level=5]
+    - button "미국 주 개인 정보 보호 규정 준수 시작하기":
+      - generic: school
+      - generic: 미국 주 개인 정보 보호 규정 준수 시작하기
+    - text: Google의 도구를 사용하여 관련성 높은 개인 정보 보호 규정을 준수하는 미국 주 메시지를 작성하세요. 사용자는 이 메시지를 통해 개인 정보의 판매 또는 공유를 거부할 수 있습니다.
+    - link "미국 주 규정에 관해 자세히 알아보기":
+      - /url: https://support.google.com/admob/answer/9561022?ref_topic=10633120
+      - text: 미국 주 규정에 관해 자세히 알아보기
+      - generic: launch
+    - tablist:
+      - tab "메시지" [active] [selected]:
+        - generic: 메시지
+      - tab "설정":
+        - generic: 설정
+    - tabpanel "메시지":
+      - separator
+      - generic: 표시된 메시지 수
+      - button "추가 정보":
+        - generic: 
+      - heading "0" [level=2]
+      - generic: 거부 선택 수
+      - button "추가 정보":
+        - generic: 
+      - heading "0" [level=2]
+      - button "보고서 다운로드":
+        - generic: 보고서 다운로드
+      - button "메시지 만들기":
+        - generic: 메시지 만들기
+      - table "메시지 보기 및 수정":
+        - rowgroup:
+          - 'row "이름 정렬 기준: 이름 언어 앱 최종 수정일 정렬 기준: 최종 수정일 상태 게시"':
+            - 'columnheader "이름 정렬 기준: 이름"':
+              - generic: 이름
+              - 'button "정렬 기준: 이름"':
+                - generic: arrow_upward
+            - columnheader "언어"
+            - columnheader "앱"
+            - 'columnheader "최종 수정일 정렬 기준: 최종 수정일"':
+              - generic: 최종 수정일
+              - 'button "정렬 기준: 최종 수정일"':
+                - generic: arrow_upward
+              - generic: 내림차순으로 정렬되었습니다.
+            - columnheader "상태"
+            - columnheader "게시"
+            - columnheader
+        - rowgroup:
+          - row "Randomfocus 영어(en-US) RandomFocus 2026. 11. 12. 게시됨 Unpublish message 옵션 더보기":
+            - cell "Randomfocus":
+              - link "Randomfocus":
+                - /url: "#"
+            - cell "영어(en-US)"
+            - cell "RandomFocus":
+              - link "RandomFocus":
+                - /url: "#"
+            - cell "2026. 11. 12."
+            - cell "게시됨":
+              - generic: 게시됨
+            - cell "Unpublish message":
+              - switch "Unpublish message" [checked]:
+            - cell "옵션 더보기":
+              - button "옵션 더보기":
+                - generic: more_vert
+              - tooltip: 옵션 더보기
+          - 'row "SOBRITA 영어(en-US) Sobrita: 픽셀 펫 가계부 2026. 11. 12. 게시됨 Unpublish message 옵션 더보기"':
+            - cell "SOBRITA":
+              - link "SOBRITA":
+                - /url: "#"
+            - cell "영어(en-US)"
+            - 'cell "Sobrita: 픽셀 펫 가계부"':
+              - 'link "Sobrita: 픽셀 펫 가계부"':
+                - /url: "#"
+            - cell "2026. 11. 12."
+            - cell "게시됨":
+              - generic: 게시됨
+            - cell "Unpublish message":
+              - switch "Unpublish message" [checked]:
+            - cell "옵션 더보기":
+              - button "옵션 더보기":
+                - generic: more_vert
+              - tooltip: 옵션 더보기
+          - row "LOOPET 영어(en-US) LOOPET - 루틴 플래너와 시간표 2026. 11. 12. 게시됨 Unpublish message 옵션 더보기":
+            - cell "LOOPET":
+              - link "LOOPET":
+                - /url: "#"
+            - cell "영어(en-US)"
+            - cell "LOOPET - 루틴 플래너와 시간표":
+              - link "LOOPET - 루틴 플래너와 시간표":
+                - /url: "#"
+            - cell "2026. 11. 12."
+            - cell "게시됨":
+              - generic: 게시됨
+            - cell "Unpublish message":
+              - switch "Unpublish message" [checked]:
+            - cell "옵션 더보기":
+              - button "옵션 더보기":
+                - generic: more_vert
+              - tooltip: 옵션 더보기
+  - text: © 2026 Google
+  - link "개인정보처리방침open_in_new":
+    - /url: https://www.google.com/intl/ko/policies/privacy
+  - link "약관open_in_new":
+    - /url: https://adsense.google.com/adsense/terms

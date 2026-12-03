@@ -1,0 +1,81 @@
+{
+  "bytes": 123104933,
+  "sha256": "1db960b3f09e77d944ad37c00c0ccb462e376180a42aa72c3f487c3cab3335d8",
+  "assetsMatch": {
+    "assets/characters/axolotl/activity-12.webp": true,
+    "assets/characters/axolotl/success-12.webp": true,
+    "assets/characters/axolotl/idle-8.webp": true,
+    "assets/characters/axolotl/processing-12.webp": true,
+    "assets/characters/axolotl/warning-8.webp": true,
+    "assets/characters/axolotl/positive-12.webp": true,
+    "assets/rooms/shared_items/cloud_rug.webp": true
+  },
+  "widgetResources": [
+    "base/res/drawable-nodpi-v4/widget_axolotl_1.png",
+    "base/res/drawable-nodpi-v4/widget_axolotl_2.png",
+    "base/res/drawable-nodpi-v4/widget_axolotl_3.png",
+    "base/res/drawable-nodpi-v4/widget_axolotl_4.png"
+  ],
+  "nativeLibraries": [
+    {
+      "name": "base/lib/arm64-v8a/libapp.so",
+      "minLoadAlignment": 65536
+    },
+    {
+      "name": "base/lib/arm64-v8a/libdartjni.so",
+      "minLoadAlignment": 16384
+    },
+    {
+      "name": "base/lib/arm64-v8a/libdatastore_shared_counter.so",
+      "minLoadAlignment": 16384
+    },
+    {
+      "name": "base/lib/arm64-v8a/libflutter.so",
+      "minLoadAlignment": 65536
+    },
+    {
+      "name": "base/lib/arm64-v8a/libunitycoherencenative.so",
+      "minLoadAlignment": 16384
+    },
+    {
+      "name": "base/lib/armeabi-v7a/libapp.so",
+      "minLoadAlignment": 16384
+    },
+    {
+      "name": "base/lib/armeabi-v7a/libdartjni.so",
+      "minLoadAlignment": 16384
+    },
+    {
+      "name": "base/lib/armeabi-v7a/libdatastore_shared_counter.so",
+      "minLoadAlignment": 16384
+    },
+    {
+      "name": "base/lib/armeabi-v7a/libflutter.so",
+      "minLoadAlignment": 65536
+    },
+    {
+      "name": "base/lib/armeabi-v7a/libunitycoherencenative.so",
+      "minLoadAlignment": 16384
+    },
+    {
+      "name": "base/lib/x86_64/libapp.so",
+      "minLoadAlignment": 65536
+    },
+    {
+      "name": "base/lib/x86_64/libdartjni.so",
+      "minLoadAlignment": 16384
+    },
+    {
+      "name": "base/lib/x86_64/libdatastore_shared_counter.so",
+      "minLoadAlignment": 16384
+    },
+    {
+      "name": "base/lib/x86_64/libflutter.so",
+      "minLoadAlignment": 65536
+    },
+    {
+      "name": "base/lib/x86_64/libunitycoherencenative.so",
+      "minLoadAlignment": 16384
+    }
+  ]
+}

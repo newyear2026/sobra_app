@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sobra.app.sobra_app.UsPrivacyChoiceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-17T18:23:30.161Z" hostname="jaewookui-MacStudio.local" time="0.046">
+  <properties/>
+  <testcase name="invalidOrUndeclaredChoicesNeverBecomePermission" classname="com.sobra.app.sobra_app.UsPrivacyChoiceTest" time="0.037"/>
+  <testcase name="globalPrivacyControlOverridesPermission" classname="com.sobra.app.sobra_app.UsPrivacyChoiceTest" time="0.0"/>
+  <testcase name="noUsSectionsDoNotOverrideNetworkDefaults" classname="com.sobra.app.sobra_app.UsPrivacyChoiceTest" time="0.0"/>
+  <testcase name="sharingAndTargetedAdsRefusalsOverrideSalePermission" classname="com.sobra.app.sobra_app.UsPrivacyChoiceTest" time="0.001"/>
+  <testcase name="everySupportedStatePropagatesSaleRefusalAndPermission" classname="com.sobra.app.sobra_app.UsPrivacyChoiceTest" time="0.006"/>
+  <testcase name="legacyUspSectionUsesItsOwnYesNoEncoding" classname="com.sobra.app.sobra_app.UsPrivacyChoiceTest" time="0.0"/>
+  <testcase name="actualUmpInitialStringUsesRestrictedAdsUntilAChoiceIsKnown" classname="com.sobra.app.sobra_app.UsPrivacyChoiceTest" time="0.001"/>
+  <testcase name="onlyApplicableSectionsAffectTheResult" classname="com.sobra.app.sobra_app.UsPrivacyChoiceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

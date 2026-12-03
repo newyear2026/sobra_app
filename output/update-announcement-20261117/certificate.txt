@@ -1,0 +1,25 @@
+서명자 #1:
+
+Certificate #1:
+소유자: CN=Sobrita, OU=Sobra, O=Sobra, L=Mexico City, ST=CDMX, C=MX
+발행자: CN=Sobrita, OU=Sobra, O=Sobra, L=Mexico City, ST=CDMX, C=MX
+일련 번호: f38c604b81fd60f8
+적합한 시작 날짜: Sat Sep 19 09:59:39 CST 2026 종료 날짜: Wed Feb 04 09:59:39 CST 2054
+인증서 지문:
+	 SHA1: 64:46:0F:32:B2:37:42:0E:44:ED:17:32:8B:1B:2C:57:EA:C8:FE:D2
+	 SHA256: 99:A6:25:AB:FA:34:81:F7:94:96:3D:26:5F:DF:1B:48:60:D6:58:58:8C:85:D4:D3:B8:EA:60:5C:C0:EF:F4:86
+서명 알고리즘 이름: SHA384withRSA
+주체 공용 키 알고리즘: 2048비트 RSA 키
+버전: 3
+
+확장: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 56 7B F7 1A E5 15 C4 E3   27 BE 6D ED 97 1C 13 E1  V.......'.m.....
+0010: AF A2 27 92                                        ..'.
+]
+]
+
+

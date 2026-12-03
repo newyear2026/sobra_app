@@ -1,0 +1,11 @@
+{
+  "gameId": "800436544",
+  "sdkVersion": "4.20.1",
+  "testMode": false,
+  "collectLifecycleEvents": true,
+  "enableIapEvent": true,
+  "collectIlrData": false,
+  "collectAccelerometer": false,
+  "observableAndroidActivitiesCount": 11,
+  "adLoadOrShowCalled": false
+}

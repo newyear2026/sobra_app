@@ -1,0 +1,3 @@
+output/update-announcement-20261117/device-validation.apk: 1 file pushed, 0 skipped. 416.9 MB/s (138926670 bytes in 0.318s)
+Performing Push Install
+Success

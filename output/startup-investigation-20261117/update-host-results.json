@@ -1,0 +1,20 @@
+[
+  {
+    "run": 1,
+    "total_ms": 1935,
+    "status": "ok",
+    "wall_seconds": 1.99
+  },
+  {
+    "run": 2,
+    "total_ms": 1723,
+    "status": "ok",
+    "wall_seconds": 1.8
+  },
+  {
+    "run": 3,
+    "total_ms": 1562,
+    "status": "ok",
+    "wall_seconds": 1.63
+  }
+]

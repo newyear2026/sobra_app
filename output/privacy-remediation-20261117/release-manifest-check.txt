@@ -1,0 +1,1 @@
+Release manifest: FacebookInitProvider absent; Meta AutoInitEnabled=false; AutoLogAppEventsEnabled=false; AdvertiserIDCollectionEnabled=false; app MetaMeasurementEnabled=true (UMP-gated).

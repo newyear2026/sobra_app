@@ -1,0 +1,1213 @@
+--------- beginning of main
+11-17 08:47:15.565 I/a.app.sobra_app(13862): Late-enabling -Xcheck:jni
+11-17 08:47:15.622 I/a.app.sobra_app(13862): Using CollectorTypeCMC GC.
+11-17 08:47:15.723 D/nativeloader(13862): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-17 08:47:15.809 D/ApplicationLoaders(13862): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-17 08:47:15.809 D/ApplicationLoaders(13862): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-17 08:47:16.273 D/nativeloader(13862): Configuring clns-9 for other apk /data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/lib/arm64:/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.sobra.app.sobra_app
+11-17 08:47:16.281 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea09238) locale list changing from [] to [en-US]
+11-17 08:47:16.287 V/GraphicsEnvironment(13862): Currently set values for:
+11-17 08:47:16.287 V/GraphicsEnvironment(13862):   angle_gl_driver_selection_pkgs=[]
+11-17 08:47:16.287 V/GraphicsEnvironment(13862):   angle_gl_driver_selection_values=[]
+11-17 08:47:16.287 V/GraphicsEnvironment(13862): com.sobra.app.sobra_app is not listed in per-application setting
+11-17 08:47:16.287 V/GraphicsEnvironment(13862): ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+11-17 08:47:16.287 V/GraphicsEnvironment(13862): com.sobra.app.sobra_app is not listed in ANGLE allowlist or settings, returning default
+11-17 08:47:16.287 V/GraphicsEnvironment(13862): Neither updatable production driver nor prerelease driver is supported.
+11-17 08:47:16.374 D/FirebaseSessions(13862): Dependency to CRASHLYTICS added.
+11-17 08:47:16.384 I/FirebaseApp(13862): Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+11-17 08:47:16.478 W/a.app.sobra_app(13862): ClassLoaderContext classpath size mismatch. expected=1, found=0 (DLC[];PCL[base.apk*2587602534]{PCL[/system/framework/org.apache.http.legacy.jar*4247870504]#PCL[/system/framework/com.android.location.provider.jar*1570284764]#PCL[/system/framework/com.android.media.remotedisplay.jar*487574312]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*2880224042]#PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]} | DLC[];PCL[])
+11-17 08:47:16.486 I/DynamiteModule(13862): Considering local module com.google.android.gms.measurement.dynamite:185 and remote module com.google.android.gms.measurement.dynamite:218
+11-17 08:47:16.490 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.measurement.dynamite, version >= 218
+11-17 08:47:16.491 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:47:16.501 D/nativeloader(13862): Load /data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk!/lib/arm64-v8a/libdatastore_shared_counter.so using class loader ns clns-9 (caller=/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk!classes20.dex): ok
+11-17 08:47:16.512 W/System  (13862): ClassLoader referenced unknown path: 
+11-17 08:47:16.513 D/nativeloader(13862): Configuring clns-10 for other apk . target_sdk_version=37, uses_libraries=, library_path=/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/lib/arm64:/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+11-17 08:47:16.521 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea0c758) locale list changing from [] to [en-US]
+11-17 08:47:16.527 D/FirebaseSessions(13862): Initializing Firebase Sessions 3.0.8.
+11-17 08:47:16.530 I/FirebaseCrashlytics(13862): Initializing Firebase Crashlytics 20.1.1 for com.sobra.app.sobra_app
+11-17 08:47:16.537 W/a.app.sobra_app(13862): ClassLoaderContext classpath element checksum mismatch. expected=2587602534, found=2118948479 (DLC[];PCL[base.apk*2587602534]{PCL[/system/framework/org.apache.http.legacy.jar*4247870504]#PCL[/system/framework/com.android.location.provider.jar*1570284764]#PCL[/system/framework/com.android.media.remotedisplay.jar*487574312]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*2880224042]#PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]} | DLC[];PCL[/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk*2118948479]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+11-17 08:47:16.558 D/FirebaseSessions(13862): Subscriber CRASHLYTICS registered.
+11-17 08:47:16.566 D/FirebaseSessions(13862): No Sessions subscribers. Not listening to lifecycle events.
+11-17 08:47:16.566 D/FirebaseSessions(13862): Notified CRASHLYTICS of new session f3bcb0f3641e43b5b56cf4aca15b32d0
+11-17 08:47:16.586 I/FirebaseInitProvider(13862): FirebaseApp initialization successful
+11-17 08:47:16.591 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea0e058) locale list changing from [] to [en-US]
+11-17 08:47:16.592 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea0b7b8) locale list changing from [] to [en-US]
+11-17 08:47:16.592 E/ashmem  (13862): Pinning is deprecated since Android Q. Please use trim or other methods.
+11-17 08:47:16.618 W/com.facebook.UserSettingsManager(13862): The value for AdvertiserIDCollectionEnabled is currently set to FALSE so you're sending app events without collecting Advertiser ID. This can affect the quality of your advertising and analytics results.
+11-17 08:47:16.666 W/com.facebook.internal.NativeProtocol(13862): Apps that target Android API 30+ (Android 11+) cannot call Facebook native apps unless the package visibility needs are declared. Please follow https://developers.facebook.com/docs/android/troubleshooting/#faq_267321845055988 to make the declaration.
+11-17 08:47:16.675 I/FirebaseCrashlytics(13862): Saved version control info
+11-17 08:47:16.681 I/a.app.sobra_app(13862): hiddenapi: Accessing hidden method Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class; (runtime_flags=0, domain=core-platform, api=unsupported) from Lm7/ang; (domain=app) using reflection: allowed
+11-17 08:47:16.748 D/CompatChangeReporter(13862): Compat change id reported: 288912692; UID 10216; state: ENABLED
+11-17 08:47:16.853 D/WM-WrkMgrInitializer(13862): Initializing WorkManager with default configuration.
+11-17 08:47:16.874 I/DynamiteModule(13862): Considering local module com.google.android.gms.cronet_dynamite:0 and remote module com.google.android.gms.cronet_dynamite:4911
+11-17 08:47:16.874 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.cronet_dynamite, version >= 4911
+11-17 08:47:16.874 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:47:16.940 I/FA      (13862): App measurement disabled by setAnalyticsCollectionEnabled(false)
+11-17 08:47:16.940 E/a.app.sobra_app(13862): No package ID 6b found for resource ID 0x6b0b0013.
+11-17 08:47:16.955 I/FA      (13862): App measurement initialized, version: 194006
+11-17 08:47:16.955 I/FA      (13862): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+11-17 08:47:16.955 I/FA      (13862): To enable faster debug mode event logging run:
+11-17 08:47:16.955 I/FA      (13862):   adb shell setprop debug.firebase.analytics.app com.sobra.app.sobra_app
+11-17 08:47:17.115 W/a.app.sobra_app(13862): ClassLoaderContext classpath element checksum mismatch. expected=2587602534, found=2118948479 (DLC[];PCL[base.apk*2587602534]{PCL[/system/framework/org.apache.http.legacy.jar*4247870504]#PCL[/system/framework/com.android.location.provider.jar*1570284764]#PCL[/system/framework/com.android.media.remotedisplay.jar*487574312]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*2880224042]#PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]} | DLC[];PCL[/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk*2118948479]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+11-17 08:47:17.117 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea13198) locale list changing from [] to [en-US]
+11-17 08:47:22.393 D/ProfileInstaller(13862): Installing profile for com.sobra.app.sobra_app
+--------- beginning of system
+11-17 08:47:33.068 I/DisplayManager(13862): Choreographer implicitly registered for the refresh rate.
+11-17 08:47:33.077 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea121f8) locale list changing from [] to [en-US]
+11-17 08:47:33.116 I/ResourceExtractor(13862): Found extracted resources res_timestamp-31-1794447834272
+11-17 08:47:33.116 I/ResourceExtractor(13862): Resource version mismatch res_timestamp-32-1794926834144
+11-17 08:47:33.122 D/FlutterJNI(13862): Beginning load of flutter...
+11-17 08:47:33.126 I/EGL_emulation(13862): Opening libGLESv1_CM_emulation.so
+11-17 08:47:33.127 I/EGL_emulation(13862): Opening libGLESv2_emulation.so
+11-17 08:47:33.133 W/HWUI    (13862): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-17 08:47:33.133 W/HWUI    (13862): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-17 08:47:33.170 D/nativeloader(13862): Load /data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk!/lib/arm64-v8a/libflutter.so using class loader ns clns-9 (caller=/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk): ok
+11-17 08:47:33.202 D/FlutterJNI(13862): flutter (null) was loaded normally!
+11-17 08:47:33.734 I/ResourceExtractor(13862): Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+11-17 08:47:33.738 I/ResourceExtractor(13862): Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+11-17 08:47:33.810 I/ResourceExtractor(13862): Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+11-17 08:47:33.831 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea1c478) locale list changing from [] to [en-US]
+11-17 08:47:33.854 W/a.app.sobra_app(13862): type=1400 audit(0.0:193): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=109274 scontext=u:r:untrusted_app:s0:c216,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.sobra.app.sobra_app
+11-17 08:47:33.889 D/DesktopModeFlags(13862): Toggle override initialized to: OVERRIDE_UNSET
+11-17 08:47:33.894 I/flutter (13862): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+11-17 08:47:34.007 I/flutter (13862): The Dart VM service is listening on http://127.0.0.1:42837/meAI4K402TY=/
+11-17 08:47:34.301 D/nativeloader(13862): Load /data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk!/lib/arm64-v8a/libdartjni.so using class loader ns clns-9 (caller=/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk!classes10.dex): ok
+11-17 08:47:34.389 I/a.app.sobra_app(13862): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+11-17 08:47:34.390 I/a.app.sobra_app(13862): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+11-17 08:47:34.390 I/a.app.sobra_app(13862): hiddenapi: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+11-17 08:47:34.390 I/a.app.sobra_app(13862): hiddenapi: Accessing hidden method Landroid/util/LongArray;->get(I)J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+11-17 08:47:34.406 D/FlutterRenderer(13862): Width is zero. 0,0
+11-17 08:47:34.419 D/CompatChangeReporter(13862): Compat change id reported: 377864165; UID 10216; state: ENABLED
+11-17 08:47:34.433 D/FirebaseSessions(13862): App foregrounded on com.sobra.app.sobra_app
+11-17 08:47:34.433 D/FirebaseSessions(13862): Session f3bcb0f3641e43b5b56cf4aca15b32d0 has not backgrounded yet
+11-17 08:47:34.433 D/FirebaseSessions(13862): Process com.sobra.app.sobra_app is stale
+11-17 08:47:34.440 D/FirebaseSessions(13862): Session f3bcb0f3641e43b5b56cf4aca15b32d0 has not backgrounded yet
+11-17 08:47:34.441 D/FirebaseSessions(13862): Cold app start detected
+11-17 08:47:34.441 D/FirebaseSessions(13862): Process com.sobra.app.sobra_app is stale
+11-17 08:47:34.457 D/FirebaseSessions(13862): Sessions SDK disabled through data collection. Events will not be sent.
+11-17 08:47:34.474 W/HWUI    (13862): Unknown dataspace 0
+11-17 08:47:34.477 D/FirebaseSessions(13862): Notified CRASHLYTICS of new session 54fd32798a0c496ca17038c9bc8337c6
+11-17 08:47:35.129 I/Choreographer(13862): Skipped 38 frames!  The application may be doing too much work on its main thread.
+11-17 08:47:35.140 I/WindowExtensionsImpl(13862): Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+11-17 08:47:35.145 I/a.app.sobra_app(13862): Compiler allocated 5111KB to compile void android.view.ViewRootImpl.performTraversals()
+11-17 08:47:35.153 D/FlutterRenderer(13862): Width is zero. 0,0
+11-17 08:47:35.161 D/FlutterJNI(13862): Sending viewport metrics to the engine.
+11-17 08:47:35.901 I/Choreographer(13862): Skipped 44 frames!  The application may be doing too much work on its main thread.
+11-17 08:47:35.955 I/HWUI    (13862): Davey! duration=783ms; Flags=1, FrameTimelineVsyncId=1984010, IntendedVsync=18853271115371, Vsync=18854004448675, InputEventId=0, HandleInputStart=18854012750683, AnimationStart=18854012751558, PerformTraversalsStart=18854012751974, DrawStart=18854019428558, FrameDeadline=18853287782037, FrameStartTime=18854011386349, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=18854020399433, SyncStart=18854020775308, IssueDrawCommandsStart=18854021719474, SwapBuffers=18854039209599, FrameCompleted=18854054860224, DequeueBufferDuration=1947666, QueueBufferDuration=436292, GpuCompleted=18854054860224, SwapBuffersCompleted=18854047071641, DisplayPresentTime=929, CommandSubmissionCompleted=18854039209599, 
+11-17 08:47:35.968 D/WindowLayoutComponentImpl(13862): Register WindowLayoutInfoListener on Context=com.sobra.app.sobra_app.MainActivity@45bce7c, of which baseContext=android.app.ContextImpl@877e691
+11-17 08:47:36.012 D/FlutterJNI(13862): Sending viewport metrics to the engine.
+11-17 08:47:36.119 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:47:36.119 I/ImeTracker(13862): com.sobra.app.sobra_app:d8f08cba: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:47:37.451 W/BillingClient(13862): In-app billing API version 3 is not supported on this device.
+11-17 08:47:37.860 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea57a78) locale list changing from [] to [en-US]
+11-17 08:47:37.900 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea59698) locale list changing from [] to [en-US]
+11-17 08:47:37.955 I/UserMessagingPlatform(13862): Use new ConsentDebugSettings.Builder().addTestDeviceHashedId("B3EEABB8EE11C2BE770B684D95219ECB") to set this as a debug device.
+11-17 08:47:37.956 D/UserMessagingPlatform(13862): Stored info not exists: GppMetadata
+11-17 08:47:37.956 D/UserMessagingPlatform(13862): Stored info not exists: IABGPP_HDR_GppString
+11-17 08:47:37.956 D/UserMessagingPlatform(13862): Stored info not exists: IABGPP_GppSID
+11-17 08:47:37.975 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea19278) locale list changing from [] to [en-US]
+11-17 08:47:37.975 I/WebViewFactory(13862): Loading com.google.android.webview version 154.0.8037.107 (code 803710703)
+11-17 08:47:37.976 W/ResourcesManager(13862): Found a null ResourcesImpl, skipped.
+11-17 08:47:37.976 W/ResourcesManager(13862): Found a null ResourcesImpl, skipped.
+11-17 08:47:37.983 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea1b7f8) locale list changing from [] to [en-US]
+11-17 08:47:37.991 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea5d838) locale list changing from [] to [en-US]
+11-17 08:47:37.993 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea62c98) locale list changing from [] to [en-US]
+11-17 08:47:37.996 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea5c258) locale list changing from [] to [en-US]
+11-17 08:47:37.999 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea2be78) locale list changing from [] to [en-US]
+11-17 08:47:38.000 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea54878) locale list changing from [] to [en-US]
+11-17 08:47:38.000 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea567b8) locale list changing from [] to [en-US]
+11-17 08:47:38.000 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea5e7d8) locale list changing from [] to [en-US]
+11-17 08:47:38.001 V/ResourcesManager(13862): The following library key has been added: ResourcesKey{ mHash=a6beaeb7 mResDir=null mSplitDirs=[] mOverlayDirs=[] mLibDirs=[/data/app/~~CVkTnq97mxJJNIxhYnAA9g==/com.google.android.webview-Sv82Ps-JgGpjGA-kTN0MXg==/base.apk,/system/framework/android.test.base.jar] mDisplayId=0 mOverrideConfig=v36 mCompatInfo={420dpi always-compat} mLoaders=[]}
+11-17 08:47:38.003 D/ApplicationLoaders(13862): Returning zygote-cached class loader: /system/framework/android.test.base.jar
+11-17 08:47:38.004 D/ApplicationLoaders(13862): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-17 08:47:38.013 W/a.app.sobra_app(13862): Loading /data/app/~~CVkTnq97mxJJNIxhYnAA9g==/com.google.android.webview-Sv82Ps-JgGpjGA-kTN0MXg==/oat/arm64/base.odex non-executable as it requires an image which we failed to load
+11-17 08:47:38.025 D/nativeloader(13862): Configuring clns-11 for other apk /data/app/~~CVkTnq97mxJJNIxhYnAA9g==/com.google.android.webview-Sv82Ps-JgGpjGA-kTN0MXg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~CVkTnq97mxJJNIxhYnAA9g==/com.google.android.webview-Sv82Ps-JgGpjGA-kTN0MXg==/lib/arm64:/data/app/~~CVkTnq97mxJJNIxhYnAA9g==/com.google.android.webview-Sv82Ps-JgGpjGA-kTN0MXg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+11-17 08:47:38.080 I/cr_WVCFactoryProvider(13862): version=154.0.8037.107 (803710703) minSdkVersion=29 multiprocess=true packageId=2 splits=<none>
+11-17 08:47:38.084 D/nativeloader(13862): Load /data/app/~~CVkTnq97mxJJNIxhYnAA9g==/com.google.android.webview-Sv82Ps-JgGpjGA-kTN0MXg==/base.apk!/lib/arm64-v8a/libwebviewchromium.so using class loader ns clns-11 (caller=/data/app/~~CVkTnq97mxJJNIxhYnAA9g==/com.google.android.webview-Sv82Ps-JgGpjGA-kTN0MXg==/base.apk): ok
+11-17 08:47:38.088 D/nativeloader(13862): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~CVkTnq97mxJJNIxhYnAA9g==/com.google.android.webview-Sv82Ps-JgGpjGA-kTN0MXg==/base.apk): ok
+11-17 08:47:38.101 E/chromium(13862): [1117/084738.100323:ERROR:android_webview/browser/variations/variations_seed_loader.cc:36] Seed missing signature.
+11-17 08:47:38.104 I/chromium(13862): [1117/084738.101698:INFO:android_webview/browser/variations/variations_seed_loader.cc:63] Failed to open file for reading.: No such file or directory (2)
+11-17 08:47:38.135 I/cr_LibraryLoader(13862): Successfully loaded native library
+11-17 08:47:38.140 I/cr_CachingUmaRecorder(13862): Flushed 41 samples from 21 histograms, 0 samples were dropped.
+11-17 08:47:38.141 I/cr_ChildProcLH(13862): ScopedServiceBindingBatch.tryActivate: false
+11-17 08:47:38.160 I/cr_CombinedPProvider(13862): #registerProvider() provider:WV.hj@9e4cbf2 isPolicyCacheEnabled:false policyProvidersSize:0
+11-17 08:47:38.160 I/cr_PolicyProvider(13862): #setManagerAndSource() 0
+11-17 08:47:38.164 I/cr_DisplayManager(13862): Is Display Topology available: false
+11-17 08:47:38.165 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea5f778) locale list changing from [] to [en-US]
+11-17 08:47:38.167 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea600d8) locale list changing from [] to [en-US]
+11-17 08:47:38.167 I/cr_policy(13862): registerReceiver succeeded after 6ms
+11-17 08:47:38.203 I/cr_CombinedPProvider(13862): #linkNativeInternal() 1
+11-17 08:47:38.205 I/cr_AppResProvider(13862): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+11-17 08:47:38.205 I/cr_PolicyProvider(13862): #notifySettingsAvailable() 0
+11-17 08:47:38.205 I/cr_CombinedPProvider(13862): #onSettingsAvailable() 0
+11-17 08:47:38.205 I/cr_CombinedPProvider(13862): #flushPolicies()
+11-17 08:47:38.327 I/CameraManagerGlobal(13862): Connecting to camera service
+11-17 08:47:38.327 I/cr_AppResProvider(13862): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+11-17 08:47:38.327 I/cr_PolicyProvider(13862): #notifySettingsAvailable() 0
+11-17 08:47:38.327 I/cr_CombinedPProvider(13862): #onSettingsAvailable() 0
+11-17 08:47:38.327 I/cr_CombinedPProvider(13862): #flushPolicies()
+11-17 08:47:38.787 W/a.app.sobra_app(13862): Cleared Reference was only reachable from finalizer (only reported once)
+11-17 08:47:38.797 I/BpBinder(13862): onLastStrongRef automatically unlinking death recipients: 
+11-17 08:47:38.873 D/UserMessagingPlatform(13862): Action[clear]: {"keys":["UMP_eids"]}
+11-17 08:47:38.995 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea5fdb8) locale list changing from [] to [en-US]
+11-17 08:47:39.020 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:47:39.020 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:47:39.020 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:47:39.036 W/a.app.sobra_app(13862): ClassLoaderContext classpath element checksum mismatch. expected=2587602534, found=2118948479 (DLC[];PCL[base.apk*2587602534]{PCL[/system/framework/org.apache.http.legacy.jar*4247870504]#PCL[/system/framework/com.android.location.provider.jar*1570284764]#PCL[/system/framework/com.android.media.remotedisplay.jar*487574312]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*2880224042]#PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]} | DLC[];PCL[/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk*2118948479]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+11-17 08:47:39.041 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea5fa98) locale list changing from [] to [en-US]
+11-17 08:47:39.042 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea61078) locale list changing from [] to [en-US]
+11-17 08:47:39.073 D/ApplicationLoaders(13862): Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+11-17 08:47:39.073 D/ApplicationLoaders(13862): Returning zygote-cached class loader: /system/framework/com.android.location.provider.jar
+11-17 08:47:39.073 D/ApplicationLoaders(13862): Returning zygote-cached class loader: /system/framework/com.android.media.remotedisplay.jar
+11-17 08:47:39.076 D/nativeloader(13862): Configuring clns-12 for other apk /system_ext/framework/com.android.extensions.appfunctions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/lib/arm64:/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+11-17 08:47:39.077 D/ApplicationLoaders(13862): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-17 08:47:39.077 D/ApplicationLoaders(13862): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-17 08:47:39.108 D/nativeloader(13862): Configuring clns-13 for other apk /data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/lib/arm64:/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+11-17 08:47:39.156 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:47:39.156 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:47:39.156 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:47:39.178 D/UnityAds(13862): com.unity3d.services.core.misc.Utilities.writeFile() (line:130) :: Wrote file: /data/user/0/com.sobra.app.sobra_app/files/UnityAdsStorage-public-data.json
+11-17 08:47:39.180 D/UnityAds(13862): com.unity3d.services.core.misc.Utilities.writeFile() (line:130) :: Wrote file: /data/user/0/com.sobra.app.sobra_app/files/UnityAdsStorage-private-data.json
+11-17 08:47:39.180 D/UnityAds(13862): com.unity3d.services.ads.UnityAdsImplementation.initialize() (line:54) :: ENTERED METHOD
+11-17 08:47:39.180 D/UnityAds(13862): com.unity3d.services.UnityServices.initialize() (line:29) :: ENTERED METHOD
+11-17 08:47:39.302 I/UnityAds(13862): Initializing SDK 4.20.1 42001 with game id 800436544 in production mode, session 469bb88a-776f-4b34-9b53-cf42aab4716a
+11-17 08:47:39.344 D/AudioSystem(13862): onNewService: media.audio_policy service obtained 0xb400006fcea3f7c0
+11-17 08:47:39.350 W/cr_media(13862): BLUETOOTH_CONNECT permission is missing.
+11-17 08:47:39.352 W/cr_media(13862): getBluetoothAdapter() requires BLUETOOTH permission
+11-17 08:47:39.352 W/cr_media(13862): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+11-17 08:47:39.354 D/AudioSystem(13862): getService: checking for service media.audio_policy: 0xb400006fcea3f7c0
+11-17 08:47:39.389 W/libc    (13862): Access denied finding property "vendor.mesa.log"
+11-17 08:47:39.389 W/libc    (13862): Access denied finding property "vendor.mesa.log.file"
+11-17 08:47:39.389 E/MESA    (13862): Failed to open rendernode: No such file or directory
+11-17 08:47:39.429 D/vulkan  (13862): searching for layers in '/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/lib/arm64'
+11-17 08:47:39.431 D/vulkan  (13862): searching for layers in '/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk!/lib/arm64-v8a'
+11-17 08:47:39.508 I/UnityAds(13862): Unity Ads was not able to get current network type due to missing permission
+11-17 08:47:39.509 D/vulkan  (13862): added global layer 'VK_LAYER_KHRONOS_validation' from library '/data/app/~~tvvwKDEV28L3DbSbnnTKnA==/com.sobra.app.sobra_app-pOIH1XCdz62SnAG3bwkfgQ==/base.apk!/lib/arm64-v8a/libVkLayer_khronos_validation.so'
+11-17 08:47:39.517 W/libc    (13862): Access denied finding property "vendor.mesa.vk.trace.per.submit"
+11-17 08:47:39.517 W/libc    (13862): Access denied finding property "vendor.mesa.gallium.print.optio"
+11-17 08:47:39.517 W/libc    (13862): Access denied finding property "vendor.mesa.vk.trace.frame"
+11-17 08:47:39.526 W/libc    (13862): Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+11-17 08:47:39.715 D/nativeloader(13862): Configuring clns-14 for other apk . target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/split_CronetDynamite_installtime.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+11-17 08:47:39.737 I/cn_HttpFlagsLoader(13862): HTTP flags log line (Impl): Using live production flag values from Google
+11-17 08:47:39.753 D/nativeloader(13862): Load /data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/split_CronetDynamite_installtime.apk!/lib/arm64-v8a/libcronet.157.0.8103.14.so using isolated ns clns-14 (caller=/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/split_CronetDynamite_installtime.apk!classes2.dex): ok
+11-17 08:47:39.783 I/cn_CronetLibraryLoader(13862): Cronet version: 157.0.8103.14, arch: aarch64, source: Play Services
+11-17 08:47:39.801 I/Ads     (13862): JS: The jsLoaded GMSG has been sent (https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html:1115)
+11-17 08:47:39.801 I/chromium(13862): [INFO:CONSOLE:1115] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1115)
+11-17 08:47:41.656 I/UnityAds(13862): Initialized successfully
+11-17 08:47:41.674 D/UnityMediationAdapter(13862): Unity Ads initialized successfully.
+11-17 08:47:41.686 I/flutter (13862): Ad adapter com.google.android.gms.ads.MobileAds: ready (0.02s) 
+11-17 08:47:41.686 I/flutter (13862): Ad adapter com.google.ads.mediation.vungle.VungleMediationAdapter: ready (0.36s) 
+11-17 08:47:41.686 I/flutter (13862): Ad adapter com.google.ads.mediation.unity.UnityMediationAdapter: ready (2.52s) 
+11-17 08:47:41.733 W/BillingClient(13862): In-app billing API version 3 is not supported on this device.
+11-17 08:47:41.792 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:47:41.792 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:47:41.792 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:47:41.792 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea6c8d8) locale list changing from [] to [en-US]
+11-17 08:47:41.796 I/Ads     (13862): This request is sent from a test device.
+11-17 08:47:41.801 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:47:41.801 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:47:41.801 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:47:41.825 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.826 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.827 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.829 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.829 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.829 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.829 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.829 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.829 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.829 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.831 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.831 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.831 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.831 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.831 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.842 E/a.app.sobra_app(13862): No package ID 6b found for resource ID 0x6b0b0013.
+11-17 08:47:41.844 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.844 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.844 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.844 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.844 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.844 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.844 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.844 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.844 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.850 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.853 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.853 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.853 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.853 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.855 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.857 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:41.878 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.CACHE
+11-17 08:47:41.900 I/Ads     (13862): This request is sent from a test device.
+11-17 08:47:41.939 W/a.app.sobra_app(13862): Suspending all threads took: 5.010ms
+11-17 08:47:41.952 W/Ads     (13862): Not retrying to fetch app settings
+11-17 08:47:41.953 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.START
+11-17 08:47:42.113 W/Ads     (13862): Not retrying to fetch app settings
+11-17 08:47:42.221 I/a.app.sobra_app(13862): Background concurrent mark compact GC freed 8754KB AllocSpace bytes, 14(532KB) LOS objects, 49% free, 10MB/20MB, paused 6.506ms,35.032ms total 400.491ms
+11-17 08:47:42.222 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on Background for 396.988ms
+11-17 08:47:42.223 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 396.366ms
+11-17 08:47:42.227 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 397.458ms
+11-17 08:47:42.235 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 405.795ms
+11-17 08:47:42.236 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 409.502ms
+11-17 08:47:42.238 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 408.862ms
+11-17 08:47:42.249 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.249 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.250 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.255 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.256 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.256 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.256 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.256 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.256 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.256 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.256 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.256 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.260 I/a.app.sobra_app(13862): Waiting for a blocking GC ClassLinker
+11-17 08:47:42.270 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 439.630ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 441.338ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 439.759ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 439.837ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 427.081ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 441.714ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 439.685ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 417.993ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 417.888ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 427.289ms
+11-17 08:47:42.271 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 427.474ms
+11-17 08:47:42.272 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 418.244ms
+11-17 08:47:42.272 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 414.798ms
+11-17 08:47:42.272 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 416.536ms
+11-17 08:47:42.272 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 421.897ms
+11-17 08:47:42.272 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 418.764ms
+11-17 08:47:42.273 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 428.316ms
+11-17 08:47:42.273 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 443.519ms
+11-17 08:47:42.273 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 429.102ms
+11-17 08:47:42.273 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 429.154ms
+11-17 08:47:42.273 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 429.208ms
+11-17 08:47:42.273 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 429.286ms
+11-17 08:47:42.273 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 442.168ms
+11-17 08:47:42.273 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 428.844ms
+11-17 08:47:42.273 I/a.app.sobra_app(13862): WaitForGcToComplete blocked ClassLinker on ClassLinker for 444.093ms
+11-17 08:47:42.983 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:47:42.984 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:47:42.988 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea6b2f8) locale list changing from [] to [en-US]
+11-17 08:47:43.047 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:47:43.047 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:47:43.129 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:47:43.129 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:47:43.129 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:47:43.174 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:47:43.175 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:47:43.176 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:47:43.184 E/ThemeUtils(13862): View class androidx.appcompat.widget.AppCompatButton is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+11-17 08:47:43.206 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:47:43.285 I/PlatformViewsController(13862): Hosting view in view hierarchy for platform view: 0
+11-17 08:47:43.287 I/PlatformViewsController(13862): PlatformView is using SurfaceProducer backend
+11-17 08:47:43.511 I/Ads     (13862): JS: The jsLoaded GMSG has been sent (https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html:1115)
+11-17 08:47:43.511 I/chromium(13862): [INFO:CONSOLE:1115] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1115)
+11-17 08:47:43.851 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:47:43.851 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:47:43.851 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea68418) locale list changing from [] to [en-US]
+11-17 08:47:43.860 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:47:43.861 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:47:43.929 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:47:43.929 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:47:43.929 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:47:43.932 E/ThemeUtils(13862): View class androidx.appcompat.widget.AppCompatButton is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+11-17 08:47:43.934 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:48:04.719 W/Ads     (13862): #004 The webview is destroyed. Ignoring action.
+11-17 08:48:30.046 I/TRuntime.CctTransportBackend(13862): Making request to: https://firebaselogging.googleapis.com/v0cc/log/batch?format=json_proto3
+11-17 08:48:31.379 I/TRuntime.CctTransportBackend(13862): Status Code: 200
+11-17 08:48:42.756 D/FirebaseSessions(13862): App backgrounded on com.sobra.app.sobra_app
+11-17 08:48:42.780 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea580b8) locale list changing from [] to [en-US]
+11-17 08:48:42.788 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:48:42.788 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:48:42.789 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:48:42.792 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea6cbf8) locale list changing from [] to [en-US]
+11-17 08:48:42.800 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea2bb58) locale list changing from [] to [en-US]
+11-17 08:48:42.808 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:48:42.811 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:48:42.812 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:48:42.812 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:48:42.813 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:48:42.815 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:48:42.815 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:48:42.830 D/FirebaseSessions(13862): App foregrounded on com.sobra.app.sobra_app
+11-17 08:48:42.841 D/InsetsController(13862): Setting requestedVisibleTypes to -14 (was -9)
+11-17 08:48:42.901 D/FlutterJNI(13862): Sending viewport metrics to the engine.
+11-17 08:48:42.939 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:48:42.939 I/ImeTracker(13862): com.sobra.app.sobra_app:b418f1c: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:48:43.270 W/InteractionJankMonitor(13862): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.sobra.app.sobra_app
+11-17 08:48:44.775 E/Ads     (13862): JS: Failed to get latest Android GMA SDK nonagon version. (https://admob-gmats.uc.r.appspot.com/app.js:735)
+11-17 08:48:44.775 I/chromium(13862): [INFO:CONSOLE:735] "Failed to get latest Android GMA SDK nonagon version.", source: https://admob-gmats.uc.r.appspot.com/app.js (735)
+11-17 08:48:44.785 E/Ads     (13862): JS: Failed to compare SDK versions. (https://admob-gmats.uc.r.appspot.com/app.js:1890)
+11-17 08:48:44.785 I/chromium(13862): [INFO:CONSOLE:1890] "Failed to compare SDK versions.", source: https://admob-gmats.uc.r.appspot.com/app.js (1890)
+11-17 08:48:44.999 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:48:45.003 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:48:45.072 E/Ads     (13862): JS: Failed to get latest Android GMA SDK nonagon version. (https://admob-gmats.uc.r.appspot.com/app.js:735)
+11-17 08:48:45.072 I/chromium(13862): [INFO:CONSOLE:735] "Failed to get latest Android GMA SDK nonagon version.", source: https://admob-gmats.uc.r.appspot.com/app.js (735)
+11-17 08:48:45.075 E/Ads     (13862): JS: Failed to compare SDK versions. (https://admob-gmats.uc.r.appspot.com/app.js:1890)
+11-17 08:48:45.075 I/chromium(13862): [INFO:CONSOLE:1890] "Failed to compare SDK versions.", source: https://admob-gmats.uc.r.appspot.com/app.js (1890)
+11-17 08:49:05.872 D/androidtc(13862): Initializing SystemTextClassifier, type = System
+11-17 08:49:05.891 W/androidtc(13862): TextClassifier called on main thread
+11-17 08:49:05.920 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:49:05.928 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:49:06.041 W/androidtc(13862): TextClassifier called on main thread
+11-17 08:49:06.095 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:49:06.160 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea7c5f8) locale list changing from [] to [en-US]
+11-17 08:49:06.165 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:49:06.168 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:49:06.196 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea81418) locale list changing from [] to [en-US]
+11-17 08:49:06.199 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:49:20.097 W/androidtc(13862): TextClassifier called on main thread
+11-17 08:49:20.116 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.widget.PopupWindow$PopupDecorView$$ExternalSyntheticLambda1@c51115d
+11-17 08:49:20.139 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.widget.PopupWindow$PopupDecorView$$ExternalSyntheticLambda1@c24e0cc
+11-17 08:49:20.352 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@ceed64d
+11-17 08:49:46.137 D/androidtc(13862): Initializing SystemTextClassifier, type = System
+11-17 08:49:46.137 W/androidtc(13862): TextClassifier called on main thread
+11-17 08:49:46.161 W/androidtc(13862): TextClassifier called on main thread
+11-17 08:49:54.712 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@c12353f
+11-17 08:50:05.329 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@2c70364
+11-17 08:50:42.617 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.widget.PopupWindow$PopupDecorView$$ExternalSyntheticLambda1@802fa0e
+11-17 08:50:42.634 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.widget.PopupWindow$PopupDecorView$$ExternalSyntheticLambda1@e071628
+11-17 08:50:42.868 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@14a075c
+11-17 08:50:54.681 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:50:54.681 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:50:54.689 I/Ads     (13862): This request is sent from a test device.
+11-17 08:50:54.752 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.CACHE
+11-17 08:50:54.772 I/UnityAds(13862): Token generation started
+11-17 08:50:54.772 D/VungleMediationAdapter(13862): Liftoff Monetize bidding token=[redacted]
+11-17 08:50:54.790 I/UnityAds(13862): Generated a valid token.
+11-17 08:50:54.805 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.START
+11-17 08:50:56.151 I/a.app.sobra_app(13862): Background concurrent mark compact GC freed 7067KB AllocSpace bytes, 32(4788KB) LOS objects, 42% free, 32MB/56MB, paused 701us,1.518ms total 124.678ms
+11-17 08:50:58.434 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:50:59.021 E/Ads     (13862): JS: Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit" (https://imasdk.googleapis.com/admob/sdkloader/gma_vast_video_player_20261112_00.0/simid_player_core.js:550)
+11-17 08:50:59.021 I/chromium(13862): [INFO:CONSOLE:550] "Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit"", source: https://imasdk.googleapis.com/admob/sdkloader/gma_vast_video_player_20261112_00.0/simid_player_core.js (550)
+11-17 08:50:59.223 E/Ads     (13862): JS: Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit" (https://imasdk.googleapis.com/admob/sdkloader/gma_vast_video_player_20261112_00.0/simid_player_core.js:550)
+11-17 08:50:59.223 I/chromium(13862): [INFO:CONSOLE:550] "Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit"", source: https://imasdk.googleapis.com/admob/sdkloader/gma_vast_video_player_20261112_00.0/simid_player_core.js (550)
+11-17 08:50:59.240 D/AudioSystem(13862): onNewServiceWithAdapter: media.audio_flinger service obtained 0xb40000700eb3ce30
+11-17 08:50:59.244 D/AudioSystem(13862): getService: checking for service media.audio_flinger: 0xb400006fcea50390
+11-17 08:50:59.338 I/AAudio  (13862): AAudioStreamBuilder_openStream() called ----------------------------------------
+11-17 08:50:59.339 I/AudioStreamBuilder(13862): rate   =  44100, channels  = 2, channelMask = 0x3, format   = 5, sharing = SH, dir = OUTPUT
+11-17 08:50:59.339 I/AudioStreamBuilder(13862): devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 11, callback: ON with frames = 4360
+11-17 08:50:59.339 I/AudioStreamBuilder(13862): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+11-17 08:50:59.339 I/AudioStreamBuilder(13862): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+11-17 08:50:59.339 D/AudioStreamBuilder(13862): build, global mmap policy is 0
+11-17 08:50:59.340 D/AudioStreamBuilder(13862): build, system mmap policy is 1
+11-17 08:50:59.340 D/AudioStreamBuilder(13862): build, final mmap policy is 1
+11-17 08:50:59.341 D/AudioStreamBuilder(13862): build, system mmap exclusive policy is 1
+11-17 08:50:59.341 D/AudioStreamBuilder(13862): build, final mmap exclusive policy is 1
+11-17 08:50:59.341 D/AudioStreamBuilder(13862): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY not requested.
+11-17 08:50:59.341 D/a.app.sobra_app(13862): PlayerBase::PlayerBase()
+11-17 08:50:59.342 D/AudioStreamTrack(13862): open(), request notificationFrames = 0, frameCount = 0
+11-17 08:50:59.351 I/cr_MediaCodecBridge(13862): create MediaCodec video decoder, mime video/x-vnd.on2.vp9, decoder name c2.goldfish.vp9.decoder, block_model=false
+11-17 08:50:59.371 D/AudioStreamTrack(13862): open() flags changed from 0x00000008 to 0x00000000
+11-17 08:50:59.371 D/AudioStreamTrack(13862): open() perfMode changed from 11 to 10
+11-17 08:50:59.372 D/AAudioStream(13862): setState(s#1) from 0 to 2
+11-17 08:50:59.390 D/CCodec  (13862): allocate(c2.goldfish.vp9.decoder)
+11-17 08:50:59.392 I/AAudio  (13862): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+11-17 08:50:59.394 D/AAudio  (13862): AAudioStream_requestStart(s#1) called --------------
+11-17 08:50:59.394 D/AAudioStream(13862): setState(s#1) from 2 to 3
+11-17 08:50:59.404 D/AudioStreamLegacy(13862): onAudioDeviceUpdate() devices 2 => 2
+11-17 08:50:59.404 D/AAudio  (13862): AAudioStream_requestStart(s#1) returned 0 ---------
+11-17 08:50:59.426 I/ApexCodecsLazy(13862): Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+11-17 08:50:59.426 I/Codec2Client(13862): Available Codec2 services: "default" "software"
+11-17 08:50:59.430 D/AAudioStream(13862): setState(s#1) from 3 to 4
+11-17 08:50:59.442 I/CCodec  (13862): setting up 'default' as default (vendor) store
+11-17 08:50:59.459 I/CCodec  (13862): Created component [c2.goldfish.vp9.decoder] for [c2.goldfish.vp9.decoder]
+11-17 08:50:59.459 D/CCodecConfig(13862): read media type: video/x-vnd.on2.vp9
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: algo.buffers.max-count.values
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: output.subscribed-indices.values
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: input.buffers.allocator-ids.values
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: output.buffers.allocator-ids.values
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: output.buffers.pool-ids.values
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: algo.buffers.pool-ids.values
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): ignored struct field coded.color-format.locations
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): ignored struct field resources.needed.values
+11-17 08:50:59.460 D/CCodecConfig(13862): ignoring local param raw.size (0xd2001800) as it is already supported
+11-17 08:50:59.460 D/CCodecConfig(13862): ignoring local param default.color (0x5200180b) as it is already supported
+11-17 08:50:59.460 D/ReflectedParamUpdater(13862): ignored struct field raw.hdr-static-info.mastering
+11-17 08:50:59.463 I/CCodecConfig(13862): query failed after returning 13 values (BAD_INDEX)
+11-17 08:50:59.463 D/CCodecConfig(13862): c2 config diff is Dict {
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 coded.pl.level = 28680
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 coded.pl.profile = 28672
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 coded.vui.color.matrix = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 coded.vui.color.primaries = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 coded.vui.color.range = 2
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 coded.vui.color.transfer = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 default.color.matrix = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 default.color.primaries = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 default.color.range = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 default.color.transfer = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 input.buffers.max-size.value = 6291456
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 input.delay.value = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   Buffer input.hdr10-plus-info.value = {
+11-17 08:50:59.463 D/CCodecConfig(13862):   }
+11-17 08:50:59.463 D/CCodecConfig(13862):   string input.media-type.value = "video/x-vnd.on2.vp9"
+11-17 08:50:59.463 D/CCodecConfig(13862):   Buffer output.hdr10-plus-info.value = {
+11-17 08:50:59.463 D/CCodecConfig(13862):   }
+11-17 08:50:59.463 D/CCodecConfig(13862):   string output.media-type.value = "video/raw"
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 raw.color.matrix = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 raw.color.primaries = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 raw.color.range = 2
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 raw.color.transfer = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 raw.max-size.height = 240
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 raw.max-size.width = 320
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 raw.pixel-format.value = 35
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::i32 raw.rotation.flip = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::i32 raw.rotation.value = 0
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 raw.sar.height = 1
+11-17 08:50:59.463 D/CCodecConfig(13862):   c2::u32 raw.sar.width = 1
+11-17 08:50:59.464 W/ColorUtils(13862): expected specified color aspects (2:0:0:0)
+11-17 08:50:59.473 I/MediaCodec(13862): MediaCodec will operate in async mode
+11-17 08:50:59.482 E/MediaCodec(13862): Media Quality Service not found.
+11-17 08:50:59.484 D/SurfaceUtils(13862): connecting to surface 0xb40000701eb8a3f0, reason connectToSurface
+11-17 08:50:59.484 I/MediaCodec(13862): [c2.goldfish.vp9.decoder] setting surface generation to 14194689
+11-17 08:50:59.484 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701eb8a3f0, reason connectToSurface(reconnect)
+11-17 08:50:59.484 D/SurfaceUtils(13862): connecting to surface 0xb40000701eb8a3e0, reason connectToSurface(reconnect-with-listener)
+11-17 08:50:59.484 D/CCodec  (13862): [c2.goldfish.vp9.decoder] buffers are bound to CCodec for this session
+11-17 08:50:59.484 D/CCodecConfig(13862): no c2 equivalents for color-standard
+11-17 08:50:59.484 D/CCodecConfig(13862): no c2 equivalents for native-window
+11-17 08:50:59.484 D/CCodecConfig(13862): no c2 equivalents for native-window-generation
+11-17 08:50:59.484 D/CCodecConfig(13862): no c2 equivalents for flags
+11-17 08:50:59.484 D/CCodecConfig(13862): config failed => CORRUPTED
+11-17 08:50:59.485 D/CCodecConfig(13862): c2 config diff is   c2::u32 default.color.matrix = 1
+11-17 08:50:59.485 D/CCodecConfig(13862):   c2::u32 default.color.primaries = 1
+11-17 08:50:59.485 D/CCodecConfig(13862):   c2::u32 default.color.range = 2
+11-17 08:50:59.485 D/CCodecConfig(13862):   c2::u32 default.color.transfer = 3
+11-17 08:50:59.485 D/CCodecConfig(13862):   c2::u32 raw.max-size.height = 360
+11-17 08:50:59.485 D/CCodecConfig(13862):   c2::u32 raw.max-size.width = 360
+11-17 08:50:59.485 D/CCodecConfig(13862):   c2::u32 raw.size.height = 360
+11-17 08:50:59.485 D/CCodecConfig(13862):   c2::u32 raw.size.width = 360
+11-17 08:50:59.485 W/Codec2Client(13862): query -- param skipped: index = 1107298332.
+11-17 08:50:59.485 D/CCodec  (13862): client requested max input size 48600, which is smaller than what component recommended (6291456); overriding with component recommendation.
+11-17 08:50:59.485 W/CCodec  (13862): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+11-17 08:50:59.485 D/CCodec  (13862): encoding statistics level = 0
+11-17 08:50:59.485 D/CCodec  (13862): setup formats input: AMessage(what = 0x00000000) = {
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t height = 360
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t level = 256
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t max-input-size = 6291456
+11-17 08:50:59.485 D/CCodec  (13862):   string mime = "video/x-vnd.on2.vp9"
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t profile = 1
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t width = 360
+11-17 08:50:59.485 D/CCodec  (13862):   Rect crop(0, 0, 359, 359)
+11-17 08:50:59.485 D/CCodec  (13862): }
+11-17 08:50:59.485 D/CCodec  (13862): setup formats output: AMessage(what = 0x00000000) = {
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t android._color-format = 2135033992
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t android._video-scaling = 1
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t rotation-degrees = 0
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t color-standard = 4
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t color-range = 2
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t color-transfer = 3
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t sar-height = 1
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t sar-width = 1
+11-17 08:50:59.485 D/CCodec  (13862):   Rect crop(0, 0, 359, 359)
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t width = 360
+11-17 08:50:59.485 D/CCodec  (13862):   Buffer hdr10-plus-info = {
+11-17 08:50:59.485 D/CCodec  (13862):   }
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t height = 360
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t max-height = 360
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t max-width = 360
+11-17 08:50:59.485 D/CCodec  (13862):   string mime = "video/raw"
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t android._dataspace = 259
+11-17 08:50:59.485 D/CCodec  (13862):   int32_t color-format = 2130708361
+11-17 08:50:59.485 D/CCodec  (13862): }
+11-17 08:50:59.485 I/CCodecConfig(13862): query failed after returning 13 values (BAD_INDEX)
+11-17 08:50:59.485 D/CCodecConfig(13862): c2 config diff is   c2::u32 raw.color.matrix = 1
+11-17 08:50:59.485 D/CCodecConfig(13862):   c2::u32 raw.color.primaries = 1
+11-17 08:50:59.485 D/CCodecConfig(13862):   c2::u32 raw.color.transfer = 3
+11-17 08:50:59.486 D/MediaCodec(13862): keep callback message for reclaim
+11-17 08:50:59.487 W/Codec2Client(13862): query -- param skipped: index = 1342179345.
+11-17 08:50:59.487 W/Codec2Client(13862): query -- param skipped: index = 2415921170.
+11-17 08:50:59.487 W/Codec2Client(13862): query -- param skipped: index = 2684356609.
+11-17 08:50:59.487 D/C2Store (13862): Using DMABUF Heaps
+11-17 08:50:59.488 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+11-17 08:50:59.489 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] Query output surface allocator returned 0 params => BAD_INDEX (6)
+11-17 08:50:59.489 I/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] Created output block pool with allocatorID 18 => poolID 17 - OK
+11-17 08:50:59.489 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] Configured output block pool ids 17 => OK
+11-17 08:50:59.491 D/Codec2-OutputBufferQueue(13862): remote graphic buffer migration 0/0
+11-17 08:50:59.491 D/Codec2Client(13862): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+11-17 08:50:59.491 D/Codec2Client(13862): setOutputSurface -- generation=14194689 consumer usage=0x900
+11-17 08:50:59.521 D/Codec2Client(13862): Surface configure completed
+11-17 08:50:59.521 I/DMABUFHEAPS(13862): Using DMA-BUF heap named: system
+11-17 08:50:59.553 D/CCodecConfig(13862): c2 config diff is   c2::u32 raw.crop.height = 360
+11-17 08:50:59.553 D/CCodecConfig(13862):   c2::u32 raw.crop.left = 0
+11-17 08:50:59.553 D/CCodecConfig(13862):   c2::u32 raw.crop.top = 0
+11-17 08:50:59.553 D/CCodecConfig(13862):   c2::u32 raw.crop.width = 360
+11-17 08:50:59.603 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:50:59.603 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:50:59.603 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea842f8) locale list changing from [] to [en-US]
+11-17 08:50:59.609 D/AAudio  (13862): AAudioStream_requestStop(s#1) called
+11-17 08:50:59.609 D/AAudioStream(13862): setState(s#1) from 4 to 9
+11-17 08:50:59.609 D/AudioTrack(13862): stop(20): called with 14008 frames delivered
+11-17 08:50:59.611 D/AAudioStream(13862): setState(s#1) from 9 to 10
+11-17 08:50:59.613 W/chromium(13862): [WARNING:services/audio/sync_reader.cc:154] ASR: No room in socket buffer.: Broken pipe (32)
+11-17 08:50:59.615 W/cr_MediaCodecBridge(13862): Releasing: c2.goldfish.vp9.decoder
+11-17 08:50:59.618 D/SurfaceUtils(13862): connecting to surface 0xb40000701ea621f0, reason connectToSurface
+11-17 08:50:59.618 I/MediaCodec(13862): [c2.goldfish.vp9.decoder] setting surface generation to 14194690
+11-17 08:50:59.618 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701ea621f0, reason connectToSurface(reconnect)
+11-17 08:50:59.618 D/SurfaceUtils(13862): connecting to surface 0xb40000701ea621e0, reason connectToSurface(reconnect-with-listener)
+11-17 08:50:59.618 D/Codec2-OutputBufferQueue(13862): remote graphic buffer migration 4/4
+11-17 08:50:59.618 D/Codec2Client(13862): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+11-17 08:50:59.618 D/Codec2Client(13862): setOutputSurface -- generation=14194690 consumer usage=0x900
+11-17 08:50:59.622 D/Codec2Client(13862): Surface configure completed
+11-17 08:50:59.622 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701eb8a3f0, reason disconnectFromSurface
+11-17 08:50:59.623 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] MediaCodec discarded an unknown buffer
+11-17 08:50:59.623 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] MediaCodec discarded an unknown buffer
+11-17 08:50:59.623 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] MediaCodec discarded an unknown buffer
+11-17 08:50:59.623 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] MediaCodec discarded an unknown buffer
+11-17 08:50:59.623 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] MediaCodec discarded an unknown buffer
+11-17 08:50:59.623 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] MediaCodec discarded an unknown buffer
+11-17 08:50:59.623 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] MediaCodec discarded an unknown buffer
+11-17 08:50:59.623 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#410] MediaCodec discarded an unknown buffer
+11-17 08:50:59.624 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701ea621f0, reason disconnectFromSurface
+11-17 08:50:59.625 W/cr_MediaCodecBridge(13862): Codec released
+11-17 08:50:59.625 I/hw-BpHwBinder(13862): onLastStrongRef automatically unlinking death recipients
+11-17 08:50:59.922 E/Ads     (13862): JS: Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit" (https://imasdk.googleapis.com/admob/sdkloader/gma_vast_video_player_20261112_00.0/simid_player_core.js:550)
+11-17 08:50:59.922 I/chromium(13862): [INFO:CONSOLE:550] "Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit"", source: https://imasdk.googleapis.com/admob/sdkloader/gma_vast_video_player_20261112_00.0/simid_player_core.js (550)
+11-17 08:50:59.937 E/Ads     (13862): JS: Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit" (https://imasdk.googleapis.com/admob/sdkloader/gma_vast_video_player_20261112_00.0/simid_player_core.js:550)
+11-17 08:50:59.937 I/chromium(13862): [INFO:CONSOLE:550] "Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit"", source: https://imasdk.googleapis.com/admob/sdkloader/gma_vast_video_player_20261112_00.0/simid_player_core.js (550)
+11-17 08:50:59.975 I/cr_MediaCodecBridge(13862): create MediaCodec video decoder, mime video/x-vnd.on2.vp9, decoder name c2.goldfish.vp9.decoder, block_model=false
+11-17 08:50:59.976 D/CCodec  (13862): allocate(c2.goldfish.vp9.decoder)
+11-17 08:50:59.978 I/CCodec  (13862): setting up 'default' as default (vendor) store
+11-17 08:50:59.981 I/CCodec  (13862): Created component [c2.goldfish.vp9.decoder] for [c2.goldfish.vp9.decoder]
+11-17 08:50:59.982 D/CCodecConfig(13862): read media type: video/x-vnd.on2.vp9
+11-17 08:50:59.987 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: algo.buffers.max-count.values
+11-17 08:50:59.988 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: output.subscribed-indices.values
+11-17 08:50:59.988 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: input.buffers.allocator-ids.values
+11-17 08:50:59.989 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: output.buffers.allocator-ids.values
+11-17 08:50:59.989 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+11-17 08:50:59.989 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: output.buffers.pool-ids.values
+11-17 08:50:59.989 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: algo.buffers.pool-ids.values
+11-17 08:50:59.992 D/ReflectedParamUpdater(13862): ignored struct field coded.color-format.locations
+11-17 08:50:59.993 D/ReflectedParamUpdater(13862): ignored struct field resources.needed.values
+11-17 08:50:59.998 D/CCodecConfig(13862): ignoring local param raw.size (0xd2001800) as it is already supported
+11-17 08:50:59.998 D/CCodecConfig(13862): ignoring local param default.color (0x5200180b) as it is already supported
+11-17 08:50:59.998 D/ReflectedParamUpdater(13862): ignored struct field raw.hdr-static-info.mastering
+11-17 08:51:00.000 I/CCodecConfig(13862): query failed after returning 13 values (BAD_INDEX)
+11-17 08:51:00.000 D/CCodecConfig(13862): c2 config diff is Dict {
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 coded.pl.level = 28680
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 coded.pl.profile = 28672
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 coded.vui.color.matrix = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 coded.vui.color.primaries = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 coded.vui.color.range = 2
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 coded.vui.color.transfer = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 default.color.matrix = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 default.color.primaries = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 default.color.range = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 default.color.transfer = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 input.buffers.max-size.value = 6291456
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 input.delay.value = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   Buffer input.hdr10-plus-info.value = {
+11-17 08:51:00.000 D/CCodecConfig(13862):   }
+11-17 08:51:00.000 D/CCodecConfig(13862):   string input.media-type.value = "video/x-vnd.on2.vp9"
+11-17 08:51:00.000 D/CCodecConfig(13862):   Buffer output.hdr10-plus-info.value = {
+11-17 08:51:00.000 D/CCodecConfig(13862):   }
+11-17 08:51:00.000 D/CCodecConfig(13862):   string output.media-type.value = "video/raw"
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 raw.color.matrix = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 raw.color.primaries = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 raw.color.range = 2
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 raw.color.transfer = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 raw.max-size.height = 240
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 raw.max-size.width = 320
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 raw.pixel-format.value = 35
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::i32 raw.rotation.flip = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::i32 raw.rotation.value = 0
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 raw.sar.height = 1
+11-17 08:51:00.000 D/CCodecConfig(13862):   c2::u32 raw.sar.width = 1
+11-17 08:51:00.000 W/ColorUtils(13862): expected specified color aspects (2:0:0:0)
+11-17 08:51:00.002 I/MediaCodec(13862): MediaCodec will operate in async mode
+11-17 08:51:00.003 E/MediaCodec(13862): Media Quality Service not found.
+11-17 08:51:00.003 D/SurfaceUtils(13862): connecting to surface 0xb40000701ea2b000, reason connectToSurface
+11-17 08:51:00.003 I/MediaCodec(13862): [c2.goldfish.vp9.decoder] setting surface generation to 14194691
+11-17 08:51:00.003 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701ea2b000, reason connectToSurface(reconnect)
+11-17 08:51:00.003 D/SurfaceUtils(13862): connecting to surface 0xb40000701ea2aff0, reason connectToSurface(reconnect-with-listener)
+11-17 08:51:00.004 D/CCodec  (13862): [c2.goldfish.vp9.decoder] buffers are bound to CCodec for this session
+11-17 08:51:00.004 D/CCodecConfig(13862): no c2 equivalents for color-standard
+11-17 08:51:00.004 D/CCodecConfig(13862): no c2 equivalents for native-window
+11-17 08:51:00.004 D/CCodecConfig(13862): no c2 equivalents for native-window-generation
+11-17 08:51:00.004 D/CCodecConfig(13862): no c2 equivalents for flags
+11-17 08:51:00.005 D/CCodecConfig(13862): config failed => CORRUPTED
+11-17 08:51:00.006 D/CCodecConfig(13862): c2 config diff is   c2::u32 default.color.matrix = 1
+11-17 08:51:00.006 D/CCodecConfig(13862):   c2::u32 default.color.primaries = 1
+11-17 08:51:00.006 D/CCodecConfig(13862):   c2::u32 default.color.range = 2
+11-17 08:51:00.006 D/CCodecConfig(13862):   c2::u32 default.color.transfer = 3
+11-17 08:51:00.006 D/CCodecConfig(13862):   c2::u32 raw.max-size.height = 640
+11-17 08:51:00.006 D/CCodecConfig(13862):   c2::u32 raw.max-size.width = 360
+11-17 08:51:00.006 D/CCodecConfig(13862):   c2::u32 raw.size.height = 640
+11-17 08:51:00.006 D/CCodecConfig(13862):   c2::u32 raw.size.width = 360
+11-17 08:51:00.006 W/Codec2Client(13862): query -- param skipped: index = 1107298332.
+11-17 08:51:00.006 D/CCodec  (13862): client requested max input size 86400, which is smaller than what component recommended (6291456); overriding with component recommendation.
+11-17 08:51:00.006 W/CCodec  (13862): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+11-17 08:51:00.006 D/CCodec  (13862): encoding statistics level = 0
+11-17 08:51:00.006 D/CCodec  (13862): setup formats input: AMessage(what = 0x00000000) = {
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t height = 640
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t level = 256
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t max-input-size = 6291456
+11-17 08:51:00.006 D/CCodec  (13862):   string mime = "video/x-vnd.on2.vp9"
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t profile = 1
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t width = 360
+11-17 08:51:00.006 D/CCodec  (13862):   Rect crop(0, 0, 359, 639)
+11-17 08:51:00.006 D/CCodec  (13862): }
+11-17 08:51:00.006 D/CCodec  (13862): setup formats output: AMessage(what = 0x00000000) = {
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t android._color-format = 2135033992
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t android._video-scaling = 1
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t rotation-degrees = 0
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t color-standard = 4
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t color-range = 2
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t color-transfer = 3
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t sar-height = 1
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t sar-width = 1
+11-17 08:51:00.006 D/CCodec  (13862):   Rect crop(0, 0, 359, 639)
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t width = 360
+11-17 08:51:00.006 D/CCodec  (13862):   Buffer hdr10-plus-info = {
+11-17 08:51:00.006 D/CCodec  (13862):   }
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t height = 640
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t max-height = 640
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t max-width = 360
+11-17 08:51:00.006 D/CCodec  (13862):   string mime = "video/raw"
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t android._dataspace = 259
+11-17 08:51:00.006 D/CCodec  (13862):   int32_t color-format = 2130708361
+11-17 08:51:00.006 D/CCodec  (13862): }
+11-17 08:51:00.007 I/CCodecConfig(13862): query failed after returning 13 values (BAD_INDEX)
+11-17 08:51:00.007 D/CCodecConfig(13862): c2 config diff is   c2::u32 raw.color.matrix = 1
+11-17 08:51:00.007 D/CCodecConfig(13862):   c2::u32 raw.color.primaries = 1
+11-17 08:51:00.007 D/CCodecConfig(13862):   c2::u32 raw.color.transfer = 3
+11-17 08:51:00.008 D/MediaCodec(13862): keep callback message for reclaim
+11-17 08:51:00.009 W/Codec2Client(13862): query -- param skipped: index = 1342179345.
+11-17 08:51:00.009 W/Codec2Client(13862): query -- param skipped: index = 2415921170.
+11-17 08:51:00.010 W/Codec2Client(13862): query -- param skipped: index = 2684356609.
+11-17 08:51:00.010 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#652] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+11-17 08:51:00.011 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#652] Query output surface allocator returned 0 params => BAD_INDEX (6)
+11-17 08:51:00.011 I/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#652] Created output block pool with allocatorID 18 => poolID 18 - OK
+11-17 08:51:00.012 D/CCodecBufferChannel(13862): [c2.goldfish.vp9.decoder#652] Configured output block pool ids 18 => OK
+11-17 08:51:00.012 D/Codec2-OutputBufferQueue(13862): remote graphic buffer migration 0/0
+11-17 08:51:00.013 D/Codec2Client(13862): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+11-17 08:51:00.013 D/Codec2Client(13862): setOutputSurface -- generation=14194691 consumer usage=0x900
+11-17 08:51:00.021 D/Codec2Client(13862): Surface configure completed
+11-17 08:51:00.041 D/CCodecConfig(13862): c2 config diff is   c2::u32 raw.crop.height = 640
+11-17 08:51:00.041 D/CCodecConfig(13862):   c2::u32 raw.crop.left = 0
+11-17 08:51:00.041 D/CCodecConfig(13862):   c2::u32 raw.crop.top = 0
+11-17 08:51:00.041 D/CCodecConfig(13862):   c2::u32 raw.crop.width = 360
+11-17 08:51:00.074 W/cr_MediaCodecBridge(13862): Releasing: c2.goldfish.vp9.decoder
+11-17 08:51:00.074 D/SurfaceUtils(13862): connecting to surface 0xb40000701ebb4170, reason connectToSurface
+11-17 08:51:00.074 I/MediaCodec(13862): [c2.goldfish.vp9.decoder] setting surface generation to 14194692
+11-17 08:51:00.074 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701ebb4170, reason connectToSurface(reconnect)
+11-17 08:51:00.074 D/SurfaceUtils(13862): connecting to surface 0xb40000701ebb4160, reason connectToSurface(reconnect-with-listener)
+11-17 08:51:00.074 D/Codec2-OutputBufferQueue(13862): remote graphic buffer migration 0/0
+11-17 08:51:00.075 D/Codec2Client(13862): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+11-17 08:51:00.075 D/Codec2Client(13862): setOutputSurface -- generation=14194692 consumer usage=0x900
+11-17 08:51:00.077 D/Codec2Client(13862): Surface configure completed
+11-17 08:51:00.077 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701ea2b000, reason disconnectFromSurface
+11-17 08:51:00.077 W/cr_MediaCodecBridge(13862): Codec released
+11-17 08:51:00.083 I/hw-BpHwBinder(13862): onLastStrongRef automatically unlinking death recipients
+11-17 08:51:00.083 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701ebb4170, reason disconnectFromSurface
+11-17 08:51:04.492 D/BufferPoolAccessor2.0(13862): bufferpool2 0xb400006faea772e8 : 0(0 size) total buffers - 0(0 size) used buffers - 8/13 (recycle/alloc) - 5/18 (fetch/transfer)
+11-17 08:51:04.492 D/BufferPoolAccessor2.0(13862): evictor expired: 1, evicted: 1
+11-17 08:51:04.613 D/AAudio  (13862): AAudioStream_requestStop(s#1) called
+11-17 08:51:04.613 D/AAudio  (13862): AAudioStream_close(s#1) called ---------------
+11-17 08:51:04.613 D/AAudioStream(13862): setState(s#1) from 10 to 11
+11-17 08:51:04.615 D/AAudioStream(13862): setState(s#1) from 11 to 12
+11-17 08:51:04.615 D/AAudioStream(13862): ~AudioStream(s#1) mPlayerBase strongCount = 2
+11-17 08:51:04.615 D/AAudio  (13862): AAudioStream_close(s#1) returned 0 ---------
+11-17 08:51:05.493 D/BufferPoolAccessor2.0(13862): bufferpool2 0xb400006faea9eed8 : 0(0 size) total buffers - 0(0 size) used buffers - 4/9 (recycle/alloc) - 5/16 (fetch/transfer)
+11-17 08:51:05.493 D/BufferPoolAccessor2.0(13862): evictor expired: 1, evicted: 1
+11-17 08:51:59.475 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:51:59.475 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:51:59.478 I/Ads     (13862): This request is sent from a test device.
+11-17 08:51:59.498 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.CACHE
+11-17 08:51:59.502 I/UnityAds(13862): Token generation started
+11-17 08:51:59.510 I/a.app.sobra_app(13862): Compiler allocated 4335KB to compile void m84.bhb.a(byte[], byte[])
+11-17 08:51:59.515 D/VungleMediationAdapter(13862): Liftoff Monetize bidding token=[redacted]
+11-17 08:51:59.520 I/UnityAds(13862): Generated a valid token.
+11-17 08:51:59.530 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.START
+11-17 08:52:00.109 W/Ads     (13862): Server parameters: {"gameId":"800436544","pubid":"ca-app-pub-2706404530136726\/2239406637\/cak=no_cache&cadc=ff&caqid=EWr8ap_kMdPp88APrtziiQw","zoneId":"BP_Rewarded_Android"}
+11-17 08:52:00.109 D/UnityMediationAdapter(13862): Unity Ads is initialized for game ID '800436544' and can now load rewarded ad with placement ID: BP_Rewarded_Android
+11-17 08:52:00.137 I/UnityAds(13862): Load invoked for placement: BP_Rewarded_Android with instance id: 057663bf-a88d-457d-939a-9ccbc5a63278
+11-17 08:52:30.159 E/UnityAds(13862): Failed to load ad for placement BP_Rewarded_Android with instance id 057663bf-a88d-457d-939a-9ccbc5a63278, error: PUBLIC_ERROR_CODE_TIMEOUT :: Unity Ads SDK ad load failed: Request timed out. Check your network connection and try again later.
+11-17 08:52:30.159 E/UnityAds(13862): 
+11-17 08:52:30.170 W/UnityMediationAdapter(13862): {
+11-17 08:52:30.170 W/UnityMediationAdapter(13862):   "Code": 405,
+11-17 08:52:30.170 W/UnityMediationAdapter(13862):   "Message": "Unity Ads SDK ad load failed: Request timed out. Check your network connection and try again later.\n",
+11-17 08:52:30.170 W/UnityMediationAdapter(13862):   "Domain": "com.unity3d.ads",
+11-17 08:52:30.170 W/UnityMediationAdapter(13862):   "Cause": "null"
+11-17 08:52:30.170 W/UnityMediationAdapter(13862): }
+11-17 08:52:30.183 I/Ads     (13862): Ad failed to load : 3
+11-17 08:52:30.206 W/JobInfo (13862): Requested important-while-foreground flag for job0 is ignored and takes no effect
+11-17 08:52:31.858 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=e5adb8ae-bb9d-4e6c-91a9-019d51397d9b, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:53:07.416 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:53:07.416 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:53:07.419 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea63f58) locale list changing from [] to [en-US]
+11-17 08:53:07.421 I/Ads     (13862): This request is sent from a test device.
+11-17 08:53:07.436 I/UnityAds(13862): Token generation started
+11-17 08:53:07.439 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.CACHE
+11-17 08:53:07.455 D/VungleMediationAdapter(13862): Liftoff Monetize bidding token=[redacted]
+11-17 08:53:07.460 I/UnityAds(13862): Generated a valid token.
+11-17 08:53:07.465 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.START
+11-17 08:53:37.715 W/Ads     (13862): Server parameters: {"gameId":"800436544","pubid":"ca-app-pub-2706404530136726\/2239406637\/cak=no_cache&cadc=ff&caqid=c2r8apHRK-3p88AP7K7WmQs","zoneId":"BP_Rewarded_Android"}
+11-17 08:53:37.715 D/UnityMediationAdapter(13862): Unity Ads is initialized for game ID '800436544' and can now load rewarded ad with placement ID: BP_Rewarded_Android
+11-17 08:53:37.716 I/UnityAds(13862): Load invoked for placement: BP_Rewarded_Android with instance id: 4b617fd0-2114-43ea-a557-9f1c06fbfd0e
+11-17 08:53:38.436 I/UnityAds(13862): Successfully loaded ad for placement BP_Rewarded_Android with instance id 4b617fd0-2114-43ea-a557-9f1c06fbfd0e
+11-17 08:53:38.437 D/UnityMediationAdapter(13862): Unity Ads rewarded ad successfully loaded placement ID: BP_Rewarded_Android
+11-17 08:53:55.406 D/FirebaseSessions(13862): App backgrounded on com.sobra.app.sobra_app
+11-17 08:53:55.472 W/WindowOnBackDispatcher(13862): OnBackInvokedCallback is not enabled for the application.
+11-17 08:53:55.472 W/WindowOnBackDispatcher(13862): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+11-17 08:53:55.472 D/FirebaseSessions(13862): App foregrounded on com.sobra.app.sobra_app
+11-17 08:53:55.483 D/InsetsController(13862): Setting requestedVisibleTypes to -11 (was -9)
+11-17 08:53:55.483 D/InsetsController(13862): Setting requestedVisibleTypes to -16 (was -11)
+11-17 08:53:55.573 D/VRI[MainActivity](13862): visibilityChanged oldVisibility=true newVisibility=false
+11-17 08:53:55.575 D/VRI[AdActivity](13862): visibilityChanged oldVisibility=true newVisibility=false
+11-17 08:53:55.717 W/JobInfo (13862): Requested important-while-foreground flag for job1 is ignored and takes no effect
+11-17 08:53:55.721 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:53:55.722 I/ImeTracker(13862): com.sobra.app.sobra_app:5fea2a29: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:53:55.807 W/JobInfo (13862): Requested important-while-foreground flag for job2 is ignored and takes no effect
+11-17 08:53:55.895 I/AAudio  (13862): AAudioStreamBuilder_openStream() called ----------------------------------------
+11-17 08:53:55.895 I/AudioStreamBuilder(13862): rate   =  48000, channels  = 2, channelMask = 0x3, format   = 5, sharing = SH, dir = OUTPUT
+11-17 08:53:55.895 I/AudioStreamBuilder(13862): devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 11, callback: ON with frames = 4360
+11-17 08:53:55.895 I/AudioStreamBuilder(13862): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+11-17 08:53:55.895 I/AudioStreamBuilder(13862): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+11-17 08:53:55.895 D/AudioStreamBuilder(13862): build, global mmap policy is 0
+11-17 08:53:55.895 D/AudioStreamBuilder(13862): build, system mmap policy is 1
+11-17 08:53:55.895 D/AudioStreamBuilder(13862): build, final mmap policy is 1
+11-17 08:53:55.896 D/AudioStreamBuilder(13862): build, system mmap exclusive policy is 1
+11-17 08:53:55.896 D/AudioStreamBuilder(13862): build, final mmap exclusive policy is 1
+11-17 08:53:55.896 D/AudioStreamBuilder(13862): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY not requested.
+11-17 08:53:55.899 D/a.app.sobra_app(13862): PlayerBase::PlayerBase()
+11-17 08:53:55.899 D/AudioStreamTrack(13862): open(), request notificationFrames = 0, frameCount = 0
+11-17 08:53:55.900 I/cr_MediaCodecBridge(13862): create MediaCodec video decoder, mime video/avc, decoder name c2.goldfish.h264.decoder, block_model=false
+11-17 08:53:55.908 D/CCodec  (13862): allocate(c2.goldfish.h264.decoder)
+11-17 08:53:55.909 D/AudioStreamTrack(13862): open() flags changed from 0x00000008 to 0x00000000
+11-17 08:53:55.909 D/AudioStreamTrack(13862): open() perfMode changed from 11 to 10
+11-17 08:53:55.909 D/AAudioStream(13862): setState(s#2) from 0 to 2
+11-17 08:53:55.941 I/AAudio  (13862): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+11-17 08:53:55.943 I/CCodec  (13862): setting up 'default' as default (vendor) store
+11-17 08:53:55.944 D/AAudio  (13862): AAudioStream_requestStart(s#2) called --------------
+11-17 08:53:55.944 D/AAudioStream(13862): setState(s#2) from 2 to 3
+11-17 08:53:55.948 D/AAudio  (13862): AAudioStream_requestStart(s#2) returned 0 ---------
+11-17 08:53:55.949 I/CCodec  (13862): Created component [c2.goldfish.h264.decoder] for [c2.goldfish.h264.decoder]
+11-17 08:53:55.949 D/CCodecConfig(13862): read media type: video/avc
+11-17 08:53:55.949 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: algo.buffers.max-count.values
+11-17 08:53:55.950 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: output.subscribed-indices.values
+11-17 08:53:55.950 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: input.buffers.allocator-ids.values
+11-17 08:53:55.950 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: output.buffers.allocator-ids.values
+11-17 08:53:55.950 D/AudioStreamLegacy(13862): onAudioDeviceUpdate() devices 2 => 2
+11-17 08:53:55.950 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+11-17 08:53:55.950 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: output.buffers.pool-ids.values
+11-17 08:53:55.950 D/ReflectedParamUpdater(13862): extent() != 1 for single value type: algo.buffers.pool-ids.values
+11-17 08:53:55.950 D/ReflectedParamUpdater(13862): ignored struct field coded.color-format.locations
+11-17 08:53:55.950 D/ReflectedParamUpdater(13862): ignored struct field resources.needed.values
+11-17 08:53:55.950 D/CCodecConfig(13862): ignoring local param raw.size (0xd2001800) as it is already supported
+11-17 08:53:55.950 D/CCodecConfig(13862): ignoring local param default.color (0x5200180b) as it is already supported
+11-17 08:53:55.950 D/ReflectedParamUpdater(13862): ignored struct field raw.hdr-static-info.mastering
+11-17 08:53:55.951 I/CCodecConfig(13862): query failed after returning 12 values (BAD_INDEX)
+11-17 08:53:55.951 D/CCodecConfig(13862): c2 config diff is Dict {
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 coded.pl.level = 20496
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 coded.pl.profile = 20481
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 coded.vui.color.matrix = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 coded.vui.color.primaries = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 coded.vui.color.range = 2
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 coded.vui.color.transfer = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 default.color.matrix = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 default.color.primaries = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 default.color.range = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 default.color.transfer = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 input.buffers.max-size.value = 6291456
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 input.delay.value = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   string input.media-type.value = "video/avc"
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 output.delay.value = 8
+11-17 08:53:55.951 D/CCodecConfig(13862):   string output.media-type.value = "video/raw"
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.color.matrix = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.color.primaries = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.color.range = 2
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.color.transfer = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.max-size.height = 240
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.max-size.width = 320
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.pixel-format.value = 35
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::i32 raw.rotation.flip = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::i32 raw.rotation.value = 0
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.sar.height = 1
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.sar.width = 1
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.size.height = 240
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2::u32 raw.size.width = 320
+11-17 08:53:55.951 D/CCodecConfig(13862):   c2:
+11-17 08:53:55.951 W/ColorUtils(13862): expected specified color aspects (2:0:0:0)
+11-17 08:53:55.956 I/MediaCodec(13862): MediaCodec will operate in async mode
+11-17 08:53:55.957 E/MediaCodec(13862): Media Quality Service not found.
+11-17 08:53:55.957 D/SurfaceUtils(13862): connecting to surface 0xb40000701eb03760, reason connectToSurface
+11-17 08:53:55.957 I/MediaCodec(13862): [c2.goldfish.h264.decoder] setting surface generation to 14194693
+11-17 08:53:55.958 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701eb03760, reason connectToSurface(reconnect)
+11-17 08:53:55.958 D/SurfaceUtils(13862): connecting to surface 0xb40000701eb03750, reason connectToSurface(reconnect-with-listener)
+11-17 08:53:55.958 D/CCodec  (13862): [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+11-17 08:53:55.958 D/CCodecConfig(13862): no c2 equivalents for csd-1
+11-17 08:53:55.958 D/CCodecConfig(13862): no c2 equivalents for color-standard
+11-17 08:53:55.958 D/CCodecConfig(13862): no c2 equivalents for native-window
+11-17 08:53:55.958 D/CCodecConfig(13862): no c2 equivalents for native-window-generation
+11-17 08:53:55.958 D/CCodecConfig(13862): no c2 equivalents for flags
+11-17 08:53:55.958 D/CCodecConfig(13862): config failed => CORRUPTED
+11-17 08:53:55.959 D/CCodecConfig(13862): c2 config diff is   c2::u32 default.color.matrix = 1
+11-17 08:53:55.959 D/CCodecConfig(13862):   c2::u32 default.color.primaries = 1
+11-17 08:53:55.959 D/CCodecConfig(13862):   c2::u32 default.color.range = 2
+11-17 08:53:55.959 D/CCodecConfig(13862):   c2::u32 default.color.transfer = 3
+11-17 08:53:55.959 D/CCodecConfig(13862):   c2::u32 raw.max-size.height = 1080
+11-17 08:53:55.959 D/CCodecConfig(13862):   c2::u32 raw.max-size.width = 1920
+11-17 08:53:55.959 D/CCodecConfig(13862):   c2::u32 raw.size.height = 1080
+11-17 08:53:55.959 D/CCodecConfig(13862):   c2::u32 raw.size.width = 1920
+11-17 08:53:55.959 W/Codec2Client(13862): query -- param skipped: index = 1107298332.
+11-17 08:53:55.959 D/CCodec  (13862): client requested max input size 1566720, which is smaller than what component recommended (6291456); overriding with component recommendation.
+11-17 08:53:55.959 W/CCodec  (13862): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+11-17 08:53:55.959 D/CCodec  (13862): encoding statistics level = 0
+11-17 08:53:55.959 D/CCodec  (13862): setup formats input: AMessage(what = 0x00000000) = {
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t height = 1080
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t level = 65536
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t max-input-size = 6291456
+11-17 08:53:55.959 D/CCodec  (13862):   string mime = "video/avc"
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t profile = 65536
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t width = 1920
+11-17 08:53:55.959 D/CCodec  (13862):   Rect crop(0, 0, 1919, 1079)
+11-17 08:53:55.959 D/CCodec  (13862): }
+11-17 08:53:55.959 D/CCodec  (13862): setup formats output: AMessage(what = 0x00000000) = {
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t android._color-format = 2135033992
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t android._video-scaling = 1
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t rotation-degrees = 0
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t color-standard = 1
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t color-range = 2
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t color-transfer = 3
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t sar-height = 1
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t sar-width = 1
+11-17 08:53:55.959 D/CCodec  (13862):   Rect crop(0, 0, 1919, 1079)
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t width = 1920
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t height = 1080
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t max-height = 1080
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t max-width = 1920
+11-17 08:53:55.959 D/CCodec  (13862):   string mime = "video/raw"
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t android._dataspace = 260
+11-17 08:53:55.959 D/CCodec  (13862):   int32_t color-format = 2130708361
+11-17 08:53:55.959 D/CCodec  (13862): }
+11-17 08:53:55.959 I/CCodecConfig(13862): query failed after returning 12 values (BAD_INDEX)
+11-17 08:53:55.959 D/CCodecConfig(13862): c2 config diff is   c2::u32 raw.color.matrix = 1
+11-17 08:53:55.959 D/CCodecConfig(13862):   c2::u32 raw.color.primaries = 1
+11-17 08:53:55.959 D/CCodecConfig(13862):   c2::u32 raw.color.transfer = 3
+11-17 08:53:55.959 D/MediaCodec(13862): keep callback message for reclaim
+11-17 08:53:55.960 W/Codec2Client(13862): query -- param skipped: index = 1342179345.
+11-17 08:53:55.960 W/Codec2Client(13862): query -- param skipped: index = 2415921170.
+11-17 08:53:55.960 W/Codec2Client(13862): query -- param skipped: index = 1610614798.
+11-17 08:53:55.960 W/Codec2Client(13862): query -- param skipped: index = 2684356609.
+11-17 08:53:55.960 D/CCodecBufferChannel(13862): [c2.goldfish.h264.decoder#96] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+11-17 08:53:55.960 D/CCodecBufferChannel(13862): [c2.goldfish.h264.decoder#96] Query output surface allocator returned 0 params => BAD_INDEX (6)
+11-17 08:53:55.961 I/CCodecBufferChannel(13862): [c2.goldfish.h264.decoder#96] Created output block pool with allocatorID 18 => poolID 19 - OK
+11-17 08:53:55.961 D/CCodecBufferChannel(13862): [c2.goldfish.h264.decoder#96] Configured output block pool ids 19 => OK
+11-17 08:53:55.961 D/Codec2-OutputBufferQueue(13862): remote graphic buffer migration 0/0
+11-17 08:53:55.963 D/Codec2Client(13862): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+11-17 08:53:55.963 D/Codec2Client(13862): setOutputSurface -- generation=14194693 consumer usage=0x900
+11-17 08:53:55.966 D/Codec2Client(13862): Surface configure completed
+11-17 08:53:55.971 D/BufferPoolAccessor2.0(13862): bufferpool2 0xb400006faea772e8 : 0(0 size) total buffers - 0(0 size) used buffers - 8/13 (recycle/alloc) - 5/18 (fetch/transfer)
+11-17 08:53:55.972 D/BufferPoolAccessor2.0(13862): Destruction - bufferpool2 0xb400006faea772e8 cached: 0/0M, 0/0% in use; allocs: 13, 62% recycled; transfers: 18, 72% unfetched
+11-17 08:53:55.972 D/BufferPoolAccessor2.0(13862): bufferpool2 0xb400006faea9eed8 : 0(0 size) total buffers - 0(0 size) used buffers - 4/9 (recycle/alloc) - 5/16 (fetch/transfer)
+11-17 08:53:55.972 D/BufferPoolAccessor2.0(13862): Destruction - bufferpool2 0xb400006faea9eed8 cached: 0/0M, 0/0% in use; allocs: 9, 44% recycled; transfers: 16, 69% unfetched
+11-17 08:53:55.972 D/AAudioStream(13862): setState(s#2) from 3 to 4
+11-17 08:53:56.030 D/CCodecConfig(13862): c2 config diff is   c2::u32 raw.crop.height = 1080
+11-17 08:53:56.030 D/CCodecConfig(13862):   c2::u32 raw.crop.left = 0
+11-17 08:53:56.030 D/CCodecConfig(13862):   c2::u32 raw.crop.top = 0
+11-17 08:53:56.030 D/CCodecConfig(13862):   c2::u32 raw.crop.width = 1920
+11-17 08:53:56.112 I/UnityAds(13862): Started showing ad for placement BP_Rewarded_Android with instance id 4b617fd0-2114-43ea-a557-9f1c06fbfd0e
+11-17 08:53:56.136 W/JobInfo (13862): Requested important-while-foreground flag for job3 is ignored and takes no effect
+11-17 08:53:56.259 W/JobInfo (13862): Requested important-while-foreground flag for job4 is ignored and takes no effect
+11-17 08:53:56.287 W/JobInfo (13862): Requested important-while-foreground flag for job5 is ignored and takes no effect
+11-17 08:53:56.291 W/JobInfo (13862): Requested important-while-foreground flag for job6 is ignored and takes no effect
+11-17 08:53:56.423 W/JobInfo (13862): Requested important-while-foreground flag for job7 is ignored and takes no effect
+11-17 08:53:56.434 W/JobInfo (13862): Requested important-while-foreground flag for job8 is ignored and takes no effect
+11-17 08:54:00.966 D/BufferPoolAccessor2.0(13862): bufferpool2 0xb400006faea16a28 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 14/19 (recycle/alloc) - 5/15 (fetch/transfer)
+11-17 08:54:00.966 D/BufferPoolAccessor2.0(13862): evictor expired: 1, evicted: 1
+11-17 08:54:01.272 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=7278d535-3a8d-4b23-87d9-14a9538ff08d, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:01.488 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=44341eb7-3287-46b8-84bc-3da80cef1e8c, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:01.968 D/BufferPoolAccessor2.0(13862): evictor expired: 2, evicted: 0
+11-17 08:54:02.405 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=2e7ebdd5-6b44-4c83-91da-87a1e382629e, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:04.352 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=6085f37b-1c52-42a8-a288-aa06d5a7bb90, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:04.405 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=387e2031-636b-4f2b-b011-68f586acf4c4, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:05.394 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=bb5aace4-0076-4b0f-b9cd-66d6a9cd618b, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:05.416 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=dfb67a15-a01a-4525-87b0-339bd1b9a527, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:06.385 D/AAudio  (13862): AAudioStream_requestStop(s#2) called
+11-17 08:54:06.385 D/AAudioStream(13862): setState(s#2) from 4 to 9
+11-17 08:54:06.385 D/AudioTrack(13862): stop(21): called with 507940 frames delivered
+11-17 08:54:06.391 D/AAudioStream(13862): setState(s#2) from 9 to 10
+11-17 08:54:07.956 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=3d38df7c-3795-4d70-8536-87c1ebc3857c, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:11.394 D/AAudio  (13862): AAudioStream_requestStop(s#2) called
+11-17 08:54:11.394 D/AAudio  (13862): AAudioStream_close(s#2) called ---------------
+11-17 08:54:11.394 D/AAudioStream(13862): setState(s#2) from 10 to 11
+11-17 08:54:11.400 D/AAudioStream(13862): setState(s#2) from 11 to 12
+11-17 08:54:11.401 D/AAudioStream(13862): ~AudioStream(s#2) mPlayerBase strongCount = 2
+11-17 08:54:11.401 D/AAudio  (13862): AAudioStream_close(s#2) returned 0 ---------
+11-17 08:54:18.459 W/Ads     (13862): Error while pinging URL: https://googleads.g.doubleclick.net/pagead/interaction/?pa=1&ai=CzbaMc2r8aoHRLJemktUP3fCPoQXmk8GZfajT7eDyEsCNtwEQASCQz9euAWDlg4CAmBaIAQHIAQmoAwHIAwKYBAiqBJoCT9AwrVsoBu6Dq_Q0dCHjkWGuKHi4gxXB7YkW_qxLjycRRR6OD1OU2MhEhUxazl5uNvRBmUV3WIcMzX04iokiMKFGTtiHWAzNH5ibokP0WZwa_B3MARlNPlCS5bpEtL6KABtXHk4qpwUxhaTPxD5e3TK1RKIIB6cfYIHyIuYUKZ11Wg1685vjEX37t71IC8Zk5FpYVcU5a5s19ilW2Dq3QTiixt8LVZUM6jZEtsiJfOUhfpA72qHbVyjFp9a7MpkkkJL8u4U3fOIsBBE8i_7z4IzIvAXnZCtQ1Av1-L69n9A4W-LZrz8LbYy0KMAq54DiNifQpw8OPpFi_m3A_OsZh8UOhTR1EYV5Sd8aRPKdZWAdzqcEBBb8c_1hgAaC-Pf5iLqVvdoBoAYhqAeT2LECqAeU2LECqAeV2LECqAeo67ECqAemvhuoB5bYG6gHtrmxAqgHqpuxAqgH_56xAqgH35-xAqgH_uixAqgHrb6xAtgHANIIMAiAYRABMgiKgoCAgICACDoPgECAwICAgICogAKog4AYSL39wTpY66PR-qCPmANgAIAKAvoLAggBgAwBqg0CTVjqDRMI_9rR-qCPmAMVF5OkBB1d-CNUiA4E0BUBgBcBshdDChgSFHB1Yi0yNzA2NDA0NTMwMTM2NzI2GAAYEyoKMjIzOTQwNjYzNzIXY29tLnNvYnJhLmFwcC5zb2JyYV9hcHBQAaoYFwkAAAAA4P38QBIKMjIzOTQwNjYzNxgEmhkHCAEaA1VTRA&sigh=svxqFzxokl0&cid=CAQS0gIAogo4dcIDKb5dsbQlL6optjpeQHiDl99VFwlLfodfpM-x19G6BfQQbTD8AJX1O8pdyMKxN2rs6zQjXAB7ZTzRdoila9TAwW6mDbQuGQBHr_UWyA-puzRRje5ZbTZW9IjX2jRlpHXRHfhKaes5ZCoruvZhpxAhTkaYwyyRyareoGYjQ4RVkGmaycLsXNdd5SDz7fwZa0VqkC3LxP8vuK6wdfsifHK5auEtYQ0Zz5vR5OOws1uj_4F5lF7zC8T0FFvWohjMYHX2Vnog5Fr7TBFwlxlmPNMQzpxAFBpYuBTZKlHR3nO1xZCDxeWGKJkUOKMZmH9T74iasGXzxQA0uSdNuJWC3qSB9pBzzQMBWU_krlM7L2aWU26JT3lrQwAD6b-P8pk7UQBJaCPah5Dyn6v7LPueinGoB0gjjk9MwxI8oHCF4FtUUjyCtitXgs-l9owyRw&label=admob_mediation_reward_video_start. unexpected end of stream on com.android.okhttp.Address@9d57d328
+11-17 08:54:28.635 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:54:28.635 I/ImeTracker(13862): com.sobra.app.sobra_app:9b9bd40a: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:54:28.639 I/AAudio  (13862): AAudioStreamBuilder_openStream() called ----------------------------------------
+11-17 08:54:28.639 I/AudioStreamBuilder(13862): rate   =  48000, channels  = 2, channelMask = 0x3, format   = 5, sharing = SH, dir = OUTPUT
+11-17 08:54:28.639 I/AudioStreamBuilder(13862): devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 11, callback: ON with frames = 4360
+11-17 08:54:28.639 I/AudioStreamBuilder(13862): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+11-17 08:54:28.639 I/AudioStreamBuilder(13862): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+11-17 08:54:28.639 D/AudioStreamBuilder(13862): build, global mmap policy is 0
+11-17 08:54:28.639 D/AudioStreamBuilder(13862): build, system mmap policy is 1
+11-17 08:54:28.639 D/AudioStreamBuilder(13862): build, final mmap policy is 1
+11-17 08:54:28.639 D/AudioStreamBuilder(13862): build, system mmap exclusive policy is 1
+11-17 08:54:28.639 D/AudioStreamBuilder(13862): build, final mmap exclusive policy is 1
+11-17 08:54:28.639 D/AudioStreamBuilder(13862): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY not requested.
+11-17 08:54:28.639 D/a.app.sobra_app(13862): PlayerBase::PlayerBase()
+11-17 08:54:28.639 D/AudioStreamTrack(13862): open(), request notificationFrames = 0, frameCount = 0
+11-17 08:54:28.649 D/BufferPoolAccessor2.0(13862): bufferpool2 0xb400006faea16a28 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 14/19 (recycle/alloc) - 5/16 (fetch/transfer)
+11-17 08:54:28.659 D/AudioStreamTrack(13862): open() flags changed from 0x00000008 to 0x00000000
+11-17 08:54:28.659 D/AudioStreamTrack(13862): open() perfMode changed from 11 to 10
+11-17 08:54:28.659 D/AAudioStream(13862): setState(s#3) from 0 to 2
+11-17 08:54:28.663 I/AAudio  (13862): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#3 ----------------
+11-17 08:54:28.666 D/AAudio  (13862): AAudioStream_requestStart(s#3) called --------------
+11-17 08:54:28.666 D/AAudioStream(13862): setState(s#3) from 2 to 3
+11-17 08:54:28.680 D/AAudio  (13862): AAudioStream_requestStart(s#3) returned 0 ---------
+11-17 08:54:28.681 D/AAudioStream(13862): setState(s#3) from 3 to 4
+11-17 08:54:28.681 D/AudioStreamLegacy(13862): onAudioDeviceUpdate() devices 2 => 2
+11-17 08:54:31.062 W/JobInfo (13862): Requested important-while-foreground flag for job9 is ignored and takes no effect
+11-17 08:54:31.249 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=a707bd6b-4e46-4c65-8163-d454c7f86ae0, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:33.436 W/JobInfo (13862): Requested important-while-foreground flag for job10 is ignored and takes no effect
+11-17 08:54:33.520 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=75d64fab-ebd4-4880-aa08-a6551ecbbccb, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:34.115 D/BufferPoolAccessor2.0(13862): bufferpool2 0xb400006faea16a28 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 153/159 (recycle/alloc) - 10/156 (fetch/transfer)
+11-17 08:54:35.826 W/JobInfo (13862): Requested important-while-foreground flag for job11 is ignored and takes no effect
+11-17 08:54:35.956 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=af82b9ef-3744-4b7c-9770-920103790607, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:38.348 W/JobInfo (13862): Requested important-while-foreground flag for job12 is ignored and takes no effect
+11-17 08:54:38.362 W/JobInfo (13862): Requested important-while-foreground flag for job13 is ignored and takes no effect
+11-17 08:54:38.370 W/JobInfo (13862): Requested important-while-foreground flag for job14 is ignored and takes no effect
+11-17 08:54:38.378 W/JobInfo (13862): Requested important-while-foreground flag for job15 is ignored and takes no effect
+11-17 08:54:38.479 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=f29c7d4a-158e-4021-b633-de96857f50da, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:38.501 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=04f7c42e-f995-45f8-a61e-81616dcac441, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:38.592 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=b1b8f9cb-0f99-448f-a18e-b37edebe2d90, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:38.637 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=458052d9-19db-49ae-8162-412b0c6445e8, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:54:41.219 W/cr_MediaCodecBridge(13862): Releasing: c2.goldfish.h264.decoder
+11-17 08:54:41.220 D/AAudio  (13862): AAudioStream_requestStop(s#3) called
+11-17 08:54:41.220 D/AAudioStream(13862): setState(s#3) from 4 to 9
+11-17 08:54:41.220 D/AudioTrack(13862): stop(22): called with 603860 frames delivered
+11-17 08:54:41.221 D/SurfaceUtils(13862): connecting to surface 0xb40000701eb849d0, reason connectToSurface
+11-17 08:54:41.221 I/MediaCodec(13862): [c2.goldfish.h264.decoder] setting surface generation to 14194694
+11-17 08:54:41.221 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701eb849d0, reason connectToSurface(reconnect)
+11-17 08:54:41.221 D/SurfaceUtils(13862): connecting to surface 0xb40000701eb849c0, reason connectToSurface(reconnect-with-listener)
+11-17 08:54:41.221 D/Codec2-OutputBufferQueue(13862): remote graphic buffer migration 0/0
+11-17 08:54:41.221 D/Codec2Client(13862): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+11-17 08:54:41.221 D/Codec2Client(13862): setOutputSurface -- generation=14194694 consumer usage=0x900
+11-17 08:54:41.224 D/AAudioStream(13862): setState(s#3) from 9 to 10
+11-17 08:54:41.232 D/Codec2Client(13862): Surface configure completed
+11-17 08:54:41.232 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701eb03760, reason disconnectFromSurface
+11-17 08:54:41.233 D/CCodecBufferChannel(13862): [c2.goldfish.h264.decoder#96] MediaCodec discarded an unknown buffer
+11-17 08:54:41.233 D/CCodecBufferChannel(13862): [c2.goldfish.h264.decoder#96] MediaCodec discarded an unknown buffer
+11-17 08:54:41.233 D/CCodecBufferChannel(13862): [c2.goldfish.h264.decoder#96] MediaCodec discarded an unknown buffer
+11-17 08:54:41.235 W/cr_MediaCodecBridge(13862): Codec released
+11-17 08:54:41.240 I/hw-BpHwBinder(13862): onLastStrongRef automatically unlinking death recipients
+11-17 08:54:41.240 D/SurfaceUtils(13862): disconnecting from surface 0xb40000701eb849d0, reason disconnectFromSurface
+11-17 08:54:41.242 D/BufferPoolAccessor2.0(13862): bufferpool2 0xb400006faea16a28 : 0(0 size) total buffers - 0(0 size) used buffers - 250/256 (recycle/alloc) - 10/252 (fetch/transfer)
+11-17 08:54:46.225 D/AAudio  (13862): AAudioStream_requestStop(s#3) called
+11-17 08:54:46.226 D/AAudio  (13862): AAudioStream_close(s#3) called ---------------
+11-17 08:54:46.226 D/AAudioStream(13862): setState(s#3) from 10 to 11
+11-17 08:54:46.227 D/AAudioStream(13862): setState(s#3) from 11 to 12
+11-17 08:54:46.228 D/AAudioStream(13862): ~AudioStream(s#3) mPlayerBase strongCount = 2
+11-17 08:54:46.228 D/AAudio  (13862): AAudioStream_close(s#3) returned 0 ---------
+11-17 08:54:46.683 D/BufferPoolAccessor2.0(13862): bufferpool2 0xb400006faea16a28 : 0(0 size) total buffers - 0(0 size) used buffers - 250/256 (recycle/alloc) - 10/252 (fetch/transfer)
+11-17 08:54:46.683 D/BufferPoolAccessor2.0(13862): evictor expired: 1, evicted: 1
+11-17 08:55:25.567 W/JobInfo (13862): Requested important-while-foreground flag for job16 is ignored and takes no effect
+11-17 08:55:25.579 W/JobInfo (13862): Requested important-while-foreground flag for job17 is ignored and takes no effect
+11-17 08:55:26.438 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=8c5bfb11-94ec-429b-9f27-018a740ba22d, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:55:26.453 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=720a2ce6-725c-48d3-858c-ce63bfd98f9a, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:55:51.901 I/UnityAds(13862): Rewarding ad for placement BP_Rewarded_Android with instance id 4b617fd0-2114-43ea-a557-9f1c06fbfd0e
+11-17 08:55:51.915 I/UnityAds(13862): Finished showing ad for placement BP_Rewarded_Android with instance id 4b617fd0-2114-43ea-a557-9f1c06fbfd0e
+11-17 08:55:51.932 W/JobInfo (13862): Requested important-while-foreground flag for job18 is ignored and takes no effect
+11-17 08:55:51.963 W/JobInfo (13862): Requested important-while-foreground flag for job19 is ignored and takes no effect
+11-17 08:55:51.968 D/FirebaseSessions(13862): App backgrounded on com.sobra.app.sobra_app
+11-17 08:55:51.994 I/ImeTracker(13862): com.sobra.app.sobra_app:58f3e160: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_CLOSE_CURRENT_SESSION fromUser false
+11-17 08:55:51.995 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:55:51.995 I/ImeTracker(13862): com.sobra.app.sobra_app:58f3e160: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:55:52.004 D/FirebaseSessions(13862): App foregrounded on com.sobra.app.sobra_app
+11-17 08:55:52.018 D/FlutterJNI(13862): Sending viewport metrics to the engine.
+11-17 08:55:52.176 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=4f965b44-d5ca-403e-bbbc-b58bbe4ae9e7, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:55:52.180 I/WM-WorkerWrapper(13862): Worker result SUCCESS for Work [ id=fca14385-66b5-4086-8292-4391b0f79bc9, tags={ com.unity3d.ads.core.domain.work.OperativeEventJob, UnityAdsBackgroundWorker } ]
+11-17 08:55:52.216 D/FlutterJNI(13862): Sending viewport metrics to the engine.
+11-17 08:55:52.477 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:55:52.478 I/ImeTracker(13862): com.sobra.app.sobra_app:3361a6ff: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:55:52.949 D/VRI[FullScreenWebViewDisplay](13862): visibilityChanged oldVisibility=true newVisibility=false
+11-17 08:55:52.992 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@da4b87c
+11-17 08:55:52.993 D/ViewRootImpl(13862): Skipping stats log for color mode
+11-17 08:57:07.094 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:57:07.094 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:57:07.103 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea2da98) locale list changing from [] to [en-US]
+11-17 08:57:07.120 I/Ads     (13862): This request is sent from a test device.
+11-17 08:57:07.147 I/UnityAds(13862): Token generation started
+11-17 08:57:07.158 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.CACHE
+11-17 08:57:07.158 D/VungleMediationAdapter(13862): Liftoff Monetize bidding token=[redacted]
+11-17 08:57:07.163 I/UnityAds(13862): Generated a valid token.
+11-17 08:57:07.186 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.START
+11-17 08:57:08.449 W/Ads     (13862): Server parameters: {"appid":"6af7a7f19c293d5e925b1a6c","placementID":"REWARD-7498859","pubid":"ca-app-pub-2706404530136726\/2239406637\/cak=no_cache&cadc=ff&caqid=Rmv8arPZFPPb7rcP64SHuQg"}
+11-17 08:57:08.449 D/VungleMediationAdapter(13862): loadRtbRewardedAd()...
+11-17 08:57:31.652 D/FirebaseSessions(13862): App backgrounded on com.sobra.app.sobra_app
+11-17 08:57:31.684 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:57:31.685 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:57:31.722 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:57:31.724 D/FirebaseSessions(13862): App foregrounded on com.sobra.app.sobra_app
+11-17 08:57:31.726 D/InsetsController(13862): Setting requestedVisibleTypes to -528 (was -9)
+11-17 08:57:31.904 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:57:31.904 I/ImeTracker(13862): com.sobra.app.sobra_app:24f212be: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:57:32.315 D/VRI[AdActivity](13862): visibilityChanged oldVisibility=true newVisibility=false
+11-17 08:57:32.315 D/VRI[MainActivity](13862): visibilityChanged oldVisibility=true newVisibility=false
+11-17 08:57:33.091 I/chromium(13862): [INFO:CONSOLE:1] "Logging is not enabled.", source: https://cdn.liftoff-creatives.io/resources/outer_env-7350c3326ece79816b76.js (1)
+11-17 08:57:33.227 I/chromium(13862): [INFO:CONSOLE:1] "Error calling MRAID method 'getOrientationProperties': MRAID.getOrientationProperties is not supported in this environment.", source: https://cdn.liftoff-creatives.io/resources/outer_env-7350c3326ece79816b76.js (1)
+11-17 08:57:33.228 I/chromium(13862): [INFO:CONSOLE:1] "Error calling MRAID method 'getResizeProperties': MRAID.getResizeProperties is not supported in this environment.", source: https://cdn.liftoff-creatives.io/resources/outer_env-7350c3326ece79816b76.js (1)
+11-17 08:57:33.581 I/chromium(13862): [INFO:CONSOLE:1] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:33.631 I/chromium(13862): [INFO:CONSOLE:1] "%c %c %c Phaser CE v2.13.3 | Pixi.js | Canvas | WebAudio  %c %c %c http://phaser.io %c♥%c♥%c♥ background: #fb8cb3 background: #d44a52 color: #ffffff; background: #871905; background: #d44a52 background: #fb8cb3 background: #ffffff color: #ff2424; background: #fff color: #ff2424; background: #fff color: #959595; background: #fff", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:33.638 I/AAudio  (13862): AAudioStreamBuilder_openStream() called ----------------------------------------
+11-17 08:57:33.641 I/AudioStreamBuilder(13862): rate   =  48000, channels  = 2, channelMask = 0x3, format   = 5, sharing = SH, dir = OUTPUT
+11-17 08:57:33.641 I/AudioStreamBuilder(13862): devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 12, callback: ON with frames = 4360
+11-17 08:57:33.641 I/AudioStreamBuilder(13862): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+11-17 08:57:33.641 I/AudioStreamBuilder(13862): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+11-17 08:57:33.641 D/AudioStreamBuilder(13862): build, global mmap policy is 0
+11-17 08:57:33.643 D/AudioStreamBuilder(13862): build, system mmap policy is 1
+11-17 08:57:33.643 D/AudioStreamBuilder(13862): build, final mmap policy is 1
+11-17 08:57:33.643 D/AudioStreamBuilder(13862): build, system mmap exclusive policy is 1
+11-17 08:57:33.643 D/AudioStreamBuilder(13862): build, final mmap exclusive policy is 1
+11-17 08:57:33.644 D/a.app.sobra_app(13862): PlayerBase::PlayerBase()
+11-17 08:57:33.644 D/AudioStreamTrack(13862): open(), request notificationFrames = -8, frameCount = 0
+11-17 08:57:33.692 D/AudioStreamTrack(13862): open() flags changed from 0x00000104 to 0x00000000
+11-17 08:57:33.692 D/AudioStreamTrack(13862): open() perfMode changed from 12 to 10
+11-17 08:57:33.692 D/AAudioStream(13862): setState(s#4) from 0 to 2
+11-17 08:57:33.751 I/AAudio  (13862): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#4 ----------------
+11-17 08:57:33.757 D/AAudio  (13862): AAudioStream_requestStart(s#4) called --------------
+11-17 08:57:33.757 D/AAudioStream(13862): setState(s#4) from 2 to 3
+11-17 08:57:33.773 D/AAudio  (13862): AAudioStream_requestStart(s#4) returned 0 ---------
+11-17 08:57:33.773 D/AudioStreamLegacy(13862): onAudioDeviceUpdate() devices 2 => 2
+11-17 08:57:33.774 D/AAudioStream(13862): setState(s#4) from 3 to 4
+11-17 08:57:35.964 I/chromium(13862): [INFO:CONSOLE:1] "%cEvent loadComplete triggered background: #00f; color: #ffffff", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:35.980 I/chromium(13862): [INFO:CONSOLE:1] "%cEvent tutorial triggered background: #00f; color: #ffffff", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:36.034 I/chromium(13862): [INFO:CONSOLE:1] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:36.047 I/chromium(13862): [INFO:CONSOLE:1] "%cEvent resize triggered background: #00f; color: #ffffff", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:36.047 I/chromium(13862): [INFO:CONSOLE:1] "Logged Event: Level Started", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:55.983 I/chromium(13862): [INFO:CONSOLE:1] "%cEvent finish triggered background: #00f; color: #ffffff", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:55.983 I/chromium(13862): [INFO:CONSOLE:1] "%cEvent lose triggered background: #00f; color: #ffffff", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:55.983 I/chromium(13862): [INFO:CONSOLE:1] "Logged Event: Custom event triggered with type: Player Inactive, name: undefined", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:55.983 I/chromium(13862): [INFO:CONSOLE:1] "Logged Event: Level Ended", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:57:55.983 I/chromium(13862): [INFO:CONSOLE:1] "Logged Event: Ended game in timer", source: https://cdn.liftoff-creatives.io/customers/417/creatives/471781/liftoff.source.js (1)
+11-17 08:58:03.829 D/AAudio  (13862): AAudioStream_requestStop(s#4) called
+11-17 08:58:03.829 D/AAudioStream(13862): setState(s#4) from 4 to 9
+11-17 08:58:03.829 D/AudioTrack(13862): stop(23): called with 1447680 frames delivered
+11-17 08:58:03.835 D/AAudioStream(13862): setState(s#4) from 9 to 10
+11-17 08:58:08.835 D/AAudio  (13862): AAudioStream_requestStop(s#4) called
+11-17 08:58:08.835 D/AAudio  (13862): AAudioStream_close(s#4) called ---------------
+11-17 08:58:08.836 D/AAudioStream(13862): setState(s#4) from 10 to 11
+11-17 08:58:08.837 D/AAudioStream(13862): setState(s#4) from 11 to 12
+11-17 08:58:08.837 D/AAudioStream(13862): ~AudioStream(s#4) mPlayerBase strongCount = 2
+11-17 08:58:08.837 D/AAudio  (13862): AAudioStream_close(s#4) returned 0 ---------
+11-17 08:58:38.219 D/FirebaseSessions(13862): App backgrounded on com.sobra.app.sobra_app
+11-17 08:58:38.233 D/ViewRootImpl(13862): Skipping stats log for color mode
+11-17 08:58:38.236 D/FirebaseSessions(13862): App foregrounded on com.sobra.app.sobra_app
+11-17 08:58:38.251 D/FlutterJNI(13862): Sending viewport metrics to the engine.
+11-17 08:58:38.380 D/FlutterJNI(13862): Sending viewport metrics to the engine.
+11-17 08:58:38.439 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:58:38.439 I/ImeTracker(13862): com.sobra.app.sobra_app:7a03feaa: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:58:39.005 D/VRI[VungleActivity](13862): visibilityChanged oldVisibility=true newVisibility=false
+11-17 08:58:39.095 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=com.vungle.ads.internal.ui.l$$ExternalSyntheticLambda0@71ebcaf
+11-17 08:58:39.105 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@f43bc8e
+11-17 08:58:39.105 D/ViewRootImpl(13862): Skipping stats log for color mode
+11-17 08:58:47.302 E/Ads     (13862): JS: Failed to compare SDK versions. (https://admob-gmats.uc.r.appspot.com/app.js:1890)
+11-17 08:58:47.302 I/chromium(13862): [INFO:CONSOLE:1890] "Failed to compare SDK versions.", source: https://admob-gmats.uc.r.appspot.com/app.js (1890)
+11-17 08:58:47.318 E/Ads     (13862): JS: Failed to compare SDK versions. (https://admob-gmats.uc.r.appspot.com/app.js:1890)
+11-17 08:58:47.318 I/chromium(13862): [INFO:CONSOLE:1890] "Failed to compare SDK versions.", source: https://admob-gmats.uc.r.appspot.com/app.js (1890)
+11-17 08:58:59.692 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:58:59.693 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:58:59.694 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea64bd8) locale list changing from [] to [en-US]
+11-17 08:58:59.703 I/Ads     (13862): This request is sent from a test device.
+11-17 08:58:59.723 D/VungleMediationAdapter(13862): Liftoff Monetize bidding token=[redacted]
+11-17 08:58:59.742 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.CACHE
+11-17 08:58:59.749 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.START
+11-17 08:59:00.033 W/Ads     (13862): Server parameters: {"appid":"6af7a7f19c293d5e925b1a6c","placementID":"NATIVE-1706917","pubid":"ca-app-pub-2706404530136726\/9277878691\/cak=no_cache&cadc=ff&caqid=tmv8aqKIA6_t88APxum78A4"}
+11-17 08:59:00.044 E/Ads     (13862): Adapter failed to render native ad.
+11-17 08:59:00.044 E/Ads     (13862): android.os.RemoteException: Method is not found
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.ads.mediation.Adapter.loadNativeAdMapper(com.google.android.gms:play-services-ads-api@@25.5.0:1)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.ads.mediation.rtb.RtbAdapter.loadRtbNativeAdMapper(com.google.android.gms:play-services-ads-api@@25.5.0:1)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.internal.ads.zzbys.zzr(com.google.android.gms:play-services-ads-api@@25.5.0:7)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.internal.ads.zzbye.dispatchTransaction(com.google.android.gms:play-services-ads-api@@25.5.0:27)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.internal.ads.zzbfg.onTransact(com.google.android.gms:play-services-ads-api@@25.5.0:3)
+11-17 08:59:00.044 E/Ads     (13862): 	at android.os.Binder.transact(Binder.java:1273)
+11-17 08:59:00.044 E/Ads     (13862): 	at m84.bkd.bq(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:8)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.ads.internal.mediation.client.rtb.p.n(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:28)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.ads.nonagon.render.bm.b(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:97)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.ads.nonagon.render.ds.a(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:11)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.ads.nonagon.util.concurrent.y.call(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:3)
+11-17 08:59:00.044 E/Ads     (13862): 	at m84.ebx.a(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:3)
+11-17 08:59:00.044 E/Ads     (13862): 	at m84.ebe.run(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:19)
+11-17 08:59:00.044 E/Ads     (13862): 	at m84.eby.run(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:5)
+11-17 08:59:00.044 E/Ads     (13862): 	at android.os.Handler.handleCallback(Handler.java:995)
+11-17 08:59:00.044 E/Ads     (13862): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+11-17 08:59:00.044 E/Ads     (13862): 	at m84.caj.a(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:1)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.google.android.gms.ads.internal.util.f.a(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:1)
+11-17 08:59:00.044 E/Ads     (13862): 	at m84.caj.dispatchMessage(:com.google.android.gms.policy_ads_fdr_dynamite@263500508@263500502017.972857452.972857452:1)
+11-17 08:59:00.044 E/Ads     (13862): 	at android.os.Looper.loopOnce(Looper.java:248)
+11-17 08:59:00.044 E/Ads     (13862): 	at android.os.Looper.loop(Looper.java:338)
+11-17 08:59:00.044 E/Ads     (13862): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+11-17 08:59:00.044 E/Ads     (13862): 	at java.lang.reflect.Method.invoke(Native Method)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+11-17 08:59:00.044 E/Ads     (13862): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+11-17 08:59:00.048 W/Ads     (13862): Server parameters: {"appid":"6af7a7f19c293d5e925b1a6c","placementID":"NATIVE-1706917","pubid":"ca-app-pub-2706404530136726\/9277878691\/cak=no_cache&cadc=ff&caqid=tmv8aqKIA6_t88APxum78A4"}
+11-17 08:59:00.048 D/VungleMediationAdapter(13862): loadRtbNativeAd()...
+11-17 08:59:01.246 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:59:38.799 D/FirebaseSessions(13862): App backgrounded on com.sobra.app.sobra_app
+11-17 08:59:38.864 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:59:38.864 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:59:38.864 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 08:59:38.865 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea33b78) locale list changing from [] to [en-US]
+11-17 08:59:38.890 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:59:38.890 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:59:38.896 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:59:38.914 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:59:38.920 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:59:38.925 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:59:38.925 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:59:38.932 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 08:59:38.932 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 08:59:38.938 D/VungleMediationAdapter(13862): trackViews()
+11-17 08:59:38.938 D/VungleMediationAdapter(13862): The view to display a Vungle native icon image is not a type of ImageView, so it can't be registered for click events.
+11-17 08:59:38.941 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:59:38.943 D/FirebaseSessions(13862): App foregrounded on com.sobra.app.sobra_app
+11-17 08:59:38.949 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:59:38.951 D/FlutterJNI(13862): Sending viewport metrics to the engine.
+11-17 08:59:38.951 W/HWUI    (13862): Image decoding logging dropped!
+11-17 08:59:39.130 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:59:39.130 I/ImeTracker(13862): com.sobra.app.sobra_app:6dc61061: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:59:39.130 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 08:59:39.130 I/ImeTracker(13862): com.sobra.app.sobra_app:7051c663: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 08:59:39.300 D/VRI[AdActivity](13862): visibilityChanged oldVisibility=true newVisibility=false
+11-17 08:59:39.318 D/VRI[MainActivity](13862): visibilityChanged oldVisibility=true newVisibility=false
+11-17 09:00:26.236 D/FirebaseSessions(13862): App backgrounded on com.sobra.app.sobra_app
+11-17 09:00:26.726 W/Ads     (13862): Received non-success response code 302 from pinging URL: https://adclick.g.doubleclick.net/aclk?pa=1&sa=L&ai=CiZhrtmv8asXwA7qaktUP5LjewA6XkdDDXNOX28r1BsCNtwEQASCQz9euAWDlg4CAmBaIAQHIAQmoAwHIAwKqBJUCT9CknBMpN32MyqLczsI3VAHU8OoJbzOY7TIzT6SPVyH97QwKq-QaSeRBqQbM1Vhzqt5JmvBG3eaafTxuPjG6LLPSYrmpZS6rL22eKLtYb4at1YAA4h0EHBvjeIdHoPpfy2PhwsBnXiFWXzwrBGVLLb-ycBM7sGZSwLdHIk-CHY6NHUKRsntN0w0Zs3jKELqtuEo5wiGvrVNuVh3LgUwLaK6Hi93muUh6BXoQGkq1Vc6FKGar2IbBbJJLmGOkS8IpIyA7v72akis-yM3yjBT07E6TQc9kaIfVRApetkHYT-tKUIIVHdygZJm0P-VGxgn9IROsKwb6uwqJp4Y2lRREyF_EfGKu3rVsB96_vPC4AiQHf8iUXoAGmt-ev4vC77wToAYhqAeT2LECqAeU2LECqAeV2LECqAeo67ECqAemvhuoB5bYG6gHqpuxAqgH_56xAqgH35-xAqgH_uixAqgHrb6xAqgHv9OxAtgHANIIMAiAYRABMgiKgoCAgICACDoPgECAwICAgICogAKog4AYSL39wTpYsP2qlKKPmANgAPoLAggBgAwBqg0CTVjqDRMIq6erlKKPmAMVOo2kBB1knBfoiA4E0BUBgBcBshcpGBMqCjkyNzc4Nzg2OTEyF2NvbS5zb2JyYS5hcHAuc29icmFfYXBwUAGqGBcJAAAAsHSmhkESCjkyNzc4Nzg2OTEYA5oZBwgBGgNVU0Q&num=1&sig=AOD64_3soFW8lnWbkH1WHFqxD20yPnZPow&fbs_aeid=8851717151884121453&gmp_app_id=1:96665827051:android:b22285845e2493eaf030ae&fbs_aiid=b56e1c6986c14a5a6fb49a80481a0e2b&adurl=http://ignore_this_destination.com
+11-17 09:00:27.249 D/VRI[OutOfContextTestingActivity](13862): visibilityChanged oldVisibility=true newVisibility=false
+11-17 09:00:28.194 W/WindowOnBackDispatcher(13862): sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@4e82bc9
+11-17 09:00:28.197 D/ViewRootImpl(13862): Skipping stats log for color mode
+11-17 09:00:28.242 I/FA      (13862): Application backgrounded at: timestamp_millis: 1794927626237
+11-17 09:01:24.860 D/FirebaseSessions(13862): App foregrounded on com.sobra.app.sobra_app
+11-17 09:01:25.172 I/DynamiteModule(13862): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 09:01:25.172 I/DynamiteModule(13862): Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 09:01:25.172 V/DynamiteModule(13862): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 09:01:25.176 I/a.app.sobra_app(13862): AssetManager2(0xb4000070aea86558) locale list changing from [] to [en-US]
+11-17 09:01:25.197 I/Ads     (13862): This request is sent from a test device.
+11-17 09:01:25.217 D/InsetsController(13862): hide(ime(), fromIme=false)
+11-17 09:01:25.217 I/ImeTracker(13862): com.sobra.app.sobra_app:cd03277: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 09:01:25.252 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.CACHE
+11-17 09:01:25.288 W/ServiceBindIntentUtils(13862): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.START
+11-17 09:01:25.699 I/Ads     (13862): Ad failed to load : 3
+11-17 09:01:25.708 I/flutter (13862): Exit native ad failed: No fill.
+11-17 09:01:33.651 W/Ads     (13862): Ad inspector cannot be opened because it is already open.
+11-17 09:01:33.657 I/flutter (13862): Ad Inspector unavailable: 3: Ad inspector cannot be opened because it is already open.

@@ -1,0 +1,590 @@
+--------- beginning of main
+11-17 15:07:24.746  1418  1645 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-17 15:07:24.752  1418  1645 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-17 15:07:24.765  1026  1026 D SsBaseTemplateCard: No text view can be set up
+11-17 15:07:24.765  1026  1026 D SsBaseTemplateCard: Passed-in item info is null
+11-17 15:07:24.765  1026  1026 D SsBaseTemplateCard: Passed-in item info is null
+11-17 15:07:24.765  1026  1026 D SsBaseTemplateCard: Passed-in item info is null
+11-17 15:07:24.765  1026  1026 I SsBaseTemplateCard: Secondary card pane is null
+11-17 15:07:24.769  1320  1394 D AccessibilitySourceService: enabled a11y services count 0
+11-17 15:07:24.769  1320  1394 D AccessibilitySourceService: a11y source sending 0 issue to sc
+11-17 15:07:24.781   891   891 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-17 15:07:24.881   652  1517 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+11-17 15:07:25.193  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f522818) locale list changing from [] to [en-US]
+11-17 15:07:25.322  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51f938) locale list changing from [] to [en-US]
+--------- beginning of system
+11-17 15:07:25.631   652   749 D ActivityManager: freezing 1320 com.google.android.permissioncontroller
+11-17 15:07:25.635   652   800 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-17 15:07:25.635   652   800 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-17 15:07:25.636   652   800 D InetDiagMessage: Destroyed live tcp sockets for uids={10211} in 1ms
+11-17 15:07:25.682   652  1517 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+11-17 15:07:25.692   652  1517 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-17 15:07:25.693   652  1517 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-17 15:07:25.694   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.694   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.704   652   652 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:25.705   652   652 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-17 15:07:25.705  1418  1912 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-17 15:07:25.706  1418  1645 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-17 15:07:25.706  1418  1645 I AiAiEcho: EchoTargets: 
+11-17 15:07:25.706  1418  1645 I AiAiEcho: Filtered by AiAi flag check: 
+11-17 15:07:25.706  1418  1645 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-17 15:07:25.706  1418  1645 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-17 15:07:25.706  1418  1645 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-17 15:07:25.706  1418  1645 I AiAiEcho: EchoTargets: 
+11-17 15:07:25.706  1418  1645 I AiAiEcho: Filtered by AiAi flag check: 
+11-17 15:07:25.706  1418  1645 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-17 15:07:25.707  1418  1645 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-17 15:07:25.714  1418  1645 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-17 15:07:25.715  1418  1645 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-17 15:07:25.744   891   891 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-17 15:07:25.745   652   675 W WindowManager: Cannot find window which accessibility connection is added to
+11-17 15:07:25.753  6301  6324 W IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+11-17 15:07:25.754  6301  6326 W IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+11-17 15:07:25.757  6301  6301 D AndroidRuntime: Shutting down VM
+11-17 15:07:25.773  1026  1026 D SsBaseTemplateCard: No text view can be set up
+11-17 15:07:25.774  1026  1026 D SsBaseTemplateCard: Passed-in item info is null
+11-17 15:07:25.774  1026  1026 D SsBaseTemplateCard: Passed-in item info is null
+11-17 15:07:25.774  1026  1026 D SsBaseTemplateCard: Passed-in item info is null
+11-17 15:07:25.774  1026  1026 I SsBaseTemplateCard: Secondary card pane is null
+11-17 15:07:26.079  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51e998) locale list changing from [] to [en-US]
+11-17 15:07:26.261  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f524118) locale list changing from [] to [en-US]
+11-17 15:07:26.392  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51cd78) locale list changing from [] to [en-US]
+11-17 15:07:26.665  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f526698) locale list changing from [] to [en-US]
+11-17 15:07:26.691  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f529258) locale list changing from [] to [en-US]
+11-17 15:07:26.993  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f526cd8) locale list changing from [] to [en-US]
+11-17 15:07:27.086  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52b4b8) locale list changing from [] to [en-US]
+11-17 15:07:27.439   879   879 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+11-17 15:07:27.796  1179  1179 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+11-17 15:07:28.545  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51ecb8) locale list changing from [] to [en-US]
+11-17 15:07:28.622  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f530918) locale list changing from [] to [en-US]
+11-17 15:07:28.832  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f531278) locale list changing from [] to [en-US]
+11-17 15:07:28.918  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f532218) locale list changing from [] to [en-US]
+11-17 15:07:29.022  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f529898) locale list changing from [] to [en-US]
+11-17 15:07:29.453  1179  5825 I NearbyMediums: No BLE Fast/GATT advertisements found in the latest cycle.
+11-17 15:07:29.453  1179  5825 I NearbyMediums: Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing}
+11-17 15:07:29.692   652   800 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-17 15:07:29.692   652   800 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-17 15:07:29.692   652   800 D InetDiagMessage: Destroyed live tcp sockets for uids={10148} in 1ms
+11-17 15:07:29.693   652   800 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-17 15:07:29.693   652   800 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-17 15:07:29.693   652   800 D InetDiagMessage: Destroyed live tcp sockets for uids={20148} in 1ms
+11-17 15:07:29.783  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f525a18) locale list changing from [] to [en-US]
+11-17 15:07:29.872  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52cdb8) locale list changing from [] to [en-US]
+11-17 15:07:29.894  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f5318b8) locale list changing from [] to [en-US]
+11-17 15:07:30.036  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52d3f8) locale list changing from [] to [en-US]
+11-17 15:07:30.143  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f533b18) locale list changing from [] to [en-US]
+11-17 15:07:30.246  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f5331b8) locale list changing from [] to [en-US]
+11-17 15:07:30.357  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52ecf8) locale list changing from [] to [en-US]
+11-17 15:07:30.552  1025  1208 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+11-17 15:07:30.589   652  1517 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:30.593  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52e6b8) locale list changing from [] to [en-US]
+11-17 15:07:30.789  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52c458) locale list changing from [] to [en-US]
+11-17 15:07:30.872  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f530f58) locale list changing from [] to [en-US]
+11-17 15:07:31.024  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52ca98) locale list changing from [] to [en-US]
+11-17 15:07:31.780  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52e078) locale list changing from [] to [en-US]
+11-17 15:07:31.980  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f5302d8) locale list changing from [] to [en-US]
+11-17 15:07:32.021  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52ffb8) locale list changing from [] to [en-US]
+11-17 15:07:32.097  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f5337f8) locale list changing from [] to [en-US]
+11-17 15:07:32.387  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52c778) locale list changing from [] to [en-US]
+11-17 15:07:32.504  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f532538) locale list changing from [] to [en-US]
+11-17 15:07:32.676  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52f978) locale list changing from [] to [en-US]
+11-17 15:07:32.777  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52f658) locale list changing from [] to [en-US]
+11-17 15:07:32.901  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f537678) locale list changing from [] to [en-US]
+11-17 15:07:32.928  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52e398) locale list changing from [] to [en-US]
+11-17 15:07:32.952  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f5305f8) locale list changing from [] to [en-US]
+11-17 15:07:32.983  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52dd58) locale list changing from [] to [en-US]
+11-17 15:07:33.085  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52da38) locale list changing from [] to [en-US]
+11-17 15:07:33.209  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f537998) locale list changing from [] to [en-US]
+11-17 15:07:33.276  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f53b1d8) locale list changing from [] to [en-US]
+11-17 15:07:33.330   652   749 D ActivityManager: freezing 3584 com.android.vending
+11-17 15:07:33.354  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f530c38) locale list changing from [] to [en-US]
+11-17 15:07:33.389   652   800 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-17 15:07:33.389   652   800 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-17 15:07:33.390   652   800 D InetDiagMessage: Destroyed live tcp sockets for uids={10145} in 2ms
+11-17 15:07:33.413  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f537cb8) locale list changing from [] to [en-US]
+11-17 15:07:33.543  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f539f18) locale list changing from [] to [en-US]
+11-17 15:07:33.651  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f53b818) locale list changing from [] to [en-US]
+11-17 15:07:33.750  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f534478) locale list changing from [] to [en-US]
+11-17 15:07:33.823  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f536d18) locale list changing from [] to [en-US]
+11-17 15:07:33.939  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f535a58) locale list changing from [] to [en-US]
+11-17 15:07:34.164  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f533e38) locale list changing from [] to [en-US]
+11-17 15:07:34.244  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f538618) locale list changing from [] to [en-US]
+11-17 15:07:34.275  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f536098) locale list changing from [] to [en-US]
+11-17 15:07:34.834  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f534dd8) locale list changing from [] to [en-US]
+11-17 15:07:34.982  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52e398) locale list changing from [] to [en-US]
+11-17 15:07:35.184  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52f658) locale list changing from [] to [en-US]
+11-17 15:07:35.271  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52f978) locale list changing from [] to [en-US]
+11-17 15:07:35.368   879   879 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+11-17 15:07:35.551  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f537678) locale list changing from [] to [en-US]
+11-17 15:07:35.625  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52fc98) locale list changing from [] to [en-US]
+11-17 15:07:35.714  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52ffb8) locale list changing from [] to [en-US]
+11-17 15:07:35.754  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f5302d8) locale list changing from [] to [en-US]
+11-17 15:07:35.989  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52f018) locale list changing from [] to [en-US]
+11-17 15:07:36.109  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52ca98) locale list changing from [] to [en-US]
+11-17 15:07:36.508  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f530f58) locale list changing from [] to [en-US]
+11-17 15:07:36.538  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52d0d8) locale list changing from [] to [en-US]
+11-17 15:07:36.840  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52c458) locale list changing from [] to [en-US]
+11-17 15:07:37.042  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52ecf8) locale list changing from [] to [en-US]
+11-17 15:07:37.305  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52d718) locale list changing from [] to [en-US]
+11-17 15:07:37.349  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52d3f8) locale list changing from [] to [en-US]
+11-17 15:07:37.574  1179  1179 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.libs.gmscorelogger.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+11-17 15:07:38.593  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f5318b8) locale list changing from [] to [en-US]
+11-17 15:07:39.203  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52cdb8) locale list changing from [] to [en-US]
+11-17 15:07:39.299  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f525a18) locale list changing from [] to [en-US]
+11-17 15:07:39.445  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f5334d8) locale list changing from [] to [en-US]
+11-17 15:07:39.461  1179  5825 I NearbyMediums: No BLE Fast/GATT advertisements found in the latest cycle.
+11-17 15:07:39.461  1179  5825 I NearbyMediums: Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing}
+11-17 15:07:39.672  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f529898) locale list changing from [] to [en-US]
+11-17 15:07:39.801  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52f338) locale list changing from [] to [en-US]
+11-17 15:07:40.110  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f530918) locale list changing from [] to [en-US]
+11-17 15:07:40.538  1025  1208 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+11-17 15:07:40.551   652  1535 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:40.615  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51ecb8) locale list changing from [] to [en-US]
+11-17 15:07:40.762  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f526cd8) locale list changing from [] to [en-US]
+11-17 15:07:40.845  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f529258) locale list changing from [] to [en-US]
+11-17 15:07:40.859  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f526698) locale list changing from [] to [en-US]
+11-17 15:07:40.907  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f52b4b8) locale list changing from [] to [en-US]
+11-17 15:07:40.941  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51e998) locale list changing from [] to [en-US]
+11-17 15:07:40.944  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f524118) locale list changing from [] to [en-US]
+11-17 15:07:41.213   652   749 D ActivityManager: freezing 5512 com.android.keychain
+11-17 15:07:41.219   652   749 D ActivityManager: freezing 3185 com.android.settings
+11-17 15:07:41.564  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51f938) locale list changing from [] to [en-US]
+11-17 15:07:41.626  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51c738) locale list changing from [] to [en-US]
+11-17 15:07:41.635  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f522818) locale list changing from [] to [en-US]
+11-17 15:07:41.642  6221  6221 I Choreographer: Skipped 1149 frames!  The application may be doing too much work on its main thread.
+11-17 15:07:41.656  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51e358) locale list changing from [] to [en-US]
+11-17 15:07:41.665  6221  6276 D SobraNotifications: android.intent.action.BOOT_COMPLETED completed in 25 ms
+11-17 15:07:41.666   652  1535 I BroadcastQueue: BOOT_COMPLETED_BROADCAST_COMPLETION_LATENCY_REPORTED action:android.intent.action.BOOT_COMPLETED dispatchLatency:1 completeLatency:34384 dispatchRealLatency:1 completeRealLatency:34384 receiversSize:3 userId:0 userType:android.os.usertype.full.SYSTEM
+11-17 15:07:41.687  6221  6221 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=com.sobra.app.sobra_app.MainActivity@59d458a, of which baseContext=android.app.ContextImpl@e4a5685
+11-17 15:07:41.690  6221  6328 I HWUI    : Davey! duration=19198ms; Flags=1, FrameTimelineVsyncId=925111, IntendedVsync=2321052032027, Vsync=2340202031261, InputEventId=0, HandleInputStart=2340215167781, AnimationStart=2340215168490, PerformTraversalsStart=2340215168615, DrawStart=2340229014281, FrameDeadline=2321068698693, FrameStartTime=2340214087531, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=2340231198740, SyncStart=2340232819990, IssueDrawCommandsStart=2340232961156, SwapBuffers=2340245470281, FrameCompleted=2340252495698, DequeueBufferDuration=1631166, QueueBufferDuration=185291, GpuCompleted=2340252495698, SwapBuffersCompleted=2340251297198, DisplayPresentTime=0, CommandSubmissionCompleted=2340245470281, 
+11-17 15:07:41.705   652   679 I ActivityTaskManager: Displayed com.sobra.app.sobra_app/.MainActivity for user 0: +37s313ms
+11-17 15:07:41.705   652   679 I ActivityTaskManager: Fully drawn com.sobra.app.sobra_app/.MainActivity: +37s313ms
+11-17 15:07:41.739   652   766 I ImeTracker: com.sobra.app.sobra_app:c71875fa: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-17 15:07:41.742  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51ff78) locale list changing from [] to [en-US]
+11-17 15:07:41.760  1333  1333 I SubtypeOperator: SubtypeOperator$1.onUnbindInput():64 
+11-17 15:07:41.767  1333  1333 I SubtypeOperator: SubtypeOperator$1.onBindInput():53 
+11-17 15:07:41.768  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51d098) locale list changing from [] to [en-US]
+11-17 15:07:41.773   652  1517 I ImeTracker: system_server:72e8fd43: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+11-17 15:07:41.773  6221  6221 D InsetsController: hide(ime(), fromIme=false)
+11-17 15:07:41.773  6221  6221 I ImeTracker: com.sobra.app.sobra_app:c71875fa: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-17 15:07:41.773   652   682 I ImeTracker: system_server:72e8fd43: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-17 15:07:41.774  1333  1333 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2477 
+11-17 15:07:41.775   572   649 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.785  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f51b478) locale list changing from [] to [en-US]
+11-17 15:07:41.791  1333  6155 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 0, locked = false
+11-17 15:07:41.800  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f520298) locale list changing from [] to [en-US]
+11-17 15:07:41.803  1333  1333 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1614 onStartInput(EditorInfo{EditorInfo{packageName=com.sobra.app.sobra_app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[], initialToolType=0}}, false)
+11-17 15:07:41.811  1333  1333 I LatinInputMethodServiceBase: LatinInputMethodServiceBase.updateInputViewCoverNavigation():364 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+11-17 15:07:41.817   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.817   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.818   652   682 W IPCThreadState: Sending oneway calls to frozen process.
+11-17 15:07:41.844   652   847 D BackgroundInstallControlService: Package event received: 0
+11-17 15:07:41.854  1333  6158 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 1, locked = false
+11-17 15:07:41.857   652   969 D ActivityManager: sync unfroze 3584 com.android.vending for 6
+11-17 15:07:41.862   652   847 D BackgroundInstallControlService: Package event received: 0
+11-17 15:07:41.862  3584  3584 I Finsky  : [2] Memory trim requested to level 40
+11-17 15:07:41.862  3584  3584 I Finsky  : [2] Flushing in-memory image cache
+11-17 15:07:41.888  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f522b38) locale list changing from [] to [en-US]
+11-17 15:07:41.931   652   969 W ProcessStats: Tracking association SourceState{e4f18a3 com.sobra.app.sobra_app/10225 BTop #2638} whose proc state 2 is better than process ProcessState{778b7c com.android.vending/10145 pkg=com.android.vending} proc state 14 (4 skipped)
+11-17 15:07:41.939  1704  1845 I .apps.wellbeing: AssetManager2(0xb40000748f521eb8) locale list changing from [] to [en-US]
+11-17 15:07:42.025  6221  6293 I FA      : Tag Manager is not found and thus will not be used
+11-17 15:07:42.081  6221  6221 I a.app.sobra_app: AssetManager2(0xb40000748f51a7f8) locale list changing from [] to [en-US]
+11-17 15:07:42.093  6221  6221 I a.app.sobra_app: AssetManager2(0xb40000748f540958) locale list changing from [] to [en-US]
+11-17 15:07:42.127   652  1535 D CoreBackPreview: Window{ec62a15 u0 com.sobra.app.sobra_app/com.sobra.app.sobra_app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2790182, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+11-17 15:07:42.140  1179  1179 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-17 15:07:42.158  6221  6356 I UserMessagingPlatform: Use new ConsentDebugSettings.Builder().addTestDeviceHashedId("B3EEABB8EE11C2BE770B684D95219ECB") to set this as a debug device.
+11-17 15:07:42.159  6221  6356 D UserMessagingPlatform: Stored info not exists: GppMetadata
+11-17 15:07:42.159  6221  6356 D UserMessagingPlatform: Stored info not exists: IABGPP_HDR_GppString
+11-17 15:07:42.159  6221  6356 D UserMessagingPlatform: Stored info not exists: IABGPP_GppSID
+11-17 15:07:42.172   652  1535 W WindowManager: Failed looking up window session=Session{dbca476 891:u0a10187} callers=com.android.server.wm.WindowManagerService.removeClientToken:2135 com.android.server.wm.Session.remove:270 android.view.IWindowSession$Stub.onTransact:696 
+11-17 15:07:42.177  6221  6356 I a.app.sobra_app: AssetManager2(0xb40000748f561658) locale list changing from [] to [en-US]
+11-17 15:07:42.177  6221  6356 I WebViewFactory: Loading com.google.android.webview version 157.0.8103.50 (code 810305003)
+11-17 15:07:42.178  6221  6356 W ResourcesManager: Found a null ResourcesImpl, skipped.
+11-17 15:07:42.178  6221  6356 W ResourcesManager: Found a null ResourcesImpl, skipped.
+11-17 15:07:42.178  6221  6356 I a.app.sobra_app: AssetManager2(0xb40000748f55daf8) locale list changing from [] to [en-US]
+11-17 15:07:42.178  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.178  6221  6356 I a.app.sobra_app: AssetManager2(0xb40000748f55c838) locale list changing from [] to [en-US]
+11-17 15:07:42.179  6221  6356 I a.app.sobra_app: AssetManager2(0xb40000748f55b898) locale list changing from [] to [en-US]
+11-17 15:07:42.179  6221  6356 I a.app.sobra_app: AssetManager2(0xb40000748f55e458) locale list changing from [] to [en-US]
+11-17 15:07:42.179  6221  6356 I a.app.sobra_app: AssetManager2(0xb40000748f55f3f8) locale list changing from [] to [en-US]
+11-17 15:07:42.180  6221  6356 I a.app.sobra_app: AssetManager2(0xb40000748f5625f8) locale list changing from [] to [en-US]
+11-17 15:07:42.184  6221  6356 I a.app.sobra_app: AssetManager2(0xb40000748f561c98) locale list changing from [] to [en-US]
+11-17 15:07:42.184  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.185  6221  6356 I a.app.sobra_app: AssetManager2(0xb40000748f55b578) locale list changing from [] to [en-US]
+11-17 15:07:42.186  6221  6356 V ResourcesManager: The following library key has been added: ResourcesKey{ mHash=9bf2ccfb mResDir=null mSplitDirs=[] mOverlayDirs=[] mLibDirs=[/data/app/~~HoC4BtDKwbtjMck2Esc5sQ==/com.google.android.webview-8hKb_fSlJaDZNviNqzbFsg==/base.apk,/system/framework/android.test.base.jar] mDisplayId=0 mOverrideConfig=v36 mCompatInfo={420dpi always-compat} mLoaders=[]}
+11-17 15:07:42.186  6221  6356 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+11-17 15:07:42.186  6221  6356 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-17 15:07:42.198  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.200  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.203  3584  3615 W Finsky  : [55] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.203  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.204  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.205  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.205  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.206  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.206  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.207  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.207  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.208  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.209  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.209  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.210  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.210  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.211  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.211  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.212  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.212  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.213  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.213  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.214  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.214  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.217  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.217  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.219  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.219  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.222  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.222  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.223  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.223  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.224  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.224  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.225  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.225  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.225  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.225  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.226  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.226  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.228  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.229  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.233  3584  3615 W Finsky  : [55] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.233  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.237  3584  3615 W Finsky  : [55] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.237  3584  3615 I Finsky  : [55] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.238  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.238  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.239  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.240  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.241  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.241  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.242  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.242  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.243  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.243  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.244  6221  6356 D nativeloader: Configuring clns-11 for other apk /data/app/~~HoC4BtDKwbtjMck2Esc5sQ==/com.google.android.webview-8hKb_fSlJaDZNviNqzbFsg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~HoC4BtDKwbtjMck2Esc5sQ==/com.google.android.webview-8hKb_fSlJaDZNviNqzbFsg==/lib/arm64:/data/app/~~HoC4BtDKwbtjMck2Esc5sQ==/com.google.android.webview-8hKb_fSlJaDZNviNqzbFsg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+11-17 15:07:42.246  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.246  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.247  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.247  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.251  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.251  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.252  3584  3618 W Finsky  : [56] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.253  3584  3618 I Finsky  : [56] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.253  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.253  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.254  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.254  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.255  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.256  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.257  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.257  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.258  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.258  3584  3613 I Finsky  : [54] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.260  3584  3613 W Finsky  : [54] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.260  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.263  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.263  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.266  3584  3612 W Finsky  : [53] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.267  3584  3612 I Finsky  : [53] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.268  3584  3615 W Finsky  : [55] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.269  3584  3615 I Finsky  : [55] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.270  3584  3615 W Finsky  : [55] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.270  3584  3615 I Finsky  : [55] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.271  3584  3615 W Finsky  : [55] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.271  3584  3615 I Finsky  : [55] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.272  3584  3615 W Finsky  : [55] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.272  3584  3615 I Finsky  : [55] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.273  3584  3615 W Finsky  : [55] com.sobra.app.sobra_app: No account found.
+11-17 15:07:42.273  3584  3615 I Finsky  : [55] Billing preferred account via installer for com.sobra.app.sobra_app: [dCNOmK_nSY-12vHzasLXiswzlGT5UHA7jAGYkvmCuQs]
+11-17 15:07:42.274  6221  6352 W BillingClient: In-app billing API version 3 is not supported on this device.
+11-17 15:07:42.307  6221  6356 I cr_WVCFactoryProvider: version=157.0.8103.50 (810305003) minSdkVersion=29 multiprocess=true packageId=2 splits=<none>
+11-17 15:07:42.310  6221  6356 D nativeloader: Load /data/app/~~HoC4BtDKwbtjMck2Esc5sQ==/com.google.android.webview-8hKb_fSlJaDZNviNqzbFsg==/base.apk!/lib/arm64-v8a/libwebviewchromium.so using class loader ns clns-11 (caller=/data/app/~~HoC4BtDKwbtjMck2Esc5sQ==/com.google.android.webview-8hKb_fSlJaDZNviNqzbFsg==/base.apk): ok
+11-17 15:07:42.317  6221  6356 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~HoC4BtDKwbtjMck2Esc5sQ==/com.google.android.webview-8hKb_fSlJaDZNviNqzbFsg==/base.apk): ok
+11-17 15:07:42.326  6221  6358 E chromium: [1117/150742.324977:ERROR:android_webview/browser/variations/variations_seed_loader.cc:36] Seed missing signature.
+11-17 15:07:42.327  1026  1026 I NotificationListener: received notification removed event - com.sobra.app.sobra_app#UserHandle{0},category=-1
+11-17 15:07:42.327  6221  6358 I chromium: [INFO:android_webview/browser/variations/variations_seed_loader.cc:63] Failed to open file for reading.: No such file or directory (2)
+11-17 15:07:42.328  1418  1780 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+11-17 15:07:42.328  1418  1780 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+11-17 15:07:42.335  6221  6221 I cr_LibraryLoader: Successfully loaded native library
+11-17 15:07:42.337  6221  6221 I cr_CachingUmaRecorder: Flushed 42 samples from 22 histograms, 0 samples were dropped.
+11-17 15:07:42.338  6221  6221 I cr_ChildProcLH: ScopedServiceBindingBatch.tryActivate: false
+11-17 15:07:42.340  6221  6221 I cr_CombinedPProvider: #registerProvider() provider:WV.rj@10f0ffe isPolicyCacheEnabled:false policyProvidersSize:0
+11-17 15:07:42.340  6221  6221 I cr_PolicyProvider: #setManagerAndSource() 0
+11-17 15:07:42.340  6221  6359 I cr_policy: registerReceiver succeeded after 0ms
+11-17 15:07:42.341  6221  6221 I cr_DisplayManager: Is Display Topology available: false
+11-17 15:07:42.341  6221  6221 I a.app.sobra_app: AssetManager2(0xb40000748f569998) locale list changing from [] to [en-US]
+11-17 15:07:42.341   891  1228 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+11-17 15:07:42.342  6221  6221 I a.app.sobra_app: AssetManager2(0xb40000748f56a2f8) locale list changing from [] to [en-US]
+11-17 15:07:42.345   891  1228 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+11-17 15:07:42.349   652   969 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@772e12f0 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+11-17 15:07:42.356   978   978 D Zygote  : Forked child process 6363
+11-17 15:07:42.361  6363  6363 E libc    : SetHeapTaggingLevel: re-enabling tagging after it was disabled is not supported
+11-17 15:07:42.362  6363  6363 I ocessService0:0: Using CollectorTypeCMC GC.
+11-17 15:07:42.365  6221  6221 I cr_CombinedPProvider: #linkNativeInternal() 1
+11-17 15:07:42.368  6221  6221 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+11-17 15:07:42.368  6221  6221 I cr_PolicyProvider: #notifySettingsAvailable() 0
+11-17 15:07:42.368  6221  6221 I cr_CombinedPProvider: #onSettingsAvailable() 0
+11-17 15:07:42.368  6221  6221 I cr_CombinedPProvider: #flushPolicies()
+11-17 15:07:42.371  6363  6363 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+11-17 15:07:42.377   652   690 I ActivityManager: Start proc 6363:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.sobra.app.sobra_app/org.chromium.content.app.SandboxedProcessService0:0}
+11-17 15:07:42.377   652   690 I ActivityManager: ProcessObserver broadcast disabled
+11-17 15:07:42.377  6363  6363 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-17 15:07:42.397  6363  6363 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+11-17 15:07:42.397  6363  6363 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-17 15:07:42.399  6363  6363 I ocessService0:0: AssetManager2(0x748f510ed8) locale list changing from [] to [en-US]
+11-17 15:07:42.403  6363  6363 I cr_WebViewApkApp: version= (810305003) minSdkVersion=29 processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 splits=<none>
+11-17 15:07:42.404   652   847 D BackgroundInstallControlService: Package event received: 0
+11-17 15:07:42.407  6363  6363 I cr_ChildProcessService: Creating new ChildProcessService pid=6363
+11-17 15:07:42.433   652   847 D BackgroundInstallControlService: Package event received: 0
+11-17 15:07:42.433  1179  1179 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.safetynet.service.START xflg=0x4 pkg=com.google.android.gms }
+11-17 15:07:42.434  1179  1179 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.safetynet.service.START xflg=0x4 pkg=com.google.android.gms }
+11-17 15:07:42.439  1179  1179 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.safebrowsing.SafeBrowsingService.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+11-17 15:07:42.440  1179  1179 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.safebrowsing.SafeBrowsingService.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+11-17 15:07:42.447  6221  6396 I CameraManagerGlobal: Connecting to camera service
+11-17 15:07:42.448  6221  6221 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+11-17 15:07:42.448  6221  6221 I cr_PolicyProvider: #notifySettingsAvailable() 0
+11-17 15:07:42.448  6221  6221 I cr_CombinedPProvider: #onSettingsAvailable() 0
+11-17 15:07:42.448  6221  6221 I cr_CombinedPProvider: #flushPolicies()
+11-17 15:07:42.458   572   649 I AttributionAndPermissionUtils: checkPermission (forDataDelivery 0 startDataDelivery 0): Permission hard denied for client attribution [uid 10225, pid 6221, packageName "<unknown>"]
+11-17 15:07:42.477   652   847 D BackgroundInstallControlService: Package event received: 0
+11-17 15:07:43.114   998  1171 I bluetooth: system/gd/hci/le_address_manager.cc:576 GetNextPrivateAddressIntervalRange: client=LeAddressManager, nonwake=8m38s, wake=13m16s
+11-17 15:07:43.265   998  1171 I bluetooth: system/gd/hci/le_address_manager.cc:777 OnCommandComplete: Received command complete with op_code LE_SET_RANDOM_ADDRESS(0x2005)
+11-17 15:07:43.265   998  1171 I bluetooth: system/gd/hci/le_address_manager.cc:797 OnCommandComplete: update random address : xx:xx:xx:xx:2c:c7
+11-17 15:07:43.265   998  1171 I bluetooth: system/gd/hci/le_address_manager.cc:392 resume_registered_clients: Resuming registered clients
+11-17 15:07:43.265   998  1171 I bluetooth: system/gd/hci/le_scanning_manager.cc:601 stop_scan: Scanning already stopped, return!
+11-17 15:07:43.287   879   879 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+11-17 15:07:43.588  6221  6356 D UserMessagingPlatform: Action[clear]: {"keys":["UMP_eids"]}
+11-17 15:07:44.003  6221  6398 I a.app.sobra_app: AssetManager2(0xb40000748f55de18) locale list changing from [] to [en-US]
+11-17 15:07:44.112  6221  6398 I DynamiteModule: Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 15:07:44.112  6221  6398 I DynamiteModule: Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 15:07:44.112  6221  6398 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 15:07:44.130  6221  6225 W a.app.sobra_app: Cleared Reference was only reachable from finalizer (only reported once)
+11-17 15:07:44.159  6221  6226 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-17 15:07:44.361  6221  6398 W a.app.sobra_app: ClassLoaderContext classpath element checksum mismatch. expected=2587602534, found=1493913314 (DLC[];PCL[base.apk*2587602534]{PCL[/system/framework/org.apache.http.legacy.jar*4247870504]#PCL[/system/framework/com.android.location.provider.jar*1570284764]#PCL[/system/framework/com.android.media.remotedisplay.jar*487574312]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*2880224042]#PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]} | DLC[];PCL[/data/app/~~WN0p3SnxqLBIWRJoFWcOLA==/com.sobra.app.sobra_app-zncoLAjpVal4gZ_3eztccQ==/base.apk*1493913314]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+11-17 15:07:44.403  6221  6398 I a.app.sobra_app: AssetManager2(0xb40000748f5609d8) locale list changing from [] to [en-US]
+11-17 15:07:44.409  6221  6398 I a.app.sobra_app: AssetManager2(0xb40000748f565e38) locale list changing from [] to [en-US]
+11-17 15:07:44.749  6221  6398 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+11-17 15:07:44.749  6221  6398 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/com.android.location.provider.jar
+11-17 15:07:44.749  6221  6398 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/com.android.media.remotedisplay.jar
+11-17 15:07:44.805  6221  6398 D nativeloader: Configuring clns-12 for other apk /system_ext/framework/com.android.extensions.appfunctions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/lib/arm64:/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+11-17 15:07:44.841  6221  6398 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-17 15:07:44.841  6221  6398 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-17 15:07:45.277  6221  6398 D nativeloader: Configuring clns-13 for other apk /data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/lib/arm64:/data/app/~~0OBE3M6B67qGXQH9-czSxA==/com.google.android.gms-AmFA_bNsRoIu9L5R9qulxg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+11-17 15:07:45.485   652   931 D ConnectivityService: requestNetwork for uid/pid:10225/6221 activeRequest: null callbackRequest: 198 [NetworkRequest [ REQUEST id=199, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST
+11-17 15:07:45.545   652   800 D ConnectivityService: NetReassign [199 : null → 102] [c 26] [a 15] [i 10]
+11-17 15:07:45.583   652   794 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=199, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]
+11-17 15:07:45.610   652   794 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=199, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]
+11-17 15:07:45.611   652   794 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=199, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]
+11-17 15:07:45.611   652   794 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=199, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]
+11-17 15:07:45.628  6221  6398 I DynamiteModule: Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:263500502
+11-17 15:07:45.628  6221  6398 I DynamiteModule: Selected remote version of com.google.android.gms.ads.dynamite, version >= 263500502
+11-17 15:07:45.628  6221  6398 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-17 15:07:45.694  6221  6414 D CompatChangeReporter: Compat change id reported: 288912692; UID 10225; state: ENABLED
+11-17 15:07:45.695  1179  1179 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.appset.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+11-17 15:07:45.695  1179  1179 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.appset.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+11-17 15:07:45.712  6221  6221 D UnityAds: com.unity3d.services.ads.UnityAdsImplementation.initialize() (line:1) :: ENTERED METHOD
+11-17 15:07:45.713  6221  6221 D UnityAds: com.unity3d.services.UnityServices.initialize() (line:1) :: ENTERED METHOD
+11-17 15:07:45.748   652   847 D BackgroundInstallControlService: Package event received: 0
+11-17 15:07:45.835   652   847 D BackgroundInstallControlService: Package event received: 0
+11-17 15:07:45.890  6221  6273 I UnityAds: Initializing SDK 4.20.1 42001 with game id 800436544 in production mode, session 2a086757-d20e-4ad4-8c23-bde974ef5395
+11-17 15:07:45.904   652   931 D ConnectivityService: requestNetwork for uid/pid:10225/6221 activeRequest: null callbackRequest: 200 [NetworkRequest [ REQUEST id=201, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC|LP
+11-17 15:07:45.909   652   931 D CompatChangeReporter: Compat change id reported: 349487600; UID 10225; state: ENABLED
+11-17 15:07:45.909   652   800 D ConnectivityService: NetReassign [201 : null → 102] [c 1] [a 2] [i 1]
+11-17 15:07:45.910   652   794 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=201, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]
+11-17 15:07:45.910   652   794 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=201, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]
+11-17 15:07:45.910   652   794 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=201, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]
+11-17 15:07:45.910   652   794 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=201, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10225 RequestorUid: 10225 RequestorPkg: com.sobra.app.sobra_app UnderlyingNetworks: Null] ]
+11-17 15:07:45.914   652   800 D ConnectivityService: NetReassign [no changes] [c 1] [a 1] [i 2]
+11-17 15:07:45.922  6221  6273 D AudioSystem: onNewService: media.audio_policy service obtained 0xb4000075bf547aa0
+11-17 15:07:45.939  6221  6273 D AudioSystem: getService: checking for service media.audio_policy: 0xb4000075bf547aa0
+11-17 15:07:45.967   487  3486 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+11-17 15:07:45.971   487  3486 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
+11-17 15:07:45.973   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+11-17 15:07:46.243  6363  6386 I cr_LibraryLoader: Successfully loaded native library
+11-17 15:07:46.244  6363  6386 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms, 0 samples were dropped.
+11-17 15:07:46.244  6363  6386 W chromium: [WARNING:content/app/android/content_main_android.cc:82] android_setCpu already initialized
+11-17 15:07:46.244  6221  6384 W cr_media: BLUETOOTH_CONNECT permission is missing.
+11-17 15:07:46.276  6221  6384 W cr_media: getBluetoothAdapter() requires BLUETOOTH permission
+11-17 15:07:46.277  6221  6384 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+11-17 15:07:46.331  6363  6429 I chromium: [INFO:third_party/skia/src/ports/SkFontMgr_android_parser.cpp:724] [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+11-17 15:07:46.331  6363  6429 I chromium: 
+11-17 15:07:46.395   487   487 D NativePermissionController: checkPermission: missing 13 for 10225
+11-17 15:07:46.408   487   487 D NativePermissionController: checkPermission: missing 13 for 10225
+11-17 15:07:46.445   487   487 D NativePermissionController: checkPermission: missing 13 for 10225
+11-17 15:07:46.446   487   487 D NativePermissionController: checkPermission: missing 13 for 10225
+11-17 15:07:46.517  1179  1485 I FontLog : (REDACTED) Received query %s, URI %s
+11-17 15:07:46.517  1179  1485 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-17 15:07:46.553  1179  1485 I FontLog : (REDACTED) Font PFD returned from cache for %s
+11-17 15:07:46.553  1179  1485 I FontLog : (REDACTED) Fetch %s end status %s
+11-17 15:07:46.561  1179  1485 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-17 15:07:46.567  1179  1485 I FontLog : (REDACTED) Received query %s, URI %s
+11-17 15:07:46.568  1179  1485 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-17 15:07:46.721  1179  1485 I FontLog : (REDACTED) Fetch %s end status %s
+11-17 15:07:46.742  1179  1485 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-17 15:07:46.767  1179  1485 I FontLog : (REDACTED) Received query %s, URI %s
+11-17 15:07:46.767  1179  1485 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-17 15:07:46.768  1179  1485 I FontLog : (REDACTED) Font PFD returned from cache for %s
+11-17 15:07:46.768  1179  1485 I FontLog : (REDACTED) Fetch %s end status %s
+11-17 15:07:46.769  1179  1485 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-17 15:07:46.770  1179  1485 I FontLog : (REDACTED) Received query %s, URI %s
+11-17 15:07:46.770  1179  1485 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-17 15:07:46.775  1179  1485 I FontLog : (REDACTED) Font PFD returned from cache for %s
+11-17 15:07:46.775  1179  1485 I FontLog : (REDACTED) Fetch %s end status %s
+11-17 15:07:46.955  1179  1484 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-17 15:07:47.023  1179  1484 I FontLog : (REDACTED) Received query %s, URI %s
+11-17 15:07:47.023  1179  1484 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-17 15:07:47.024  1179  1484 I FontLog : (REDACTED) Font PFD returned from cache for %s
+11-17 15:07:47.024  1179  1484 I FontLog : (REDACTED) Fetch %s end status %s
+11-17 15:07:47.057  1179  1485 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-17 15:07:47.069  1179  1485 I FontLog : (REDACTED) Received query %s, URI %s
+11-17 15:07:47.069  1179  1485 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-17 15:07:47.069  6221  6273 I UnityAds: Unity Ads was not able to get current network type due to missing permission
+11-17 15:07:47.071  1179  1485 I FontLog : (REDACTED) Font PFD returned from cache for %s
+11-17 15:07:47.075  1179  1485 I FontLog : (REDACTED) Fetch %s end status %s
+11-17 15:07:47.078  1179  1485 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-17 15:07:47.111  1179  1485 I FontLog : (REDACTED) Received query %s, URI %s
+11-17 15:07:47.111  1179  1485 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-17 15:07:47.111  1179  1485 I FontLog : (REDACTED) Font PFD returned from cache for %s
+11-17 15:07:47.111  1179  1485 I FontLog : (REDACTED) Fetch %s end status %s
+11-17 15:07:47.112  1179  1485 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-17 15:07:47.113  1179  1485 I FontLog : (REDACTED) Received query %s, URI %s
+11-17 15:07:47.113  1179  1485 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-17 15:07:47.114  1179  1485 I FontLog : (REDACTED) Font PFD returned from cache for %s
+11-17 15:07:47.114  1179  1485 I FontLog : (REDACTED) Fetch %s end status %s
+11-17 15:07:47.118  1179  6446 I SQLiteConnectionPool: The connection pool for /data/user/0/com.google.android.gms/databases/metadata.db has been closed but there are still 1 connections in use.  They will be closed as they are released back to the pool.
+11-17 15:07:47.122  1179  1485 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-17 15:07:47.202  1179  1179 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-17 15:07:47.217   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+11-17 15:07:47.220   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
+11-17 15:07:47.222  1179  6449 W FontLog : Error updating last accessed time for {Google Sans Text, wdth 100.0, wght 700, ital 0.0, bestEffort false}, isVf false}. [CONTEXT service_id=132 ]
+11-17 15:07:47.222  1179  6449 W FontLog : java.lang.IllegalStateException: Cannot perform this operation because the connection pool has been closed.
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.throwIfClosedLocked(SQLiteConnectionPool.java:1110)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.waitForConnection(SQLiteConnectionPool.java:801)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.acquireConnection(SQLiteConnectionPool.java:406)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteSession.acquireConnection(SQLiteSession.java:931)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:789)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:67)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:2235)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:2211)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at cnzw.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):63)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at btde.d(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):50)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at btde.c(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):5)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at btde.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):32)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at btjj.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):8)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at java.lang.Thread.run(Thread.java:1119)
+11-17 15:07:47.222  1179  6449 W FontLog : Caused by: java.lang.Exception: SQLiteConnectionPool.close()
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.dispose(SQLiteConnectionPool.java:274)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.close(SQLiteConnectionPool.java:254)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteDatabase.dispose(SQLiteDatabase.java:559)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteDatabase.onAllReferencesReleased(SQLiteDatabase.java:536)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteClosable.releaseReference(SQLiteClosable.java:92)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at android.database.sqlite.SQLiteClosable.close(SQLiteClosable.java:124)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at cnzv.d(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):3)
+11-17 15:07:47.222  1179  6449 W FontLog : 	at cnzw.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):78)
+11-17 15:07:47.222  1179  6449 W FontLog : 	... 7 more
+11-17 15:07:47.224   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+11-17 15:07:47.229   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+11-17 15:07:47.229   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
+11-17 15:07:47.249  1179  6141 W FontLog : Error updating last accessed time for {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false}, isVf false}. [CONTEXT service_id=132 ]
+11-17 15:07:47.249  1179  6141 W FontLog : java.lang.IllegalStateException: Cannot perform this operation because the connection pool has been closed.
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.throwIfClosedLocked(SQLiteConnectionPool.java:1110)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.waitForConnection(SQLiteConnectionPool.java:801)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.acquireConnection(SQLiteConnectionPool.java:406)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteSession.acquireConnection(SQLiteSession.java:931)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:623)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:62)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteStatement.<init>(SQLiteStatement.java:34)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:2234)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:2211)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at cnzw.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):63)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at btde.d(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):50)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at btde.c(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):5)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at btde.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):32)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at btjj.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):8)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at java.lang.Thread.run(Thread.java:1119)
+11-17 15:07:47.249  1179  6141 W FontLog : Caused by: java.lang.Exception: SQLiteConnectionPool.close()
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.dispose(SQLiteConnectionPool.java:274)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.close(SQLiteConnectionPool.java:254)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteDatabase.dispose(SQLiteDatabase.java:559)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteDatabase.onAllReferencesReleased(SQLiteDatabase.java:536)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteClosable.releaseReference(SQLiteClosable.java:92)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at android.database.sqlite.SQLiteClosable.close(SQLiteClosable.java:124)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at cnzv.d(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):3)
+11-17 15:07:47.249  1179  6141 W FontLog : 	at cnzw.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):78)
+11-17 15:07:47.249  1179  6141 W FontLog : 	... 7 more
+11-17 15:07:47.255  1179  6184 W FontLog : Error updating last accessed time for {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false}. [CONTEXT service_id=132 ]
+11-17 15:07:47.255  1179  6184 W FontLog : java.lang.IllegalStateException: Cannot perform this operation because the connection pool has been closed.
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.throwIfClosedLocked(SQLiteConnectionPool.java:1110)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.waitForConnection(SQLiteConnectionPool.java:801)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.acquireConnection(SQLiteConnectionPool.java:406)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteSession.acquireConnection(SQLiteSession.java:931)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:623)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:62)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteStatement.<init>(SQLiteStatement.java:34)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:2234)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:2211)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at cnzw.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):63)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at btde.d(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):50)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at btde.c(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):5)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at btde.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):32)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at btjj.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):8)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at java.lang.Thread.run(Thread.java:1119)
+11-17 15:07:47.255  1179  6184 W FontLog : Caused by: java.lang.Exception: SQLiteConnectionPool.close()
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.dispose(SQLiteConnectionPool.java:274)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.close(SQLiteConnectionPool.java:254)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteDatabase.dispose(SQLiteDatabase.java:559)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteDatabase.onAllReferencesReleased(SQLiteDatabase.java:536)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteClosable.releaseReference(SQLiteClosable.java:92)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at android.database.sqlite.SQLiteClosable.close(SQLiteClosable.java:124)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at cnzv.d(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):3)
+11-17 15:07:47.255  1179  6184 W FontLog : 	at cnzw.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):78)
+11-17 15:07:47.255  1179  6184 W FontLog : 	... 7 more
+11-17 15:07:47.257   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+11-17 15:07:47.276   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+11-17 15:07:47.284   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
+11-17 15:07:47.285   487   487 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+11-17 15:07:47.369   652   847 D BackgroundInstallControlService: Package event received: 0

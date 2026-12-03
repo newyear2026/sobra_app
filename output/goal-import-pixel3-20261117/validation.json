@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "merchant": "Amazon México",
+      "visiblePriceCentavos": 134900,
+      "importedPrice": "1,349",
+      "pageCapture": "04-amazon-sale-price.png",
+      "editorCapture": "06-amazon-import-settled.png",
+      "passed": true
+    },
+    {
+      "merchant": "Mercado Libre",
+      "visiblePriceCentavos": 1625454,
+      "importedPrice": "16,254.54",
+      "pageCapture": "15-mercado-main-price.png",
+      "editorCapture": "16-mercado-imported.png",
+      "passed": true
+    },
+    {
+      "merchant": "Walmart México",
+      "visiblePriceCentavos": 339900,
+      "importedPrice": "3,399",
+      "pageCapture": "18-walmart-sale-price.png",
+      "editorCapture": "19-walmart-imported.png",
+      "passed": true
+    }
+  ],
+  "combinedTargetCentavos": 2100254,
+  "savedItems": 3,
+  "livingBudgetUnchanged": true,
+  "noExpensesCreatedByImport": true,
+  "regressionTestsPassed": 28,
+  "persistenceAfterForceStop": true,
+  "productionPreferencesUnchanged": true,
+  "productionPreferenceKeysCompared": 8,
+  "preferenceComparison": "XML element type, attributes and value; excludes inter-element formatting whitespace"
+}

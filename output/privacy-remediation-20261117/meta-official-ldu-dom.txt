@@ -1,0 +1,330 @@
+- navigation "메인":
+  - link "Meta 홈":
+    - /url: https://developers.facebook.com/
+    - img "Meta"
+  - list:
+    - button "함께 성장하기":
+      - generic: 함께 성장하기
+    - link "문서":
+      - /url: /docs/
+      - generic: 문서
+    - link "블로그":
+      - /url: /blog/
+      - generic: 블로그
+    - button "리소스":
+      - generic: 리소스
+    - button "개발자 센터":
+      - generic: 개발자 센터
+  - link "내 앱":
+    - /url: /apps/
+  - button "Using system theme — click to switch to light theme":
+  - button "검색":
+    - img "검색"
+- navigation:
+  - generic: 앱 이벤트
+  - button "Dropdown":
+    - generic: App Integrations
+  - button "Dropdown":
+    - generic: App Events
+  - textbox "필터"
+  - generic "Meta 앱 이벤트":
+    - link "Meta 앱 이벤트":
+      - /url: /documentation/app-events
+      - generic: Meta 앱 이벤트
+  - generic "개요":
+    - link "개요":
+      - /url: /documentation/app-events/overview
+      - generic: 개요
+  - generic "시작하기":
+    - link "시작하기":
+      - /url: "#"
+      - generic: 시작하기
+  - generic "가이드":
+    - link "가이드":
+      - /url: "#"
+      - generic: 가이드
+  - generic "가이드":
+    - link "가이드":
+      - /url: /documentation/app-events/guides
+      - generic: 가이드
+  - generic "쿠키 동의 리소스":
+    - link "쿠키 동의 리소스":
+      - /url: /documentation/app-events/cookies
+      - generic: 쿠키 동의 리소스
+  - generic "고급 매칭":
+    - link "고급 매칭":
+      - /url: /documentation/app-events/advanced-matching
+      - generic: 고급 매칭
+  - generic "취합된 이벤트 측정":
+    - link "취합된 이벤트 측정":
+      - /url: /documentation/app-events/guides/aggregated-event-measurement
+      - generic: 취합된 이벤트 측정
+  - generic "코드를 사용하지 않는 앱 이벤트":
+    - link "코드를 사용하지 않는 앱 이벤트":
+      - /url: /documentation/app-events/codeless-app-events
+      - generic: 코드를 사용하지 않는 앱 이벤트
+  - generic "Android용 협력 광고":
+    - link "Android용 협력 광고":
+      - /url: /documentation/app-events/collaborative-ads-android
+      - generic: Android용 협력 광고
+  - generic "iOS용 협력 광고":
+    - link "iOS용 협력 광고":
+      - /url: /documentation/app-events/collaborative-ads-ios
+      - generic: iOS용 협력 광고
+  - generic "앱 내 광고 수익 극대화":
+    - link "앱 내 광고 수익 극대화":
+      - /url: /documentation/app-events/guides/maximize-in-app-ad-revenue
+      - generic: 앱 내 광고 수익 극대화
+  - generic "GDPR 규정 준수":
+    - link "GDPR 규정 준수":
+      - /url: /documentation/app-events/gdpr-compliance
+      - generic: GDPR 규정 준수
+  - generic "미국 사용자를 위한 데이터 처리 옵션":
+    - link "미국 사용자를 위한 데이터 처리 옵션":
+      - /url: /documentation/app-events/guides/data-processing-options
+      - generic: 미국 사용자를 위한 데이터 처리 옵션
+  - generic "Advertiser Tracking Enabled":
+    - link "Advertiser Tracking Enabled":
+      - /url: /documentation/app-events/guides/advertising-tracking-enabled
+      - generic: Advertiser Tracking Enabled
+  - generic "하이브리드 모바일 앱":
+    - link "하이브리드 모바일 앱":
+      - /url: /documentation/app-events/hybrid-app-events
+      - generic: 하이브리드 모바일 앱
+  - generic "업그레이드 가이드":
+    - link "업그레이드 가이드":
+      - /url: /documentation/app-events/upgrade-guide
+      - generic: 업그레이드 가이드
+  - generic "모범 사례":
+    - link "모범 사례":
+      - /url: "#"
+      - generic: 모범 사례
+  - generic "참고 자료":
+    - link "참고 자료":
+      - /url: /documentation/app-events/reference
+      - generic: 참고 자료
+  - generic "FAQ":
+    - link "FAQ":
+      - /url: /documentation/app-events/faq
+      - generic: FAQ
+- main:
+  - navigation "브레드크럼즈":
+    - list:
+      - link "문서":
+        - /url: /docs
+        - generic: 문서
+      - link "개요":
+        - /url: /documentation/app-events
+        - generic: 개요
+      - generic: 미국 사용자를 위한 데이터 처리 옵션 - 앱 이벤트
+  - text: 이 페이지의 콘텐츠는 AI를 통해 영어에서 다른 언어로 번역되었습니다. AI가 번역한 콘텐츠에는 오류, 누락 또는 의도하지 않은 의미가 포함될 수 있습니다. AI가 번역한 언어는 부정확하거나 불명확할 수 있으므로 의도된 가이드를 검토하려면 이 페이지의
+  - button "영어로 된 원본 소스 콘텐츠"
+  - text: 를 참조하세요.
+  - article:
+    - button "Thumbs up":
+    - button "Thumbs down":
+    - generic: 도움이 되었나요?
+    - heading "미국 사용자를 위한 데이터 처리 옵션 - 앱 이벤트" [level=1]
+    - generic: "Updated: 2023. 5. 1."
+    - button "LLM용 복사":
+      - generic: LLM용 복사
+    - link "마크다운으로 보기":
+      - /url: /documentation/app-events/guides/data-processing-options.md
+      - generic: 마크다운으로 보기
+    - generic: 2023년 6월 1일부터, Meta 비즈니스 도구 및 Meta Audience Network를 통해 콜로라도 및 코네티컷 거주자에 대한 제한된 데이터 사용이 시행됩니다. 2023년 6월 1일부터, 고객 리스트 맞춤 타겟을 통해 캘리포니아 거주자를 대상으로 제한된 데이터 사용이 시행됩니다. 비즈니스가 이를 준비할 시간을 가질 수 있도록, 제한된 데이터 사용의 확장된 기능은 2023년 5월 1일부터 살펴볼 수 있으나 실제 시행은 2023년 6월 1일부터 시작됩니다. 2023년 6월 1일 전에 업데이트된 주 및 제품에 대해 보낸 제한된 데이터 사용 플래그는 구현되지 않습니다.
+    - text: 제한된 데이터 사용은 회원님이 Meta의 시스템에서 회원님의 데이터가 사용되는 방식을 보다 세밀하게 관리하고 여러 미국 주 개인정보 보호 규정을 보다 효과적으로 준수하는 데 도움이 되는 데이터 처리 옵션입니다. 이 기능을 사용하려면 제한된 데이터 사용을 사전에 활성화해야 합니다. Meta가 제한된 데이터 사용이 적용되는 주에 거주하는 사용자로부터 제한된 데이터 사용을 활성화한 데이터를 수신하는 경우, 해당 데이터를 서비스 제공업체 또는 처리자의 역할에 따라 처리하며(해당되는 경우) Meta
+    - link "주별 약관⁠ 이 링크는 새 탭 또는 창에서 열립니다":
+      - /url: https://www.facebook.com/legal/terms/state-specific
+      - text: 주별 약관
+      - text: ⁠
+      - img "이 링크는 새 탭 또는 창에서 열립니다"
+    - text: 에 지정된 대로 해당 데이터의 사용을 제한합니다.
+    - link "비즈니스 도구⁠ 이 링크는 새 탭 또는 창에서 열립니다":
+      - /url: https://www.facebook.com/help/331509497253087
+      - text: 비즈니스 도구
+      - text: ⁠
+      - img "이 링크는 새 탭 또는 창에서 열립니다"
+    - text: 및 Audience Network의 경우, 제한된 데이터 사용은 캘리포니아, 콜로라도 또는 코네티컷에 거주하는 사용자에게만 적용됩니다. 비즈니스가 제한된 데이터 사용을 활성화했지만 위치 매개변수를 미국과 캘리포니아, 콜로라도 또는 코네티컷으로 설정하지 않은 경우, Meta에서 해당 이벤트가 이러한 주 중 하나에서 발생하는지 확인합니다. 제한된 데이터 사용이 캘리포니아, 콜로라도 또는 코네티컷의 이벤트에 대해 활성화된 경우, Meta는 서비스 제공업체 또는 처리자의 역할에 따라 데이터를 처리하고 Meta의
+    - link "주별 약관⁠ 이 링크는 새 탭 또는 창에서 열립니다":
+      - /url: https://www.facebook.com/legal/terms/state-specific
+      - text: 주별 약관
+      - text: ⁠
+      - img "이 링크는 새 탭 또는 창에서 열립니다"
+    - text: 에 의거하여 해당 데이터의 사용을 제한할 것입니다.
+    - generic: 제한된 데이터 사용이 활성화되면 비즈니스의 캠페인 성과 및 효과에 영향이 있을 수 있으며 리타게팅 및 측정 기능이 제한됩니다.
+    - heading "구현" [level=2]
+    - button:
+    - heading "그래프 API" [level=3]
+    - button:
+    - text: 그래프 API를 사용하여 데이터 처리 옵션을 구현하려면 API 호출에
+    - code: data_processing_options
+    - text: ","
+    - code: data_processing_options_country
+    - text: 및
+    - code: data_processing_options_state
+    - text: 를 추가하세요.
+    - text: LDU를 명시적으로 활성화하지 않으려면 빈
+    - code: data_processing_options
+    - text: 배열을 보내세요.
+    - code: "{ \"event\": \"CUSTOM_APP_EVENTS\", \"application_tracking_enabled\": \"1\", \"advertiser_tracking_enabled\": \"1\", \"custom_events\": [\"fb_mobile_purchase\"], \"data_processing_options\": [] }"
+    - button:
+    - generic: LDU를 활성화하고 Meta가 위치를 확인하도록 하려면 다음 코드를 사용하여 이벤트를 보냅니다.
+    - code: "{ \"event\": \"CUSTOM_APP_EVENTS\", \"application_tracking_enabled\": \"1\", \"advertiser_tracking_enabled\": \"1\", \"custom_events\": [\"fb_mobile_purchase\"], \"data_processing_options\": [\"LDU\"], \"data_processing_options_country\": 0, \"data_processing_options_state\": 0 }"
+    - button:
+    - generic: "LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음 코드를 사용하여 이벤트를 보냅니다."
+    - code: "{ \"event\": \"CUSTOM_APP_EVENTS\", \"application_tracking_enabled\": \"1\", \"advertiser_tracking_enabled\": \"1\", \"custom_events\": [\"fb_mobile_purchase\"], \"data_processing_options\": [\"LDU\"], \"data_processing_options_country\": 1, \"data_processing_options_state\": 1000 }"
+    - button:
+    - heading "모바일 SDK" [level=3]
+    - button:
+    - generic: 데이터 처리 옵션의 기능을 보장하기 위해 Meta의 최신 버전을 사용하는 것이 좋습니다. 아래의 구현 지침은 다음 SDK 버전에 대해 정확합니다.
+    - list:
+      - listitem: iOS Facebook SDK v7.1.1 이상
+      - listitem: Android Facebook SDK v7.1.0 이상
+      - listitem: Unity SDK v7.21.0 이상
+    - generic: 위의 버전보다 낮은 버전을 사용하는 경우 업데이트해 주세요.
+    - generic: 2023년 7월 1일부터 Facebook SDK를 통한 이전 버전의 앱 이벤트 전환 기간을 종료합니다. 그에 따라 캘리포니아에 거주하는 사용자에 대해 공유되는 모든 개인 정보에 제한된 데이터 사용이 적용되었습니다. 기본 제한된 데이터 사용을 활성화하는 기능은 iOS Facebook SDK v7.1.1, Android Facebook SDK v7.1.0 및 Unity SDK v7.21.0 미만 버전에는 더 이상 제공되지 않습니다. 2023년 7월 1일 이후에 캘리포니아, 콜로라도, 코네티컷, 플로리다, 텍사스 또는 오리건에 거주하는 사용자에 대해 제한된 데이터 사용을 적용하는 경우, SDK를 업데이트하고 이 문서에 규정된 대로 데이터 처리 옵션을 구현해야 합니다.
+    - table:
+      - rowgroup:
+        - row "구현 데이터 처리 옵션 추가":
+          - columnheader "구현"
+          - columnheader "데이터 처리 옵션 추가"
+      - rowgroup:
+        - 'row "iOS용 Facebook SDK v7.1.1 이상(Objective-C) Objective-C에서는 FBSDKSettings setDataProcessingOptions를 사용합니다. 제한된 데이터 사용(LDU)을 명시적으로 활성화하지 않으려면 다음을 사용합니다. [FBSDKSettings setDataProcessingOptions:@[]]; LDU를 활성화하고 Meta가 위치 확인을 수행하도록 하려면 다음을 사용합니다. [FBSDKSettings setDataProcessingOptions:@[@\"LDU\"] country:0 state:0]; LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용합니다. [FBSDKSettings setDataProcessingOptions:@[@\"LDU\"] country:1 state:1000];"':
+          - cell "iOS용 Facebook SDK v7.1.1 이상(Objective-C)":
+            - generic: iOS용 Facebook SDK v7.1.1 이상(Objective-C)
+          - 'cell "Objective-C에서는 FBSDKSettings setDataProcessingOptions를 사용합니다. 제한된 데이터 사용(LDU)을 명시적으로 활성화하지 않으려면 다음을 사용합니다. [FBSDKSettings setDataProcessingOptions:@[]]; LDU를 활성화하고 Meta가 위치 확인을 수행하도록 하려면 다음을 사용합니다. [FBSDKSettings setDataProcessingOptions:@[@\"LDU\"] country:0 state:0]; LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용합니다. [FBSDKSettings setDataProcessingOptions:@[@\"LDU\"] country:1 state:1000];"':
+            - text: Objective-C에서는
+            - code: FBSDKSettings setDataProcessingOptions
+            - text: 를 사용합니다.
+            - text: 제한된 데이터 사용(LDU)을 명시적으로 활성화하지 않으려면 다음을 사용합니다.
+            - code: "[FBSDKSettings setDataProcessingOptions:@[]];"
+            - button:
+            - generic: LDU를 활성화하고 Meta가 위치 확인을 수행하도록 하려면 다음을 사용합니다.
+            - code: "[FBSDKSettings setDataProcessingOptions:@[@\"LDU\"] country:0 state:0];"
+            - button:
+            - generic: "LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용합니다."
+            - code: "[FBSDKSettings setDataProcessingOptions:@[@\"LDU\"] country:1 state:1000];"
+            - button:
+        - 'row "iOS용 Facebook SDK v7.1.1 이상(Swift) Swift에서는 setDataProcessingOptions를 사용합니다. LDU를 명시적으로 활성화하지 않으려면 다음을 사용합니다. Settings.setDataProcessingOptions(modes: []) LDU를 활성화하고 Meta가 위치 확인을 수행하도록 하려면 다음을 사용합니다. Settings.setDataProcessingOptions(modes: [\"LDU\"], country: 0, state: 0) LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용합니다. Settings.setDataProcessingOptions(modes: [\"LDU\"], country: 1, state: 1000)"':
+          - cell "iOS용 Facebook SDK v7.1.1 이상(Swift)":
+            - generic: iOS용 Facebook SDK v7.1.1 이상(Swift)
+          - 'cell "Swift에서는 setDataProcessingOptions를 사용합니다. LDU를 명시적으로 활성화하지 않으려면 다음을 사용합니다. Settings.setDataProcessingOptions(modes: []) LDU를 활성화하고 Meta가 위치 확인을 수행하도록 하려면 다음을 사용합니다. Settings.setDataProcessingOptions(modes: [\"LDU\"], country: 0, state: 0) LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용합니다. Settings.setDataProcessingOptions(modes: [\"LDU\"], country: 1, state: 1000)"':
+            - text: Swift에서는
+            - code: setDataProcessingOptions
+            - text: 를 사용합니다.
+            - text: LDU를 명시적으로 활성화하지 않으려면 다음을 사용합니다.
+            - code: "Settings.setDataProcessingOptions(modes: [])"
+            - button:
+            - generic: LDU를 활성화하고 Meta가 위치 확인을 수행하도록 하려면 다음을 사용합니다.
+            - code: "Settings.setDataProcessingOptions(modes: [\"LDU\"], country: 0, state: 0)"
+            - button:
+            - generic: "LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용합니다."
+            - code: "Settings.setDataProcessingOptions(modes: [\"LDU\"], country: 1, state: 1000)"
+            - button:
+        - 'row "Android용 Facebook SDK v7.1.0 이상 setDataProcessingOptions 메서드를 사용합니다. LDU를 명시적으로 활성화하지 않으려면 다음을 사용합니다. FacebookSdk.setDataProcessingOptions(new String[] {}); LDU를 활성화하고 Meta가 위치 확인을 수행하도록 하려면 다음을 사용합니다. FacebookSdk.setDataProcessingOptions(new String[] {\"LDU\"}, 0, 0); LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용합니다. FacebookSdk.setDataProcessingOptions(new String[] {\"LDU\"}, 1, 1000);"':
+          - cell "Android용 Facebook SDK v7.1.0 이상":
+            - generic: Android용 Facebook SDK v7.1.0 이상
+          - 'cell "setDataProcessingOptions 메서드를 사용합니다. LDU를 명시적으로 활성화하지 않으려면 다음을 사용합니다. FacebookSdk.setDataProcessingOptions(new String[] {}); LDU를 활성화하고 Meta가 위치 확인을 수행하도록 하려면 다음을 사용합니다. FacebookSdk.setDataProcessingOptions(new String[] {\"LDU\"}, 0, 0); LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용합니다. FacebookSdk.setDataProcessingOptions(new String[] {\"LDU\"}, 1, 1000);"':
+            - code: setDataProcessingOptions
+            - text: 메서드를 사용합니다.
+            - text: LDU를 명시적으로 활성화하지 않으려면 다음을 사용합니다.
+            - code: "FacebookSdk.setDataProcessingOptions(new String[] {});"
+            - button:
+            - generic: LDU를 활성화하고 Meta가 위치 확인을 수행하도록 하려면 다음을 사용합니다.
+            - code: "FacebookSdk.setDataProcessingOptions(new String[] {\"LDU\"}, 0, 0);"
+            - button:
+            - generic: "LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용합니다."
+            - code: "FacebookSdk.setDataProcessingOptions(new String[] {\"LDU\"}, 1, 1000);"
+            - button:
+        - 'row "Unity SDK v7.21.1 이상 LDU를 명시적으로 활성화하지 않으려면 다음을 사용하여 이벤트를 전송합니다. FB.Mobile.SetDataProcessingOptions(new string[] {}); LDU를 활성화하고 Meta가 위치를 확인하도록 하려면 다음을 사용하여 이벤트를 전송합니다. FB.Mobile.SetDataProcessingOptions(new string[] {\"LDU\"}, 0, 0); LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용하여 이벤트를 전송합니다. FB.Mobile.SetDataProcessingOptions(new string[] {\"LDU\"}, 1, 1000);"':
+          - cell "Unity SDK v7.21.1 이상":
+            - generic: Unity SDK v7.21.1 이상
+          - 'cell "LDU를 명시적으로 활성화하지 않으려면 다음을 사용하여 이벤트를 전송합니다. FB.Mobile.SetDataProcessingOptions(new string[] {}); LDU를 활성화하고 Meta가 위치를 확인하도록 하려면 다음을 사용하여 이벤트를 전송합니다. FB.Mobile.SetDataProcessingOptions(new string[] {\"LDU\"}, 0, 0); LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용하여 이벤트를 전송합니다. FB.Mobile.SetDataProcessingOptions(new string[] {\"LDU\"}, 1, 1000);"':
+            - generic: LDU를 명시적으로 활성화하지 않으려면 다음을 사용하여 이벤트를 전송합니다.
+            - code: "FB.Mobile.SetDataProcessingOptions(new string[] {});"
+            - button:
+            - generic: LDU를 활성화하고 Meta가 위치를 확인하도록 하려면 다음을 사용하여 이벤트를 전송합니다.
+            - code: "FB.Mobile.SetDataProcessingOptions(new string[] {\"LDU\"}, 0, 0);"
+            - button:
+            - generic: "LDU를 활성화하고 위치(예: 캘리포니아)를 수동으로 지정하려면 다음을 사용하여 이벤트를 전송합니다."
+            - code: "FB.Mobile.SetDataProcessingOptions(new string[] {\"LDU\"}, 1, 1000);"
+            - button:
+  - generic: 이 페이지가 도움이 되었나요?
+  - button "좋아요 아이콘":
+    - img "좋아요 아이콘"
+  - button "싫어요 아이콘":
+    - img "싫어요 아이콘"
+- complementary:
+  - generic: 현재 페이지
+  - button "구현":
+    - generic: 구현
+  - button "그래프 API":
+    - generic: 그래프 API
+  - button "모바일 SDK":
+    - generic: 모바일 SDK
+- separator
+- contentinfo:
+  - separator
+  - img "Meta"
+  - list:
+    - link "Facebook":
+      - /url: https://www.facebook.com/MetaforDevelopers
+    - link "Instagram":
+      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fmetafordevelopers%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgNicmlkETF4N1E1cWU5WTlCQVkxcG1kc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHyVCZgzdaHj2unGH2B8TRDZ_bFeAhJvyRdKSSwfzR0tO7Jz4zlA3oSc0ISah_aem_ptJZTGYZ4dqE1OQrErdWmA&h=AUAo0RH7dZDl9u7bZWaFlRQRFMG_c_yGZWkz02ujo1WyGyl-FXFTe1O5J_NJDS8f-9SVhcYvy6X-Yeus588fQrWnMUDsX7-98Y3ekSzrpbiDCc5TZCUkTXR6r8NUjKkVpBcNB1xY2xmgGlV0HsgHKOSuZgM
+    - link "X":
+      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Ftwitter.com%2Fmetafordevs%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgNicmlkETF4N1E1cWU5WTlCQVkxcG1kc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH4e-7KLsN0ZK0gw7RmNlfNzrJlSpETcVaI64bvU_11wnGgNoi4zC79WOtA-L_aem_7xqnWmZMlFwaY3W38eIAIg&h=AUAo0RH7dZDl9u7bZWaFlRQRFMG_c_yGZWkz02ujo1WyGyl-FXFTe1O5J_NJDS8f-9SVhcYvy6X-Yeus588fQrWnMUDsX7-98Y3ekSzrpbiDCc5TZCUkTXR6r8NUjKkVpBcNB1xY2xmgGlV0HsgHKOSuZgM
+    - link "YouTube":
+      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.youtube.com%2FMetaDevelopers%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgNicmlkETF4N1E1cWU5WTlCQVkxcG1kc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHzp6GpMHnSLyhDwjyJC7bQJAENPpSpt2Vrkr0KBSRZY0UDVn2smBKyM26eAW_aem_um1ogZ_taJgMuMYBWnYqyw&h=AUAo0RH7dZDl9u7bZWaFlRQRFMG_c_yGZWkz02ujo1WyGyl-FXFTe1O5J_NJDS8f-9SVhcYvy6X-Yeus588fQrWnMUDsX7-98Y3ekSzrpbiDCc5TZCUkTXR6r8NUjKkVpBcNB1xY2xmgGlV0HsgHKOSuZgM
+  - heading "Meta와 함께 빌드하기" [level=2]:
+    - generic: Meta와 함께 빌드하기
+  - list:
+    - link "AI":
+      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fai%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgNicmlkETF4N1E1cWU5WTlCQVkxcG1kc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHyVCZgzdaHj2unGH2B8TRDZ_bFeAhJvyRdKSSwfzR0tO7Jz4zlA3oSc0ISah_aem_ptJZTGYZ4dqE1OQrErdWmA&h=AUAo0RH7dZDl9u7bZWaFlRQRFMG_c_yGZWkz02ujo1WyGyl-FXFTe1O5J_NJDS8f-9SVhcYvy6X-Yeus588fQrWnMUDsX7-98Y3ekSzrpbiDCc5TZCUkTXR6r8NUjKkVpBcNB1xY2xmgGlV0HsgHKOSuZgM
+    - link "Meta Horizon":
+      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgNicmlkETF4N1E1cWU5WTlCQVkxcG1kc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH0dd34D9It5D0oH0dA7vTveb7FoCzFiy4lhFUD9uQEhiqZNzRxvIJkiTWbwX_aem_yNmn8x3bk6bNT3TSrzp6Pg&h=AUAo0RH7dZDl9u7bZWaFlRQRFMG_c_yGZWkz02ujo1WyGyl-FXFTe1O5J_NJDS8f-9SVhcYvy6X-Yeus588fQrWnMUDsX7-98Y3ekSzrpbiDCc5TZCUkTXR6r8NUjKkVpBcNB1xY2xmgGlV0HsgHKOSuZgM
+    - link "소셜 테크놀로지":
+      - /url: /social-technologies/
+  - heading "뉴스" [level=2]:
+    - generic: 뉴스
+  - list:
+    - link "Meta for Developers":
+      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgNicmlkETF4N1E1cWU5WTlCQVkxcG1kc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHyVCZgzdaHj2unGH2B8TRDZ_bFeAhJvyRdKSSwfzR0tO7Jz4zlA3oSc0ISah_aem_ptJZTGYZ4dqE1OQrErdWmA&h=AUAo0RH7dZDl9u7bZWaFlRQRFMG_c_yGZWkz02ujo1WyGyl-FXFTe1O5J_NJDS8f-9SVhcYvy6X-Yeus588fQrWnMUDsX7-98Y3ekSzrpbiDCc5TZCUkTXR6r8NUjKkVpBcNB1xY2xmgGlV0HsgHKOSuZgM
+    - link "블로그":
+      - /url: /blog/
+    - link "성공 사례":
+      - /url: /success-stories/
+  - heading "지원" [level=2]:
+    - generic: 지원
+  - list:
+    - link "개발자 지원":
+      - /url: /support/
+    - link "버그 도구":
+      - /url: /support/bugs/
+    - link "플랫폼 상태":
+      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgNicmlkETF4N1E1cWU5WTlCQVkxcG1kc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH9nZ2BSPFLdk3hH0SlFYZCM-24Vn-Be-0aReI5gm8eTOsrM3NVMgip0en0SS_aem_CWp3wKn6rLfo9RggqAin6g&h=AUAo0RH7dZDl9u7bZWaFlRQRFMG_c_yGZWkz02ujo1WyGyl-FXFTe1O5J_NJDS8f-9SVhcYvy6X-Yeus588fQrWnMUDsX7-98Y3ekSzrpbiDCc5TZCUkTXR6r8NUjKkVpBcNB1xY2xmgGlV0HsgHKOSuZgM
+    - link "개발자 커뮤니티 포럼":
+      - /url: https://www.facebook.com/groups/fbdevelopers/
+    - link "문제 신고하기":
+      - /url: /incident/report/
+  - heading "소개" [level=2]:
+    - generic: 소개
+  - list:
+    - link "정보":
+      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUAo0RH7dZDl9u7bZWaFlRQRFMG_c_yGZWkz02ujo1WyGyl-FXFTe1O5J_NJDS8f-9SVhcYvy6X-Yeus588fQrWnMUDsX7-98Y3ekSzrpbiDCc5TZCUkTXR6r8NUjKkVpBcNB1xY2xmgGlV0HsgHKOSuZgM
+    - link "채용 정보":
+      - /url: https://www.facebook.com/careers
+  - heading "약관 및 정책" [level=2]:
+    - generic: 약관 및 정책
+  - list:
+    - link "책임 있는 플랫폼 이니셔티브":
+      - /url: /products/responsible-platform-initiatives/
+    - link "플랫폼 약관":
+      - /url: /terms/dfc_platform_terms/
+    - link "개발자 정책":
+      - /url: /devpolicy/
+    - link "개인정보처리방침":
+      - /url: https://www.facebook.com/about/privacy
+    - link "쿠키":
+      - /url: https://www.facebook.com/help/cookies
+  - button "언어 변경":
+    - generic: 한국어

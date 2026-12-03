@@ -1,0 +1,39 @@
+English
+1. Scope and data controller
+This Privacy Policy applies to the Sobrita mobile application (the “App”).
+Data controller: Jaewook Oh
+Address: Cosmopolita, Azcapotzalco, 02670 Ciudad de México, CDMX
+Privacy contact: jacoboh7307@gmail.com
+Sobrita is an on-device budget app that can be used without creating an account. Core budget records are not automatically sent to a server operated by the controller. The operating-system backup provider, app store, and advertising services may nevertheless process data as explained below.
+2. Information handled by the App
+Budget information. Budgets, income and expenses, amounts, dates, categories, notes, cash-count results, currency and language preferences, settings, missions, XP, and collection progress are stored locally and are not automatically sent to the controller's server.
+Receipt photos. Only when the user chooses, the App can take or select a receipt photo. It is resized and stored in private local storage and is not sent to the controller. Removing a receipt deletes its file, and unreferenced files are cleaned up. Receipt images are not included in the JSON backup or Android cloud backup, although they may be included in a direct device transfer.
+Local notifications and widgets. If quick entry is enabled, the App uses Android notification permission and the boot-completed signal to restore an ongoing notification. Widgets and the notification may display local summaries. The App does not use a remote push server.
+User-exported backup. A Settings backup copies budget data as JSON text to the clipboard. The user decides where to paste or share it, after which the operating system or selected apps may process it.
+Operating-system backup. If device backup is enabled, records and preferences may be backed up with Google, Apple, or another operating-system provider or transferred to a new device, subject to the user's settings and provider policy.
+3. Advertising and Google AdMob
+The Android version uses Google Mobile Ads SDK (AdMob) and Google User Messaging Platform (UMP) for user-initiated rewarded ads and native ads in transaction history.
+Google states that the SDK may automatically collect or share IP address (which can estimate general location), App and ad interactions such as launches, taps, impressions and video views, diagnostic information such as crash logs, launch time and battery use, and identifiers such as the Android advertising ID and app set ID.
+Google may process this information to provide, measure, and—where permitted—personalize advertising, perform analytics, prevent fraud, and maintain security. Google states that SDK data is encrypted in transit using TLS. The controller does not provide transaction amounts, budgets, notes, or receipt photos to AdMob as advertising-targeting data.
+Where applicable, UMP requests consent choices. When required, users can review or change them through Privacy choices in Settings. See the Google Privacy Policy, how Google uses information from partner apps, and Mobile Ads SDK data-disclosure guidance.
+4. In-app purchases
+Google Play or the Apple App Store processes payments and restoration. Sobrita does not directly receive card numbers or bank details. To deliver or restore an item, the App may receive a product ID, purchase status, purchase identifier, or verification information from the store.
+5. Permissions
+Camera and photos: only when the user takes or selects a receipt photo.
+Notifications: if quick entry is enabled; it can be disabled in device settings.
+Boot completed: to restore the quick-entry notification left enabled.
+Internet: for ads, consent messages, and store purchases.
+6. Third parties, sale, and international processing
+The controller does not sell users' financial-record contents or receipt photos. Google may process information for AdMob, UMP, Google Play, and Android backup. Apple may process information for App Store and device backup where applicable. They may process information outside the user's country; locations and safeguards are governed by their policies. Information may also be disclosed as required by law or to protect rights and safety.
+7. Retention and deletion
+Local data remains until the user deletes records, clears App data, or uninstalls the App. Operating-system backups may remain longer or be restored after reinstallation under the provider's policy.
+Because core budget records are not stored on the controller's server, the controller cannot remotely access or delete them. Users can delete records in the App, clear App data in operating-system settings, or uninstall. Backups must be managed in the relevant Google or Apple account. Advertising and purchase retention is governed by each provider.
+8. Security
+Records and photos are kept in operating-system-protected App storage. Communications with third parties use the protections offered by those services. Reasonable safeguards are used, but absolute security cannot be guaranteed.
+9. User rights
+Depending on applicable law, users may request access, correction, cancellation or deletion, object to processing, or withdraw consent. Users in Mexico may exercise ARCO rights. Email jacoboh7307@gmail.com with your name and reply contact, the requested action, and information reasonably needed to verify identity. Device-only data must be managed using section 7. Requests about data independently processed by Google or Apple should be sent to that provider.
+10. Children's privacy
+Sobrita is not designed for children. A parent or guardian who believes a child's information was sent to the controller outside the App may contact jacoboh7307@gmail.com.
+11. Changes and contact
+This Policy may be updated when features, third parties, or legal requirements change. Material changes will be communicated in the App, store listing, or this page, and the update date will be revised. Contact: jacoboh7307@gmail.com
+

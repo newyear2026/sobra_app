@@ -1,0 +1,442 @@
+Compiled from "AndroidHandleGatewayInitializationResponse.kt"
+public final class com.unity3d.ads.core.domain.AndroidHandleGatewayInitializationResponse implements com.unity3d.ads.core.domain.HandleGatewayInitializationResponse {
+  private final com.unity3d.ads.core.data.manager.TransactionEventManager transactionEventManager;
+
+  private final com.unity3d.ads.core.domain.events.AdRevenueObserver adRevenueObserver;
+
+  private final com.unity3d.ads.core.domain.events.MaxAdRevenueObserver maxAdRevenueObserver;
+
+  private final com.unity3d.ads.core.domain.events.LifecycleEventObserver lifecycleEventObserver;
+
+  private final com.unity3d.ads.core.domain.TriggerInitializationCompletedRequest triggerInitializationCompletedRequest;
+
+  private final com.unity3d.ads.core.data.repository.SessionRepository sessionRepository;
+
+  private final kotlinx.coroutines.CoroutineScope sdkScope;
+
+  private final com.unity3d.ads.core.domain.HandleDebugSettings handleDebugSettings;
+
+  private final com.unity3d.ads.core.domain.GetSafeguardedInitializationPolicy getSafeguardedInitializationPolicy;
+
+  private final gatewayprotocol.v1.NativeConfigurationOuterClass$NativeConfiguration defaultNativeConfiguration;
+
+  private final com.unity3d.ads.core.domain.adquality.InitializeAdQuality initializeAdQuality;
+
+  private final com.unity3d.ads.core.domain.DeliverModuleConfigs deliverModuleConfigs;
+
+  public com.unity3d.ads.core.domain.AndroidHandleGatewayInitializationResponse(com.unity3d.ads.core.data.manager.TransactionEventManager, com.unity3d.ads.core.domain.events.AdRevenueObserver, com.unity3d.ads.core.domain.events.MaxAdRevenueObserver, com.unity3d.ads.core.domain.events.LifecycleEventObserver, com.unity3d.ads.core.domain.TriggerInitializationCompletedRequest, com.unity3d.ads.core.data.repository.SessionRepository, kotlinx.coroutines.CoroutineScope, com.unity3d.ads.core.domain.HandleDebugSettings, com.unity3d.ads.core.domain.GetSafeguardedInitializationPolicy, gatewayprotocol.v1.NativeConfigurationOuterClass$NativeConfiguration, com.unity3d.ads.core.domain.adquality.InitializeAdQuality, com.unity3d.ads.core.domain.DeliverModuleConfigs);
+    Code:
+       0: aload_1
+       1: ldc           #11                 // String transactionEventManager
+       3: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_2
+       7: ldc           #19                 // String adRevenueObserver
+       9: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload_3
+      13: ldc           #21                 // String maxAdRevenueObserver
+      15: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      18: aload         4
+      20: ldc           #23                 // String lifecycleEventObserver
+      22: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      25: aload         5
+      27: ldc           #25                 // String triggerInitializationCompletedRequest
+      29: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      32: aload         6
+      34: ldc           #27                 // String sessionRepository
+      36: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      39: aload         7
+      41: ldc           #29                 // String sdkScope
+      43: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      46: aload         8
+      48: ldc           #31                 // String handleDebugSettings
+      50: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      53: aload         9
+      55: ldc           #33                 // String getSafeguardedInitializationPolicy
+      57: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      60: aload         10
+      62: ldc           #35                 // String defaultNativeConfiguration
+      64: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      67: aload         11
+      69: ldc           #37                 // String initializeAdQuality
+      71: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      74: aload         12
+      76: ldc           #39                 // String deliverModuleConfigs
+      78: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      81: aload_0
+      82: invokespecial #42                 // Method java/lang/Object."<init>":()V
+      85: aload_0
+      86: aload_1
+      87: putfield      #45                 // Field transactionEventManager:Lcom/unity3d/ads/core/data/manager/TransactionEventManager;
+      90: aload_0
+      91: aload_2
+      92: putfield      #48                 // Field adRevenueObserver:Lcom/unity3d/ads/core/domain/events/AdRevenueObserver;
+      95: aload_0
+      96: aload_3
+      97: putfield      #51                 // Field maxAdRevenueObserver:Lcom/unity3d/ads/core/domain/events/MaxAdRevenueObserver;
+     100: aload_0
+     101: aload         4
+     103: putfield      #54                 // Field lifecycleEventObserver:Lcom/unity3d/ads/core/domain/events/LifecycleEventObserver;
+     106: aload_0
+     107: aload         5
+     109: putfield      #57                 // Field triggerInitializationCompletedRequest:Lcom/unity3d/ads/core/domain/TriggerInitializationCompletedRequest;
+     112: aload_0
+     113: aload         6
+     115: putfield      #60                 // Field sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+     118: aload_0
+     119: aload         7
+     121: putfield      #63                 // Field sdkScope:Lkotlinx/coroutines/CoroutineScope;
+     124: aload_0
+     125: aload         8
+     127: putfield      #66                 // Field handleDebugSettings:Lcom/unity3d/ads/core/domain/HandleDebugSettings;
+     130: aload_0
+     131: aload         9
+     133: putfield      #69                 // Field getSafeguardedInitializationPolicy:Lcom/unity3d/ads/core/domain/GetSafeguardedInitializationPolicy;
+     136: aload_0
+     137: aload         10
+     139: putfield      #72                 // Field defaultNativeConfiguration:Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     142: aload_0
+     143: aload         11
+     145: putfield      #75                 // Field initializeAdQuality:Lcom/unity3d/ads/core/domain/adquality/InitializeAdQuality;
+     148: aload_0
+     149: aload         12
+     151: putfield      #78                 // Field deliverModuleConfigs:Lcom/unity3d/ads/core/domain/DeliverModuleConfigs;
+     154: return
+
+  public java.lang.Object invoke(gatewayprotocol.v1.UniversalResponseOuterClass$UniversalResponse, kotlin.coroutines.Continuation<? super kotlin.Unit>);
+    Code:
+       0: aload_1
+       1: invokevirtual #90                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.hasPayload:()Z
+       4: ifeq          163
+       7: aload_1
+       8: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+      11: invokevirtual #99                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.hasInitializationResponse:()Z
+      14: ifeq          163
+      17: aload_1
+      18: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+      21: invokevirtual #103                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.getInitializationResponse:()Lgatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse;
+      24: invokevirtual #108                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.hasError:()Z
+      27: ifeq          163
+      30: new           #110                // class com/unity3d/ads/core/data/model/exception/GatewayException
+      33: dup
+      34: aload_1
+      35: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+      38: invokevirtual #103                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.getInitializationResponse:()Lgatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse;
+      41: invokevirtual #114                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+      44: invokevirtual #120                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorCode:()Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;
+      47: dup
+      48: ldc           #122                // String getErrorCode(...)
+      50: invokestatic  #125                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      53: aload_0
+      54: getfield      #60                 // Field sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+      57: invokeinterface #131,  1          // InterfaceMethod com/unity3d/ads/core/data/repository/SessionRepository.getGameId:()Ljava/lang/String;
+      62: invokestatic  #137                // Method com/unity3d/ads/UnityAdsErrorKt.getInitErrorMsg:(Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;Ljava/lang/String;)Ljava/lang/String;
+      65: dup
+      66: ifnonnull     83
+      69: pop
+      70: aload_1
+      71: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+      74: invokevirtual #103                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.getInitializationResponse:()Lgatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse;
+      77: invokevirtual #114                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+      80: invokevirtual #140                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorText:()Ljava/lang/String;
+      83: astore_3
+      84: aload_3
+      85: invokestatic  #144                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+      88: aload_3
+      89: new           #146                // class java/lang/IllegalStateException
+      92: dup
+      93: aload_1
+      94: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+      97: invokevirtual #103                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.getInitializationResponse:()Lgatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse;
+     100: invokevirtual #114                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     103: invokevirtual #140                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorText:()Ljava/lang/String;
+     106: invokespecial #149                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     109: checkcast     #151                // class java/lang/Throwable
+     112: ldc           #153                // String gateway_initialization
+     114: aload_1
+     115: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+     118: invokevirtual #103                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.getInitializationResponse:()Lgatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse;
+     121: invokevirtual #114                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     124: invokevirtual #140                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorText:()Ljava/lang/String;
+     127: aload_1
+     128: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+     131: invokevirtual #103                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.getInitializationResponse:()Lgatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse;
+     134: invokevirtual #114                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     137: invokevirtual #120                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorCode:()Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;
+     140: aload_1
+     141: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+     144: invokevirtual #103                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.getInitializationResponse:()Lgatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse;
+     147: invokevirtual #114                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     150: dup
+     151: ldc           #155                // String getError(...)
+     153: invokestatic  #125                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     156: invokestatic  #161                // Method com/unity3d/ads/core/extensions/ErrorExtensionsKt.getErrorTokenOrNull:(Lgatewayprotocol/v1/ErrorOuterClass$Error;)Lcom/google/protobuf/ByteString;
+     159: invokespecial #164                // Method com/unity3d/ads/core/data/model/exception/GatewayException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;Ljava/lang/String;Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;Lcom/google/protobuf/ByteString;)V
+     162: athrow
+     163: aload_1
+     164: invokevirtual #165                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.hasError:()Z
+     167: ifeq          267
+     170: new           #167                // class com/unity3d/ads/core/data/model/exception/InitializationException
+     173: dup
+     174: aload_1
+     175: invokevirtual #168                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     178: invokevirtual #120                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorCode:()Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;
+     181: dup
+     182: ldc           #122                // String getErrorCode(...)
+     184: invokestatic  #125                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     187: aload_0
+     188: getfield      #60                 // Field sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+     191: invokeinterface #131,  1          // InterfaceMethod com/unity3d/ads/core/data/repository/SessionRepository.getGameId:()Ljava/lang/String;
+     196: invokestatic  #137                // Method com/unity3d/ads/UnityAdsErrorKt.getInitErrorMsg:(Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;Ljava/lang/String;)Ljava/lang/String;
+     199: dup
+     200: ifnonnull     211
+     203: pop
+     204: aload_1
+     205: invokevirtual #168                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     208: invokevirtual #140                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorText:()Ljava/lang/String;
+     211: astore_3
+     212: aload_3
+     213: invokestatic  #144                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+     216: aload_3
+     217: new           #146                // class java/lang/IllegalStateException
+     220: dup
+     221: aload_1
+     222: invokevirtual #168                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     225: invokevirtual #140                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorText:()Ljava/lang/String;
+     228: invokespecial #149                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     231: checkcast     #151                // class java/lang/Throwable
+     234: ldc           #153                // String gateway_initialization
+     236: aload_1
+     237: invokevirtual #168                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     240: invokevirtual #140                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorText:()Ljava/lang/String;
+     243: aload_1
+     244: invokevirtual #168                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     247: invokevirtual #120                // Method gatewayprotocol/v1/ErrorOuterClass$Error.getErrorCode:()Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;
+     250: aload_1
+     251: invokevirtual #168                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getError:()Lgatewayprotocol/v1/ErrorOuterClass$Error;
+     254: dup
+     255: ldc           #155                // String getError(...)
+     257: invokestatic  #125                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     260: invokestatic  #161                // Method com/unity3d/ads/core/extensions/ErrorExtensionsKt.getErrorTokenOrNull:(Lgatewayprotocol/v1/ErrorOuterClass$Error;)Lcom/google/protobuf/ByteString;
+     263: invokespecial #169                // Method com/unity3d/ads/core/data/model/exception/InitializationException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;Ljava/lang/String;Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;Lcom/google/protobuf/ByteString;)V
+     266: athrow
+     267: aload_1
+     268: invokevirtual #90                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.hasPayload:()Z
+     271: ifeq          284
+     274: aload_1
+     275: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+     278: invokevirtual #99                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.hasInitializationResponse:()Z
+     281: ifne          306
+     284: new           #167                // class com/unity3d/ads/core/data/model/exception/InitializationException
+     287: dup
+     288: ldc           #171                // String Unity Ads SDK initialization failed: Internal protocol error occurred.Try again later.
+     290: aconst_null
+     291: ldc           #173                // String gateway
+     293: ldc           #175                // String No payload
+     295: getstatic     #181                // Field gatewayprotocol/v1/ErrorOuterClass$PublicErrorCode.PUBLIC_ERROR_CODE_INIT_PROTO:Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;
+     298: aconst_null
+     299: bipush        34
+     301: aconst_null
+     302: invokespecial #184                // Method com/unity3d/ads/core/data/model/exception/InitializationException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;Ljava/lang/String;Lgatewayprotocol/v1/ErrorOuterClass$PublicErrorCode;Lcom/google/protobuf/ByteString;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+     305: athrow
+     306: aload_1
+     307: invokevirtual #94                 // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse.getPayload:()Lgatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload;
+     310: invokevirtual #103                // Method gatewayprotocol/v1/UniversalResponseOuterClass$UniversalResponse$Payload.getInitializationResponse:()Lgatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse;
+     313: astore_3
+     314: aload_0
+     315: getfield      #60                 // Field sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+     318: aload_3
+     319: invokevirtual #188                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getNativeConfiguration:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     322: dup
+     323: ldc           #190                // String getNativeConfiguration(...)
+     325: invokestatic  #125                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     328: astore        4
+     330: iconst_0
+     331: istore        5
+     333: getstatic     #196                // Field gatewayprotocol/v1/NativeConfigurationKt$Dsl.Companion:Lgatewayprotocol/v1/NativeConfigurationKt$Dsl$Companion;
+     336: aload         4
+     338: invokevirtual #202                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.toBuilder:()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+     341: dup
+     342: ldc           #204                // String toBuilder(...)
+     344: invokestatic  #125                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     347: checkcast     #206                // class gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration$Builder
+     350: invokevirtual #212                // Method gatewayprotocol/v1/NativeConfigurationKt$Dsl$Companion._create:(Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration$Builder;)Lgatewayprotocol/v1/NativeConfigurationKt$Dsl;
+     353: astore        6
+     355: aload         6
+     357: astore        7
+     359: iconst_0
+     360: istore        8
+     362: aload         7
+     364: astore        9
+     366: astore        11
+     368: iconst_0
+     369: istore        10
+     371: aload         9
+     373: aload_0
+     374: getfield      #69                 // Field getSafeguardedInitializationPolicy:Lcom/unity3d/ads/core/domain/GetSafeguardedInitializationPolicy;
+     377: aload         9
+     379: invokevirtual #216                // Method gatewayprotocol/v1/NativeConfigurationKt$Dsl.getInitPolicy:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$RequestPolicy;
+     382: invokeinterface #221,  2          // InterfaceMethod com/unity3d/ads/core/domain/GetSafeguardedInitializationPolicy.invoke:(Lgatewayprotocol/v1/NativeConfigurationOuterClass$RequestPolicy;)Lgatewayprotocol/v1/NativeConfigurationOuterClass$RequestPolicy;
+     387: invokevirtual #225                // Method gatewayprotocol/v1/NativeConfigurationKt$Dsl.setInitPolicy:(Lgatewayprotocol/v1/NativeConfigurationOuterClass$RequestPolicy;)V
+     390: aload         9
+     392: aload         9
+     394: invokevirtual #229                // Method gatewayprotocol/v1/NativeConfigurationKt$Dsl.getMaxExtrasSizeKb:()I
+     397: ifne          410
+     400: aload_0
+     401: getfield      #72                 // Field defaultNativeConfiguration:Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     404: invokevirtual #230                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.getMaxExtrasSizeKb:()I
+     407: goto          415
+     410: aload         9
+     412: invokevirtual #229                // Method gatewayprotocol/v1/NativeConfigurationKt$Dsl.getMaxExtrasSizeKb:()I
+     415: invokevirtual #234                // Method gatewayprotocol/v1/NativeConfigurationKt$Dsl.setMaxExtrasSizeKb:(I)V
+     418: nop
+     419: aload         11
+     421: nop
+     422: aload         6
+     424: invokevirtual #237                // Method gatewayprotocol/v1/NativeConfigurationKt$Dsl._build:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     427: invokeinterface #241,  2          // InterfaceMethod com/unity3d/ads/core/data/repository/SessionRepository.setNativeConfiguration:(Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;)V
+     432: aload_3
+     433: invokevirtual #244                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.hasUniversalRequestUrl:()Z
+     436: ifeq          490
+     439: aload_3
+     440: invokevirtual #247                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getUniversalRequestUrl:()Ljava/lang/String;
+     443: checkcast     #249                // class java/lang/CharSequence
+     446: astore        4
+     448: aload         4
+     450: ifnull        463
+     453: aload         4
+     455: invokeinterface #252,  1          // InterfaceMethod java/lang/CharSequence.length:()I
+     460: ifne          467
+     463: iconst_1
+     464: goto          468
+     467: iconst_0
+     468: ifne          490
+     471: aload_0
+     472: getfield      #60                 // Field sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+     475: aload_3
+     476: invokevirtual #247                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getUniversalRequestUrl:()Ljava/lang/String;
+     479: dup
+     480: ldc           #254                // String getUniversalRequestUrl(...)
+     482: invokestatic  #125                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     485: invokeinterface #257,  2          // InterfaceMethod com/unity3d/ads/core/data/repository/SessionRepository.setGatewayUrl:(Ljava/lang/String;)V
+     490: aload_3
+     491: invokevirtual #261                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getRequestUrlOverridesList:()Ljava/util/List;
+     494: dup
+     495: ifnull        517
+     498: astore        6
+     500: iconst_0
+     501: istore        7
+     503: aload_0
+     504: getfield      #60                 // Field sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+     507: aload         6
+     509: invokeinterface #265,  2          // InterfaceMethod com/unity3d/ads/core/data/repository/SessionRepository.setRequestUrlOverrides:(Ljava/util/List;)V
+     514: goto          519
+     517: pop
+     518: nop
+     519: aload_3
+     520: invokevirtual #268                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getTriggerInitializationCompletedRequest:()Z
+     523: ifeq          550
+     526: aload_0
+     527: getfield      #63                 // Field sdkScope:Lkotlinx/coroutines/CoroutineScope;
+     530: aconst_null
+     531: aconst_null
+     532: new           #270                // class com/unity3d/ads/core/domain/AndroidHandleGatewayInitializationResponse$invoke$4
+     535: dup
+     536: aload_0
+     537: aconst_null
+     538: invokespecial #273                // Method com/unity3d/ads/core/domain/AndroidHandleGatewayInitializationResponse$invoke$4."<init>":(Lcom/unity3d/ads/core/domain/AndroidHandleGatewayInitializationResponse;Lkotlin/coroutines/Continuation;)V
+     541: checkcast     #275                // class kotlin/jvm/functions/Function2
+     544: iconst_3
+     545: aconst_null
+     546: invokestatic  #281                // Method kotlinx/coroutines/BuildersKt.launch$default:(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+     549: pop
+     550: aload_3
+     551: invokevirtual #188                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getNativeConfiguration:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     554: invokevirtual #284                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.getEnableIapEvent:()Z
+     557: ifeq          567
+     560: aload_0
+     561: getfield      #45                 // Field transactionEventManager:Lcom/unity3d/ads/core/data/manager/TransactionEventManager;
+     564: invokevirtual #288                // Method com/unity3d/ads/core/data/manager/TransactionEventManager.invoke:()V
+     567: aload_3
+     568: invokevirtual #188                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getNativeConfiguration:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     571: invokevirtual #292                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.getFeatureFlags:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$FeatureFlags;
+     574: invokevirtual #297                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$FeatureFlags.getCollectIlrData:()Z
+     577: ifeq          587
+     580: aload_0
+     581: getfield      #48                 // Field adRevenueObserver:Lcom/unity3d/ads/core/domain/events/AdRevenueObserver;
+     584: invokevirtual #300                // Method com/unity3d/ads/core/domain/events/AdRevenueObserver.invoke:()V
+     587: aload_0
+     588: getfield      #51                 // Field maxAdRevenueObserver:Lcom/unity3d/ads/core/domain/events/MaxAdRevenueObserver;
+     591: invokevirtual #303                // Method com/unity3d/ads/core/domain/events/MaxAdRevenueObserver.invoke:()V
+     594: aload_3
+     595: invokevirtual #188                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getNativeConfiguration:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     598: invokevirtual #292                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.getFeatureFlags:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$FeatureFlags;
+     601: invokevirtual #306                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$FeatureFlags.getCollectLifecycleEvents:()Z
+     604: ifeq          614
+     607: aload_0
+     608: getfield      #54                 // Field lifecycleEventObserver:Lcom/unity3d/ads/core/domain/events/LifecycleEventObserver;
+     611: invokevirtual #309                // Method com/unity3d/ads/core/domain/events/LifecycleEventObserver.invoke:()V
+     614: aload_3
+     615: invokevirtual #188                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getNativeConfiguration:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     618: invokevirtual #312                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.hasDebugSettings:()Z
+     621: ifeq          645
+     624: aload_0
+     625: getfield      #66                 // Field handleDebugSettings:Lcom/unity3d/ads/core/domain/HandleDebugSettings;
+     628: aload_3
+     629: invokevirtual #188                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getNativeConfiguration:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     632: invokevirtual #316                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.getDebugSettings:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$DebugSettings;
+     635: dup
+     636: ldc_w         #318                // String getDebugSettings(...)
+     639: invokestatic  #125                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     642: invokevirtual #323                // Method com/unity3d/ads/core/domain/HandleDebugSettings.invoke:(Lgatewayprotocol/v1/NativeConfigurationOuterClass$DebugSettings;)V
+     645: aload_3
+     646: invokevirtual #188                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getNativeConfiguration:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     649: invokevirtual #326                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.getLevelPlayAppKey:()Ljava/lang/String;
+     652: astore        4
+     654: aload_3
+     655: invokevirtual #188                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getNativeConfiguration:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     658: invokevirtual #329                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.hasLevelPlayAppKey:()Z
+     661: ifeq          711
+     664: aload         4
+     666: invokestatic  #144                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+     669: aload         4
+     671: checkcast     #249                // class java/lang/CharSequence
+     674: invokestatic  #335                // Method kotlin/text/StringsKt.isBlank:(Ljava/lang/CharSequence;)Z
+     677: ifne          684
+     680: iconst_1
+     681: goto          685
+     684: iconst_0
+     685: ifeq          711
+     688: aload_0
+     689: getfield      #75                 // Field initializeAdQuality:Lcom/unity3d/ads/core/domain/adquality/InitializeAdQuality;
+     692: aload         4
+     694: aload_0
+     695: getfield      #60                 // Field sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+     698: invokeinterface #339,  1          // InterfaceMethod com/unity3d/ads/core/data/repository/SessionRepository.getSessionToken:()Lcom/google/protobuf/ByteString;
+     703: invokeinterface #344,  3          // InterfaceMethod com/unity3d/ads/core/domain/adquality/InitializeAdQuality.invoke:(Ljava/lang/String;Lcom/google/protobuf/ByteString;)V
+     708: goto          742
+     711: aload_3
+     712: invokevirtual #188                // Method gatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse.getNativeConfiguration:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration;
+     715: invokevirtual #292                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$NativeConfiguration.getFeatureFlags:()Lgatewayprotocol/v1/NativeConfigurationOuterClass$FeatureFlags;
+     718: invokevirtual #347                // Method gatewayprotocol/v1/NativeConfigurationOuterClass$FeatureFlags.getShouldInitAdqWithGameId:()Z
+     721: ifeq          742
+     724: aload_0
+     725: getfield      #75                 // Field initializeAdQuality:Lcom/unity3d/ads/core/domain/adquality/InitializeAdQuality;
+     728: aload_0
+     729: getfield      #60                 // Field sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+     732: invokeinterface #339,  1          // InterfaceMethod com/unity3d/ads/core/data/repository/SessionRepository.getSessionToken:()Lcom/google/protobuf/ByteString;
+     737: invokeinterface #351,  2          // InterfaceMethod com/unity3d/ads/core/domain/adquality/InitializeAdQuality.invokeWithGameId:(Lcom/google/protobuf/ByteString;)V
+     742: aload_0
+     743: getfield      #78                 // Field deliverModuleConfigs:Lcom/unity3d/ads/core/domain/DeliverModuleConfigs;
+     746: aload_3
+     747: invokestatic  #144                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+     750: aload_3
+     751: invokeinterface #356,  2          // InterfaceMethod com/unity3d/ads/core/domain/DeliverModuleConfigs.invoke:(Lgatewayprotocol/v1/InitializationResponseOuterClass$InitializationResponse;)V
+     756: getstatic     #362                // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+     759: areturn
+
+  public static final com.unity3d.ads.core.domain.TriggerInitializationCompletedRequest access$getTriggerInitializationCompletedRequest$p(com.unity3d.ads.core.domain.AndroidHandleGatewayInitializationResponse);
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field triggerInitializationCompletedRequest:Lcom/unity3d/ads/core/domain/TriggerInitializationCompletedRequest;
+       4: areturn
+}

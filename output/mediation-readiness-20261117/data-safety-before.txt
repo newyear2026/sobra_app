@@ -1,0 +1,206 @@
+- progressbar
+- generic: Google Play Console 로드 중
+- banner:
+  - link "Google Play Console 로고":
+    - /url: /console/u/1/developers/8167178996186484652/home
+    - button "Google Play Console 로고"
+  - button "알림 알림 센터 열기":
+    - img: notifications
+    - generic: 알림
+  - button "개발자 계정 전환":
+    - img: more_vert
+  - 'button "Google 계정: 오재욱 (asdf8071@gmail.com)"':
+- navigation:
+  - list:
+    - listitem "홈":
+      - button "홈":
+        - img: home
+    - listitem "계정 관리":
+      - button "계정 관리":
+        - img: badge
+    - listitem "Sobrita - Gastos y amiguitos":
+      - button "Sobrita - Gastos y amiguitos":
+        - img: play_prism
+    - listitem "대시보드":
+      - button "대시보드":
+        - img: dashboard
+    - listitem "통계":
+      - button "통계":
+        - img: bar_chart
+    - listitem "게시 개요":
+      - button "게시 개요":
+        - img: overview
+    - listitem "Google Play로 보호됨":
+      - button "Google Play로 보호됨":
+        - img: shield
+    - listitem "테스트 및 출시":
+      - button "테스트 및 출시":
+        - img: rocket_launch
+    - listitem "모니터링 및 개선":
+      - button "모니터링 및 개선":
+        - img: vital_signs
+    - listitem "사용자 늘리기":
+      - button "사용자 늘리기":
+        - img: finance_mode
+    - listitem "Play를 통한 수익 창출":
+      - button "Play를 통한 수익 창출":
+        - img: sell
+- link "앱 콘텐츠 페이지로 돌아가기":
+  - /url: /console/u/1/developers/8167178996186484652/app/4972093298137756985/app-content/overview
+  - img: keyboard_backspace
+  - generic: 앱 콘텐츠
+- heading "데이터 보안" [level=1]
+- button "CSV 파일로 내보내기":
+  - generic: CSV 파일로 내보내기
+- button "CSV에서 가져오기":
+  - generic: CSV에서 가져오기
+- text: 앱 데이터 수집 및 공유 방식에 관한 사용자의 이해 증진
+- button "데이터 보안에 관한 세부정보 더보기": 더보기
+- tablist:
+  - tab "1/5단계, 개요" [disabled]:
+    - img: check
+    - generic: 개요
+  - tab "2/5단계, 데이터 수집 및 보안" [disabled]:
+    - img: check
+    - generic: 데이터 수집 및 보안
+  - tab "3/5단계, 데이터 유형" [disabled]:
+    - img: check
+    - generic: 데이터 유형
+  - tab "4/5단계, 데이터 취급 및 처리" [disabled]:
+    - img: check
+    - generic: 데이터 취급 및 처리
+  - tab "5/5단계, 미리보기" [selected]:
+    - generic: "5"
+    - generic: 미리보기
+- tabpanel:
+  - heading "스토어 등록정보 미리보기" [level=2]
+  - button "모두 접기" [active]:
+    - generic: 모두 접기
+  - generic: 알려주신 내용을 바탕으로 Google Play에서 다음 정보가 사용자에게 표시됩니다.
+  - heading "공유되는 데이터" [level=3]
+  - generic: 다른 회사나 조직과 공유될 수 있는 데이터
+  - img: location_on
+  - strong: 위치
+  - generic: 대략적인 위치
+  - img: brightness_1
+  - button "세부정보 숨기기" [expanded]:
+    - generic: 세부정보 숨기기
+    - img: expand_less
+  - heading "공유되는 데이터 및 공유 목적" [level=4]
+  - strong: 대략적인 위치
+  - paragraph: 애널리틱스, 사기 예방, 보안, 규정 준수, 광고 또는 마케팅
+  - img: performance_max
+  - strong: 앱 정보 및 성능
+  - generic: 진단
+  - img: brightness_1
+  - button "세부정보 숨기기" [expanded]:
+    - generic: 세부정보 숨기기
+    - img: expand_less
+  - heading "공유되는 데이터 및 공유 목적" [level=4]
+  - strong: 진단
+  - paragraph: 애널리틱스, 사기 예방, 보안, 규정 준수, 광고 또는 마케팅
+  - img: touch_app
+  - strong: 앱 활동
+  - generic: 앱 상호작용
+  - img: brightness_1
+  - button "세부정보 숨기기" [expanded]:
+    - generic: 세부정보 숨기기
+    - img: expand_less
+  - heading "공유되는 데이터 및 공유 목적" [level=4]
+  - strong: 앱 상호작용
+  - paragraph: 애널리틱스, 사기 예방, 보안, 규정 준수, 광고 또는 마케팅
+  - img: perm_device_information
+  - strong: 기기 또는 기타 ID
+  - generic: 기기 또는 기타 ID
+  - img: brightness_1
+  - button "세부정보 숨기기" [expanded]:
+    - generic: 세부정보 숨기기
+    - img: expand_less
+  - heading "공유되는 데이터 및 공유 목적" [level=4]
+  - strong: 기기 또는 기타 ID
+  - paragraph: 애널리틱스, 사기 예방, 보안, 규정 준수, 광고 또는 마케팅
+  - heading "수집되는 데이터" [level=3]
+  - generic: 이 앱에서 수집할 수 있는 데이터
+  - img: credit_card
+  - strong: 금융 정보
+  - generic: 구매 내역
+  - img: brightness_1
+  - button "세부정보 숨기기" [expanded]:
+    - generic: 세부정보 숨기기
+    - img: expand_less
+  - heading "수집되는 데이터 및 수집 목적" [level=4]
+  - strong: 구매 내역
+  - img: brightness_1
+  - strong: 옵션
+  - paragraph: 앱 기능
+  - img: location_on
+  - strong: 위치
+  - generic: 대략적인 위치
+  - img: brightness_1
+  - button "세부정보 숨기기" [expanded]:
+    - generic: 세부정보 숨기기
+    - img: expand_less
+  - heading "수집되는 데이터 및 수집 목적" [level=4]
+  - strong: 대략적인 위치
+  - paragraph: 애널리틱스, 사기 예방, 보안, 규정 준수, 광고 또는 마케팅
+  - img: performance_max
+  - strong: 앱 정보 및 성능
+  - generic: 진단
+  - img: brightness_1
+  - button "세부정보 숨기기" [expanded]:
+    - generic: 세부정보 숨기기
+    - img: expand_less
+  - heading "수집되는 데이터 및 수집 목적" [level=4]
+  - strong: 진단
+  - paragraph: 애널리틱스, 사기 예방, 보안, 규정 준수, 광고 또는 마케팅
+  - img: touch_app
+  - strong: 앱 활동
+  - generic: 앱 상호작용
+  - img: brightness_1
+  - button "세부정보 숨기기" [expanded]:
+    - generic: 세부정보 숨기기
+    - img: expand_less
+  - heading "수집되는 데이터 및 수집 목적" [level=4]
+  - strong: 앱 상호작용
+  - paragraph: 애널리틱스, 사기 예방, 보안, 규정 준수, 광고 또는 마케팅
+  - img: perm_device_information
+  - strong: 기기 또는 기타 ID
+  - generic: 기기 또는 기타 ID
+  - img: brightness_1
+  - button "세부정보 숨기기" [expanded]:
+    - generic: 세부정보 숨기기
+    - img: expand_less
+  - heading "수집되는 데이터 및 수집 목적" [level=4]
+  - strong: 기기 또는 기타 ID
+  - paragraph: 애널리틱스, 사기 예방, 보안, 규정 준수, 광고 또는 마케팅
+  - heading "보안 권장사항" [level=3]
+  - heading "전송 중 데이터 암호화됨" [level=4]:
+    - img: lock
+    - strong: 전송 중 데이터 암호화됨
+  - paragraph: 데이터가 보안 연결을 통해 전송됩니다
+  - heading "개인정보처리방침" [level=3]
+  - paragraph: https://docs.google.com/document/d/e/2PACX-1vSecp4tYl5uwHTjbniW9nx_el_RmuX1tOoBcGps4m2jpmGOm1OpHQtrnsClYzgc7sshYyW1oSY39zXb/pub
+- generic: 5/5단계, 미리보기
+- button "삭제" [disabled]:
+  - generic: 삭제
+- button "뒤로":
+  - generic: 뒤로
+- button "임시보관함에 저장" [disabled]:
+  - generic: 임시보관함에 저장
+- button "저장" [disabled]:
+  - generic: 저장
+- link "제품 업데이트":
+  - /url: https://play.google.com/console/about/whats-new/
+- link "상태 대시보드":
+  - /url: https://status.play.google.com/
+- link "Google Play 측정항목":
+  - /url: /console/metrics
+- link "도움말":
+  - /url: /console/u/1/developers/8167178996186484652/help-and-support?app=4972093298137756985
+- generic: © 2026 Google
+- link "개인 정보 보호":
+  - /url: https://www.google.com/policies/privacy/
+- link "개발자 배포 계약":
+  - /url: https://play.google.com/about/developer-distribution-agreement.html
+- link "서비스 약관":
+  - /url: https://play.google.com/about/console/terms-of-service/
