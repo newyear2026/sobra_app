@@ -3195,7 +3195,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get goalProgressExplanation =>
-      'يُحتسب مبلغ البداية والدخل الذي سجّلته كمدخرات بعد إنشاء الهدف والمبالغ التي أكّدتها عند إقفال الدورات. لا تُحوّل أي أموال.';
+      'يُحتسب مبلغ البداية والمدخرات المسجّلة منذ إنشاء الهدف والمبالغ التي أكّدتها عند إقفال الدورات. لا تُحوّل أي أموال.';
 
   @override
   String get goalBrowserTitle => 'التحقق من المنتج';
@@ -3762,6 +3762,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeSavedHint => 'دخل ادّخرته';
 
   @override
+  String get homeSavedBothSources => 'ما ادّخرته في هذه الدورة';
+
+  @override
   String homeProjectionPending(String date) {
     return 'يظهر تقدير نهاية الدورة ابتداءً من $date';
   }
@@ -3847,6 +3850,65 @@ class AppLocalizationsAr extends AppLocalizations {
   String goalStartingSuggest(String amount) {
     return 'أضِف ما ادّخرته بالفعل هذه الدورة ($amount)';
   }
+
+  @override
+  String get savingsAmount => 'مبلغ الادخار';
+
+  @override
+  String get savingsSource => 'ما مصدر هذا المبلغ؟';
+
+  @override
+  String get savingsNew => 'دخل جديد';
+
+  @override
+  String get savingsNewHint => 'مال لم تسجّله بعد.';
+
+  @override
+  String get savingsBudget => 'الميزانية المتبقية';
+
+  @override
+  String get savingsBudgetHint => 'مال محسوب في ميزانيتك بالفعل.';
+
+  @override
+  String get savingsBudgetTransfer => 'ادخار من الميزانية';
+
+  @override
+  String get savingsAboveBudget => 'لا يمكنك ادخار أكثر مما تبقى في الميزانية.';
+
+  @override
+  String get savingsOutsideCycle =>
+      'اختر تاريخًا ضمن الدورة الحالية للادخار من الميزانية.';
+
+  @override
+  String get savingsGoalChanged => 'تغيّر الهدف. افتحه مجددًا من شاشة هدفي.';
+
+  @override
+  String savingsBeforeGoal(String date) {
+    return 'هذا التاريخ يسبق إنشاء الهدف ($date). لن يُحتسب المبلغ ضمن الهدف.';
+  }
+
+  @override
+  String get savingsGeneral => 'تسجيل كادخار عام فقط';
+
+  @override
+  String get savingsChangeDate => 'تغيير التاريخ';
+
+  @override
+  String savingsSubmit(String amount, String goal) {
+    return 'ادخار $amount لهدف $goal';
+  }
+
+  @override
+  String get savingsBudgetSame => 'لن تتغيّر ميزانيتك.';
+
+  @override
+  String savingsBudgetDeduct(String amount) {
+    return 'ستنخفض الميزانية المتبقية بمقدار $amount.';
+  }
+
+  @override
+  String get savingsOtherCycle =>
+      'هذا السجل يخص دورة أخرى. لن تتغيّر مدخرات الدورة الحالية.';
 }
 
 /// The translations for Arabic, as used in the United Arab Emirates (`ar_AE`).

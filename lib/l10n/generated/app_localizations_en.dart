@@ -3026,7 +3026,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalProgressExplanation =>
-      'Your starting amount, income recorded as savings after creating this goal, and confirmed amounts from closed cycles count toward it. No money is transferred.';
+      'Your starting amount, savings recorded since you created this goal and confirmed amounts from closed cycles count toward it. No money is transferred.';
 
   @override
   String get goalBrowserTitle => 'Check product';
@@ -3578,6 +3578,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSavedHint => 'Income you put aside';
 
   @override
+  String get homeSavedBothSources => 'Money set aside this cycle';
+
+  @override
   String homeProjectionPending(String date) {
     return 'Your end-of-cycle estimate starts $date';
   }
@@ -3664,4 +3667,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String goalStartingSuggest(String amount) {
     return 'Add what you already saved this cycle ($amount)';
   }
+
+  @override
+  String get savingsAmount => 'Savings amount';
+
+  @override
+  String get savingsSource => 'Where is this money coming from?';
+
+  @override
+  String get savingsNew => 'New income';
+
+  @override
+  String get savingsNewHint => 'Money you have not recorded yet.';
+
+  @override
+  String get savingsBudget => 'Remaining budget';
+
+  @override
+  String get savingsBudgetHint => 'Money already in your budget.';
+
+  @override
+  String get savingsBudgetTransfer => 'Savings from budget';
+
+  @override
+  String get savingsAboveBudget =>
+      'You can only set aside what is left in your budget.';
+
+  @override
+  String get savingsOutsideCycle =>
+      'Choose a date in this cycle to save from your budget.';
+
+  @override
+  String get savingsGoalChanged => 'Your goal changed. Reopen it from My goal.';
+
+  @override
+  String savingsBeforeGoal(String date) {
+    return 'This date is before the goal was created ($date). These savings will not count toward it.';
+  }
+
+  @override
+  String get savingsGeneral => 'Record as general savings only';
+
+  @override
+  String get savingsChangeDate => 'Change date';
+
+  @override
+  String savingsSubmit(String amount, String goal) {
+    return 'Save $amount for $goal';
+  }
+
+  @override
+  String get savingsBudgetSame => 'Your budget stays the same.';
+
+  @override
+  String savingsBudgetDeduct(String amount) {
+    return 'Your remaining budget goes down by $amount.';
+  }
+
+  @override
+  String get savingsOtherCycle =>
+      'This entry is in another cycle. Savings this cycle stay the same.';
 }

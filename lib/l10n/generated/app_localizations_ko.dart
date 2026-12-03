@@ -2927,7 +2927,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get goalProgressExplanation =>
-      '시작 금액과 목표를 만든 뒤 기록한 저축 수입, 주기 마감에서 확인해 반영한 금액이 합산돼요. 실제 돈이 이체되지는 않아요.';
+      '시작 금액과 목표를 만든 뒤 기록한 저축, 주기 마감에서 확인한 금액을 합산해요. 실제 돈이 이체되지는 않아요.';
 
   @override
   String get goalBrowserTitle => '상품 확인';
@@ -3464,6 +3464,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeSavedHint => '저축으로 넣은 수입';
 
   @override
+  String get homeSavedBothSources => '이번 주기에 모은 돈';
+
+  @override
   String homeProjectionPending(String date) {
     return '마감 예상은 $date부터 보여드려요';
   }
@@ -3548,4 +3551,61 @@ class AppLocalizationsKo extends AppLocalizations {
   String goalStartingSuggest(String amount) {
     return '이번 주기에 이미 저축한 $amount 넣기';
   }
+
+  @override
+  String get savingsAmount => '저축 금액';
+
+  @override
+  String get savingsSource => '어디에서 저축할까요?';
+
+  @override
+  String get savingsNew => '새로 받은 돈';
+
+  @override
+  String get savingsNewHint => '아직 기록하지 않은 수입이에요.';
+
+  @override
+  String get savingsBudget => '남은 생활비';
+
+  @override
+  String get savingsBudgetHint => '이미 예산에 넣어 둔 돈이에요.';
+
+  @override
+  String get savingsBudgetTransfer => '생활비에서 저축';
+
+  @override
+  String get savingsAboveBudget => '남은 생활비 안에서만 저축할 수 있어요.';
+
+  @override
+  String get savingsOutsideCycle => '생활비에서 저축하려면 이번 주기 안의 날짜를 선택해 주세요.';
+
+  @override
+  String get savingsGoalChanged => '목표가 바뀌었어요. 내 목표에서 다시 열어 주세요.';
+
+  @override
+  String savingsBeforeGoal(String date) {
+    return '목표를 만든 날($date)보다 앞선 기록이라 목표에는 반영되지 않아요.';
+  }
+
+  @override
+  String get savingsGeneral => '일반 저축으로만 기록하기';
+
+  @override
+  String get savingsChangeDate => '날짜 바꾸기';
+
+  @override
+  String savingsSubmit(String amount, String goal) {
+    return '$goal 목표에 $amount 저축하기';
+  }
+
+  @override
+  String get savingsBudgetSame => '생활비는 그대로예요.';
+
+  @override
+  String savingsBudgetDeduct(String amount) {
+    return '생활비에서 $amount이 빠져요.';
+  }
+
+  @override
+  String get savingsOtherCycle => '다른 주기의 기록이라 이번 주기 저축은 그대로예요.';
 }

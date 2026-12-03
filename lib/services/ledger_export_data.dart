@@ -50,10 +50,14 @@ class LedgerExportData {
          for (final income in incomes)
            (
              at: income.occurredAt,
-             type: l10n.csvTypeIncome,
+             type: income.isBudgetTransfer
+                 ? l10n.savingsBudgetTransfer
+                 : l10n.csvTypeIncome,
              category: income.kind.label(l10n),
              note: income.note.trim(),
-             payment: income.destination.label(l10n),
+             payment: income.isBudgetTransfer
+                 ? l10n.savingsBudget
+                 : income.destination.label(l10n),
              centavos: income.amountCentavos,
            ),
        ]..sort((a, b) => a.at.compareTo(b.at));

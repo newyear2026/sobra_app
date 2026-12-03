@@ -3044,7 +3044,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get goalProgressExplanation =>
-      'São somados o valor inicial, as receitas registradas como economia após criar a meta e os valores confirmados no fechamento dos ciclos. Nenhum dinheiro é transferido.';
+      'Somamos o valor inicial, o que você guardou desde a criação da meta e os valores confirmados no fechamento dos ciclos. Nenhum dinheiro é transferido.';
 
   @override
   String get goalBrowserTitle => 'Conferir produto';
@@ -3601,6 +3601,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeSavedHint => 'Renda que você guardou';
 
   @override
+  String get homeSavedBothSources => 'Dinheiro guardado neste ciclo';
+
+  @override
   String homeProjectionPending(String date) {
     return 'A estimativa de fechamento aparece a partir de $date';
   }
@@ -3688,4 +3691,65 @@ class AppLocalizationsPt extends AppLocalizations {
   String goalStartingSuggest(String amount) {
     return 'Somar o que você já guardou neste ciclo ($amount)';
   }
+
+  @override
+  String get savingsAmount => 'Valor a guardar';
+
+  @override
+  String get savingsSource => 'De onde vem o dinheiro?';
+
+  @override
+  String get savingsNew => 'Nova renda';
+
+  @override
+  String get savingsNewHint => 'Dinheiro que você ainda não registrou.';
+
+  @override
+  String get savingsBudget => 'Orçamento disponível';
+
+  @override
+  String get savingsBudgetHint => 'Dinheiro que já faz parte do orçamento.';
+
+  @override
+  String get savingsBudgetTransfer => 'Economia do orçamento';
+
+  @override
+  String get savingsAboveBudget =>
+      'Você só pode guardar o que sobrou do orçamento.';
+
+  @override
+  String get savingsOutsideCycle =>
+      'Escolha uma data deste ciclo para guardar dinheiro do orçamento.';
+
+  @override
+  String get savingsGoalChanged =>
+      'Sua meta mudou. Abra a meta de novo em Minha meta.';
+
+  @override
+  String savingsBeforeGoal(String date) {
+    return 'A data é anterior à criação da meta ($date). O valor não conta para a meta.';
+  }
+
+  @override
+  String get savingsGeneral => 'Guardar sem incluir na meta';
+
+  @override
+  String get savingsChangeDate => 'Mudar data';
+
+  @override
+  String savingsSubmit(String amount, String goal) {
+    return 'Guardar $amount para $goal';
+  }
+
+  @override
+  String get savingsBudgetSame => 'O orçamento continua igual.';
+
+  @override
+  String savingsBudgetDeduct(String amount) {
+    return 'O orçamento disponível diminui em $amount.';
+  }
+
+  @override
+  String get savingsOtherCycle =>
+      'O registro é de outro ciclo. A economia deste ciclo não muda.';
 }

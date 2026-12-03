@@ -619,7 +619,12 @@ class _EditIncomeSheetState extends State<_EditIncomeSheet> {
     final titleStyle = Theme.of(context).textTheme.titleMedium;
     return _SheetFrame(
       children: [
-        Text(l10n.editIncome, style: Theme.of(context).textTheme.titleLarge),
+        Text(
+          widget.entry.isBudgetTransfer
+              ? l10n.savingsBudgetTransfer
+              : l10n.editIncome,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
         const SizedBox(height: 18),
         TextField(
           controller: _amountController,
@@ -646,42 +651,44 @@ class _EditIncomeSheetState extends State<_EditIncomeSheet> {
           ),
         ],
         const SizedBox(height: 16),
-        Text(l10n.registerWhatToDo, style: titleStyle),
-        const SizedBox(height: 8),
-        PixelSegmented<IncomeAllocation>(
-          segments: [
-            PixelSegment(
-              value: IncomeAllocation.cycle,
-              label: l10n.registerThisCycle,
-            ),
-            PixelSegment(
-              value: IncomeAllocation.savings,
-              label: l10n.registerSaveIt,
-            ),
-          ],
-          selected: _allocation,
-          onChanged: (value) => setState(() => _allocation = value),
-        ),
-        const SizedBox(height: 16),
-        Text(l10n.registerReceivedIn, style: titleStyle),
-        const SizedBox(height: 8),
-        PixelSegmented<PaymentMethod>(
-          segments: [
-            PixelSegment(
-              value: PaymentMethod.cash,
-              label: PaymentMethod.cash.label(l10n),
-              icon: Icons.payments,
-            ),
-            PixelSegment(
-              value: PaymentMethod.card,
-              label: l10n.registerAccount,
-              icon: Icons.account_balance,
-            ),
-          ],
-          selected: _destination,
-          onChanged: (value) => setState(() => _destination = value),
-        ),
-        const SizedBox(height: 16),
+        if (!widget.entry.isBudgetTransfer) ...[
+          Text(l10n.registerWhatToDo, style: titleStyle),
+          const SizedBox(height: 8),
+          PixelSegmented<IncomeAllocation>(
+            segments: [
+              PixelSegment(
+                value: IncomeAllocation.cycle,
+                label: l10n.registerThisCycle,
+              ),
+              PixelSegment(
+                value: IncomeAllocation.savings,
+                label: l10n.registerSaveIt,
+              ),
+            ],
+            selected: _allocation,
+            onChanged: (value) => setState(() => _allocation = value),
+          ),
+          const SizedBox(height: 16),
+          Text(l10n.registerReceivedIn, style: titleStyle),
+          const SizedBox(height: 8),
+          PixelSegmented<PaymentMethod>(
+            segments: [
+              PixelSegment(
+                value: PaymentMethod.cash,
+                label: PaymentMethod.cash.label(l10n),
+                icon: Icons.payments,
+              ),
+              PixelSegment(
+                value: PaymentMethod.card,
+                label: l10n.registerAccount,
+                icon: Icons.account_balance,
+              ),
+            ],
+            selected: _destination,
+            onChanged: (value) => setState(() => _destination = value),
+          ),
+          const SizedBox(height: 16),
+        ],
         TextField(
           controller: _noteController,
           decoration: InputDecoration(
@@ -690,12 +697,16 @@ class _EditIncomeSheetState extends State<_EditIncomeSheet> {
           ),
         ),
         const SizedBox(height: 16),
-        _DateField(
-          label: l10n.registerDate,
-          date: _occurredAt,
-          hint: l10n.registerNoFutureMovements,
-          onChanged: (value) => setState(() => _occurredAt = value),
-        ),
+        if (!widget.entry.isBudgetTransfer ||
+            SobraScope.of(
+              context,
+            ).cycleBounds.contains(widget.entry.occurredAt))
+          _DateField(
+            label: l10n.registerDate,
+            date: _occurredAt,
+            hint: l10n.registerNoFutureMovements,
+            onChanged: (value) => setState(() => _occurredAt = value),
+          ),
         const SizedBox(height: 20),
         PixelButton(label: l10n.saveChanges, onPressed: _save),
         const SizedBox(height: 8),

@@ -3052,7 +3052,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goalProgressExplanation =>
-      'Der Startbetrag, die nach Erstellung des Ziels als Ersparnis erfassten Einnahmen und bestätigte Beträge aus abgeschlossenen Zyklen werden addiert. Es wird kein Geld überwiesen.';
+      'Der Startbetrag, die seit Erstellung des Ziels erfassten Ersparnisse und bestätigte Beträge aus abgeschlossenen Zeiträumen zählen zum Ziel. Es wird kein Geld überwiesen.';
 
   @override
   String get goalBrowserTitle => 'Produkt prüfen';
@@ -3612,6 +3612,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeSavedHint => 'Zurückgelegte Einnahmen';
 
   @override
+  String get homeSavedBothSources => 'In diesem Zeitraum gespart';
+
+  @override
   String homeProjectionPending(String date) {
     return 'Deine Prognose zum Zyklusende gibt es ab $date';
   }
@@ -3698,4 +3701,65 @@ class AppLocalizationsDe extends AppLocalizations {
   String goalStartingSuggest(String amount) {
     return 'Was du in diesem Zyklus schon gespart hast ($amount) hinzufügen';
   }
+
+  @override
+  String get savingsAmount => 'Sparbetrag';
+
+  @override
+  String get savingsSource => 'Woher kommt das Geld?';
+
+  @override
+  String get savingsNew => 'Neue Einnahme';
+
+  @override
+  String get savingsNewHint => 'Geld, das du noch nicht erfasst hast.';
+
+  @override
+  String get savingsBudget => 'Restbudget';
+
+  @override
+  String get savingsBudgetHint => 'Geld, das schon im Budget ist.';
+
+  @override
+  String get savingsBudgetTransfer => 'Ersparnis aus dem Budget';
+
+  @override
+  String get savingsAboveBudget =>
+      'Du kannst nur das verfügbare Restbudget zurücklegen.';
+
+  @override
+  String get savingsOutsideCycle =>
+      'Wähle zum Sparen aus dem Budget ein Datum im aktuellen Zeitraum.';
+
+  @override
+  String get savingsGoalChanged =>
+      'Dein Ziel hat sich geändert. Öffne es erneut unter Mein Ziel.';
+
+  @override
+  String savingsBeforeGoal(String date) {
+    return 'Das Datum liegt vor der Erstellung des Ziels ($date). Der Betrag zählt nicht zum Ziel.';
+  }
+
+  @override
+  String get savingsGeneral => 'Ohne Zuordnung zum Ziel sparen';
+
+  @override
+  String get savingsChangeDate => 'Datum ändern';
+
+  @override
+  String savingsSubmit(String amount, String goal) {
+    return '$amount für $goal sparen';
+  }
+
+  @override
+  String get savingsBudgetSame => 'Das Budget bleibt gleich.';
+
+  @override
+  String savingsBudgetDeduct(String amount) {
+    return 'Dein Restbudget sinkt um $amount.';
+  }
+
+  @override
+  String get savingsOtherCycle =>
+      'Der Eintrag liegt in einem anderen Zeitraum. Der aktuelle Sparbetrag bleibt gleich.';
 }

@@ -93,7 +93,8 @@ class SobraWidgetMovement {
     MovementLabeler label,
   ) {
     final kind = switch (movement.type) {
-      MovementType.income => 'income',
+      MovementType.income =>
+        movement.income?.isBudgetTransfer == true ? 'adjustment' : 'income',
       MovementType.adjustment => 'adjustment',
       MovementType.expense => movement.expense?.category.name ?? 'expense',
     };

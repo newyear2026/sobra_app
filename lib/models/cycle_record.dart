@@ -45,6 +45,7 @@ class CycleRecord {
     required this.spentCentavos,
     required this.cycleType,
     this.fixedPaidCentavos = 0,
+    this.transferredCentavos = 0,
   });
 
   final DateTime start;
@@ -53,6 +54,8 @@ class CycleRecord {
   /// The budget as it stood when this cycle closed, not as it stands now.
   final int budgetCentavos;
   final int spentCentavos;
+  // Already earmarked. It cannot be allocated a second time at settlement.
+  final int transferredCentavos;
 
   /// How the cycle was bounded at the time, which a later change to the pay
   /// schedule cannot alter after the fact.
@@ -73,9 +76,10 @@ class CycleRecord {
       averagePerDayCentavos(spentCentavos, lengthInDays);
 
   /// What was left over, or how far past the budget the cycle went.
-  int get resultCentavos => budgetCentavos - spentCentavos;
+  int get resultCentavos =>
+      budgetCentavos - spentCentavos - transferredCentavos;
 
-  bool get successful => budgetCentavos > 0 && spentCentavos <= budgetCentavos;
+  bool get successful => budgetCentavos > 0 && resultCentavos >= 0;
 
   Map<String, Object?> toJson() => {
     'start': start.toIso8601String(),
@@ -84,6 +88,7 @@ class CycleRecord {
     'spentCentavos': spentCentavos,
     'cycleType': cycleType.name,
     'fixedPaidCentavos': fixedPaidCentavos,
+    if (transferredCentavos != 0) 'transferredCentavos': transferredCentavos,
   };
 
   factory CycleRecord.fromJson(Map<String, dynamic> json) => CycleRecord(
@@ -92,6 +97,7 @@ class CycleRecord {
     budgetCentavos: (json['budgetCentavos'] as num).toInt(),
     spentCentavos: (json['spentCentavos'] as num).toInt(),
     cycleType: PayCycleType.values.byName(json['cycleType'] as String),
+    transferredCentavos: (json['transferredCentavos'] as num?)?.toInt() ?? 0,
     fixedPaidCentavos: (json['fixedPaidCentavos'] as num?)?.toInt() ?? 0,
   );
 }

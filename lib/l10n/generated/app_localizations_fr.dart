@@ -3058,7 +3058,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goalProgressExplanation =>
-      'Le montant initial, les revenus enregistrés comme épargne après la création de l’objectif et les montants confirmés à la clôture des cycles sont additionnés. Aucun argent n’est transféré.';
+      'Le montant initial, les économies enregistrées depuis la création de l’objectif et les montants confirmés à la clôture des cycles sont additionnés. Aucun argent n’est transféré.';
 
   @override
   String get goalBrowserTitle => 'Vérifier le produit';
@@ -3619,6 +3619,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeSavedHint => 'Revenus mis de côté';
 
   @override
+  String get homeSavedBothSources => 'Argent mis de côté ce cycle';
+
+  @override
   String homeProjectionPending(String date) {
     return 'Ton estimation de fin de cycle arrive le $date';
   }
@@ -3705,4 +3708,65 @@ class AppLocalizationsFr extends AppLocalizations {
   String goalStartingSuggest(String amount) {
     return 'Ajouter ce que tu as déjà épargné ce cycle ($amount)';
   }
+
+  @override
+  String get savingsAmount => 'Montant à épargner';
+
+  @override
+  String get savingsSource => 'D’où vient cet argent ?';
+
+  @override
+  String get savingsNew => 'Nouveau revenu';
+
+  @override
+  String get savingsNewHint => 'Argent que tu n’as pas encore enregistré.';
+
+  @override
+  String get savingsBudget => 'Budget restant';
+
+  @override
+  String get savingsBudgetHint => 'Argent déjà inclus dans ton budget.';
+
+  @override
+  String get savingsBudgetTransfer => 'Épargne sur le budget';
+
+  @override
+  String get savingsAboveBudget =>
+      'Tu ne peux épargner que le montant restant dans ton budget.';
+
+  @override
+  String get savingsOutsideCycle =>
+      'Pour épargner sur ton budget, choisis une date de ce cycle.';
+
+  @override
+  String get savingsGoalChanged =>
+      'Ton objectif a changé. Rouvre-le dans Mon objectif.';
+
+  @override
+  String savingsBeforeGoal(String date) {
+    return 'Cette date précède la création de l’objectif ($date). Cette épargne ne comptera pas pour cet objectif.';
+  }
+
+  @override
+  String get savingsGeneral => 'Épargner sans ajouter à l’objectif';
+
+  @override
+  String get savingsChangeDate => 'Changer la date';
+
+  @override
+  String savingsSubmit(String amount, String goal) {
+    return 'Épargner $amount pour $goal';
+  }
+
+  @override
+  String get savingsBudgetSame => 'Ton budget ne change pas.';
+
+  @override
+  String savingsBudgetDeduct(String amount) {
+    return 'Ton budget restant diminue de $amount.';
+  }
+
+  @override
+  String get savingsOtherCycle =>
+      'Cette opération concerne un autre cycle. L’épargne de ce cycle ne change pas.';
 }

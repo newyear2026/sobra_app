@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/generated/app_localizations.dart';
-import '../models/income_entry.dart';
 import '../models/savings_goal.dart';
 import '../services/goal_product_import.dart';
 import '../state/sobra_store.dart';
@@ -187,21 +186,8 @@ class _SavingsGoalDetailsScreenState extends State<SavingsGoalDetailsScreen> {
     await _write(() => store.reorderSavingsGoalItems(goal.id, ids));
   }
 
-  Future<void> _recordSavings() => Navigator.of(context).push<void>(
-    MaterialPageRoute(
-      builder: (context) => Scaffold(
-        backgroundColor: AppColors.surface,
-        body: RegisterScreen(
-          title: AppLocalizations.of(context).goalRecordSavings,
-          onBack: () => Navigator.of(context).pop(),
-          lockMode: true,
-          initialMode: RegisterMode.income,
-          initialIncomeAllocation: IncomeAllocation.savings,
-          onSaved: () => Navigator.of(context).pop(),
-        ),
-      ),
-    ),
-  );
+  Future<void> _recordSavings() =>
+      RegisterScreen.openGoalSavings(context, widget.goalId);
 
   @override
   Widget build(BuildContext context) {

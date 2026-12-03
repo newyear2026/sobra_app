@@ -5207,7 +5207,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalProgressExplanation.
   ///
   /// In es, this message translates to:
-  /// **'Se suman el monto inicial, los ingresos registrados como ahorro después de crear la meta y los montos que confirmes al cerrar un ciclo. No se transfiere dinero.'**
+  /// **'Se suman el monto inicial, el ahorro registrado desde que creaste la meta y los montos confirmados al cerrar cada ciclo. No se transfiere dinero.'**
   String get goalProgressExplanation;
 
   /// No description provided for @goalBrowserTitle.
@@ -6110,6 +6110,12 @@ abstract class AppLocalizations {
   /// **'Ingresos que guardaste'**
   String get homeSavedHint;
 
+  /// No description provided for @homeSavedBothSources.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinero ahorrado este ciclo'**
+  String get homeSavedBothSources;
+
   /// Inicio/Presupuesto before the projection is shown. {date} is when it starts, short.
   ///
   /// In es, this message translates to:
@@ -6229,6 +6235,108 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sumar lo que ya guardaste este ciclo ({amount})'**
   String goalStartingSuggest(String amount);
+
+  /// No description provided for @savingsAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto a ahorrar'**
+  String get savingsAmount;
+
+  /// No description provided for @savingsSource.
+  ///
+  /// In es, this message translates to:
+  /// **'¿De dónde sale el ahorro?'**
+  String get savingsSource;
+
+  /// No description provided for @savingsNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso nuevo'**
+  String get savingsNew;
+
+  /// No description provided for @savingsNewHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinero que aún no registraste.'**
+  String get savingsNewHint;
+
+  /// No description provided for @savingsBudget.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto disponible'**
+  String get savingsBudget;
+
+  /// No description provided for @savingsBudgetHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinero que ya está en tu presupuesto.'**
+  String get savingsBudgetHint;
+
+  /// No description provided for @savingsBudgetTransfer.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorro del presupuesto'**
+  String get savingsBudgetTransfer;
+
+  /// No description provided for @savingsAboveBudget.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo puedes ahorrar lo que queda en tu presupuesto.'**
+  String get savingsAboveBudget;
+
+  /// No description provided for @savingsOutsideCycle.
+  ///
+  /// In es, this message translates to:
+  /// **'Para ahorrar del presupuesto, elige una fecha de este ciclo.'**
+  String get savingsOutsideCycle;
+
+  /// No description provided for @savingsGoalChanged.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu meta cambió. Vuelve a abrirla desde Mi meta.'**
+  String get savingsGoalChanged;
+
+  /// No description provided for @savingsBeforeGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha es anterior a la creación de la meta ({date}). Este ahorro no cuenta para la meta.'**
+  String savingsBeforeGoal(String date);
+
+  /// No description provided for @savingsGeneral.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar solo como ahorro general'**
+  String get savingsGeneral;
+
+  /// No description provided for @savingsChangeDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar fecha'**
+  String get savingsChangeDate;
+
+  /// No description provided for @savingsSubmit.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorrar {amount} para {goal}'**
+  String savingsSubmit(String amount, String goal);
+
+  /// No description provided for @savingsBudgetSame.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu presupuesto no cambia.'**
+  String get savingsBudgetSame;
+
+  /// No description provided for @savingsBudgetDeduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu presupuesto disponible baja {amount}.'**
+  String savingsBudgetDeduct(String amount);
+
+  /// No description provided for @savingsOtherCycle.
+  ///
+  /// In es, this message translates to:
+  /// **'Es de otro ciclo. El ahorro de este ciclo no cambia.'**
+  String get savingsOtherCycle;
 }
 
 class _AppLocalizationsDelegate

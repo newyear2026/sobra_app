@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/generated/app_localizations.dart';
-import '../models/income_entry.dart';
 import '../models/savings_goal.dart';
 import '../services/goal_product_import.dart';
 import '../state/sobra_store.dart';
@@ -385,22 +384,8 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
     onPressed: _saving || _importing ? null : _purchase,
   );
 
-  Future<void> _recordSavings() async {
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (context) => Scaffold(
-          appBar: AppBar(
-            title: Text(AppLocalizations.of(context).goalRecordSavings),
-          ),
-          body: RegisterScreen(
-            initialMode: RegisterMode.income,
-            initialIncomeAllocation: IncomeAllocation.savings,
-            onSaved: () => Navigator.of(context).pop(),
-          ),
-        ),
-      ),
-    );
-  }
+  Future<void> _recordSavings() =>
+      RegisterScreen.openGoalSavings(context, widget.existing!.id);
 
   void _newGoal() {
     final store = SobraScope.of(context);

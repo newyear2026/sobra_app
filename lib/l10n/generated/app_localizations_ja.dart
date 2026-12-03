@@ -2925,7 +2925,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get goalProgressExplanation =>
-      '開始金額、目標作成後に貯蓄として記録した収入、サイクル終了時に確認して追加した金額を合計します。実際の送金は行われません。';
+      '開始金額、目標作成後に記録した貯金、サイクル終了時に確認した金額を合計します。実際の送金は行われません。';
 
   @override
   String get goalBrowserTitle => '商品を確認';
@@ -3460,6 +3460,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeSavedHint => '貯金に回した収入';
 
   @override
+  String get homeSavedBothSources => '今のサイクルで貯めたお金';
+
+  @override
   String homeProjectionPending(String date) {
     return '締めの見込みは$dateから表示します';
   }
@@ -3544,4 +3547,61 @@ class AppLocalizationsJa extends AppLocalizations {
   String goalStartingSuggest(String amount) {
     return '今回すでに貯金した$amountを入れる';
   }
+
+  @override
+  String get savingsAmount => '貯金額';
+
+  @override
+  String get savingsSource => 'どこから貯金しますか？';
+
+  @override
+  String get savingsNew => '新しく受け取ったお金';
+
+  @override
+  String get savingsNewHint => 'まだ記録していない収入です。';
+
+  @override
+  String get savingsBudget => '残りの生活費';
+
+  @override
+  String get savingsBudgetHint => 'すでに予算に含まれているお金です。';
+
+  @override
+  String get savingsBudgetTransfer => '生活費からの貯金';
+
+  @override
+  String get savingsAboveBudget => '残りの生活費を超える金額は貯金できません。';
+
+  @override
+  String get savingsOutsideCycle => '生活費から貯金するには、今のサイクル内の日付を選んでください。';
+
+  @override
+  String get savingsGoalChanged => '目標が変更されました。目標画面から開き直してください。';
+
+  @override
+  String savingsBeforeGoal(String date) {
+    return '目標の作成日（$date）より前のため、目標には反映されません。';
+  }
+
+  @override
+  String get savingsGeneral => '通常の貯金としてのみ記録';
+
+  @override
+  String get savingsChangeDate => '日付を変更';
+
+  @override
+  String savingsSubmit(String amount, String goal) {
+    return '「$goal」に$amountを貯金';
+  }
+
+  @override
+  String get savingsBudgetSame => '生活費は変わりません。';
+
+  @override
+  String savingsBudgetDeduct(String amount) {
+    return '生活費が$amount減ります。';
+  }
+
+  @override
+  String get savingsOtherCycle => '別のサイクルの記録のため、今のサイクルの貯金額は変わりません。';
 }

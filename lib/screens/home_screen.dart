@@ -599,9 +599,11 @@ class _SavedTile extends StatelessWidget {
         store.savedThisCycleCentavos,
         showCode: false,
       ),
-      note: percent == null
-          ? l10n.homeSavedHint
-          : l10n.homeSavedGoal(l10n.displayDigits('$percent')),
+      note: percent != null
+          ? l10n.homeSavedGoal(l10n.displayDigits('$percent'))
+          : store.transferredThisCycleCentavos > 0
+          ? l10n.homeSavedBothSources
+          : l10n.homeSavedHint,
       ink: AppColors.tealInk,
       fill: AppColors.tealSoft,
     );

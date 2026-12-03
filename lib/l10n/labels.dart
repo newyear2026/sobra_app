@@ -55,6 +55,7 @@ extension IncomeKindL10n on IncomeKind {
     IncomeKind.extra => l10n.incomeKindExtra,
     IncomeKind.cash => l10n.incomeKindCash,
     IncomeKind.refund => l10n.incomeKindRefund,
+    IncomeKind.budgetTransfer => l10n.savingsBudgetTransfer,
   };
 }
 
@@ -319,6 +320,9 @@ String describeStoreFailure(AppLocalizations l10n, Object error) =>
       SobraStoreException(:final failure) => switch (failure) {
         StoreFailure.budgetBelowCycleIncome =>
           l10n.storeFailureBudgetBelowCycleIncome,
+        StoreFailure.savingsAboveBudget => l10n.savingsAboveBudget,
+        StoreFailure.savingsOutsideCycle => l10n.savingsOutsideCycle,
+        StoreFailure.savingsGoalChanged => l10n.savingsGoalChanged,
         StoreFailure.futureMovement => l10n.storeFailureFutureMovement,
         StoreFailure.recoveryRequired => l10n.recoveryOriginalKept,
         StoreFailure.restoreFailed => l10n.storeFailureRestoreFailed,

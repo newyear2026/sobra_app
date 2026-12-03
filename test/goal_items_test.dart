@@ -514,6 +514,8 @@ void main() {
       '500',
     );
     await tester.pump();
+    expect(find.byKey(const ValueKey('allocation-cycle')), findsNothing);
+    await tap(tester, 'savings-source-newIncome');
     final save = find.byKey(const ValueKey('register-save'));
     await tester.ensureVisible(save);
     await tester.pump();

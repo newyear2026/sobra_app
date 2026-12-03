@@ -741,6 +741,7 @@ class SobraStore extends ChangeNotifier {
       end: record.end,
       budgetCentavos: record.budgetCentavos,
       cycleType: record.cycleType,
+      transferredCentavos: _transferredIn(bounds),
       spentCentavos: spent,
       fixedPaidCentavos: fixedPaid,
     );
@@ -761,8 +762,19 @@ class SobraStore extends ChangeNotifier {
       .where((entry) => cycleBounds.contains(entry.occurredAt))
       .toList();
   List<IncomeEntry> get cycleIncomes => _incomes
-      .where((entry) => cycleBounds.contains(entry.occurredAt))
+      .where(
+        (entry) =>
+            !entry.isBudgetTransfer && cycleBounds.contains(entry.occurredAt),
+      )
       .toList();
+
+  int _transferredIn(CycleBounds bounds) => _incomes
+      .where(
+        (entry) => entry.isBudgetTransfer && bounds.contains(entry.occurredAt),
+      )
+      .fold(0, (sum, entry) => sum + entry.amountCentavos);
+
+  int get transferredThisCycleCentavos => _transferredIn(cycleBounds);
 
   ExpenseEntry? get latestPendingCashExpense {
     final pending =
@@ -789,13 +801,16 @@ class SobraStore extends ChangeNotifier {
       .where((entry) => _isSameDay(entry.occurredAt, today))
       .fold(0, (total, entry) => total + entry.amountCentavos);
   int get spentBeforeTodayCentavos => totalSpentCentavos - spentTodayCentavos;
-  int get remainingBudgetCentavos =>
-      _hasBudget ? totalBudgetCentavos - totalSpentCentavos : 0;
+  int get remainingBudgetCentavos => _hasBudget
+      ? totalBudgetCentavos - totalSpentCentavos - transferredThisCycleCentavos
+      : 0;
 
   int get dailyAllowanceCentavos {
     if (!_hasBudget) return 0;
     final availableAtStartOfDay =
-        totalBudgetCentavos - spentBeforeTodayCentavos;
+        totalBudgetCentavos -
+        transferredThisCycleCentavos -
+        spentBeforeTodayCentavos;
     return daysRemaining <= 0 ? 0 : availableAtStartOfDay ~/ daysRemaining;
   }
 
@@ -892,10 +907,7 @@ class SobraStore extends ChangeNotifier {
     return (projected / 100).round() * 100;
   }
 
-  /// Income set aside as savings during the current cycle.
-  ///
-  /// It never reaches the budget, so nothing else on screen counts it; this
-  /// is the one place the money the user put away shows up as a figure.
+  /// Savings from both new income and money already budgeted this cycle.
   int get savedThisCycleCentavos => _incomes
       .where(
         (entry) =>
@@ -933,19 +945,66 @@ class SobraStore extends ChangeNotifier {
     return count;
   }
 
+  // New entries have no excluded ID yet. Existing ones must also pass the
+  // snapshot captured when the user started the current goal.
+  bool _countsForGoal(SavingsGoal goal, DateTime date, {String? id}) =>
+      (id == null || !goal.excludedIncomeIds.contains(id)) &&
+      !dateOnly(date).isBefore(dateOnly(goal.createdAt));
+
+  SavingsPreview previewSavings({
+    required DateTime occurredAt,
+    required int amountCentavos,
+    bool fromBudget = false,
+  }) {
+    final goal = activeSavingsGoal;
+    final applies = goal != null && _countsForGoal(goal, occurredAt);
+    final current = cycleBounds.contains(occurredAt);
+    final extra = applies ? amountCentavos : 0;
+    final remaining = remainingBudgetCentavos;
+    final progress = savingsGoalProgressCentavos + extra;
+    return SavingsPreview(
+      appliesToGoal: applies,
+      inCurrentCycle: current,
+      goalCentavos: progress,
+      goalPercent: _goalPercent(progress),
+      cycleCentavos: savedThisCycleCentavos + (current ? amountCentavos : 0),
+      remainingCentavos:
+          remaining - (fromBudget && current ? amountCentavos : 0),
+      failure: fromBudget ? _transferFailure(occurredAt, amountCentavos) : null,
+    );
+  }
+
+  StoreFailure? _transferFailure(
+    DateTime date,
+    int amount, {
+    IncomeEntry? previous,
+  }) {
+    // Corrections to a closed transfer may release money, never reserve
+    // more of a surplus that could already have funded another goal.
+    if (previous != null && !cycleBounds.contains(previous.occurredAt)) {
+      return dateOnly(date) == dateOnly(previous.occurredAt) &&
+              amount <= previous.amountCentavos
+          ? null
+          : StoreFailure.savingsOutsideCycle;
+    }
+    if (!cycleBounds.contains(date)) return StoreFailure.savingsOutsideCycle;
+    final increase = amount - (previous?.amountCentavos ?? 0);
+    return increase > 0 && (!hasBudget || increase > remainingBudgetCentavos)
+        ? StoreFailure.savingsAboveBudget
+        : null;
+  }
+
   /// Progress follows actual savings records across cycles. Old income is
   /// excluded by ID, and backdated records before creation do not newly fill
   /// a goal. Updating or deleting an eligible record changes this sum too.
   int get savingsGoalProgressCentavos {
     final goal = _activeSavingsGoal;
     if (goal == null) return 0;
-    final start = dateOnly(goal.createdAt);
     return _incomes
         .where(
           (entry) =>
               entry.allocation == IncomeAllocation.savings &&
-              !goal.excludedIncomeIds.contains(entry.id) &&
-              !dateOnly(entry.occurredAt).isBefore(start),
+              _countsForGoal(goal, entry.occurredAt, id: entry.id),
         )
         .fold(
           goal.startingCentavos +
@@ -962,12 +1021,14 @@ class SobraStore extends ChangeNotifier {
 
   /// The active goal's progress in whole percent, capped at 100, with
   /// [extraCentavos] more saved; null without a goal.
-  int? savingsGoalPercentWith(int extraCentavos) {
+  int? savingsGoalPercentWith(int extraCentavos) =>
+      _goalPercent(savingsGoalProgressCentavos + extraCentavos);
+
+  int? _goalPercent(int progress) {
     final goal = _activeSavingsGoal;
     if (goal == null || goal.targetCentavos <= 0) return null;
-    final share =
-        (savingsGoalProgressCentavos + extraCentavos) / goal.targetCentavos;
-    return (share.clamp(0.0, 1.0) * 100).floor();
+    return (progress.clamp(0, goal.targetCentavos) * 100) ~/
+        goal.targetCentavos;
   }
 
   bool get isSavingsGoalComplete =>
@@ -1626,7 +1687,8 @@ class SobraStore extends ChangeNotifier {
         )
         .fold(0, (sum, entry) => sum + entry.amountCentavos);
     final fullCycleTracked = !dateOnly(trackingStart).isAfter(bounds.start);
-    final successful = budget > 0 && spent <= budget;
+    final spendable = budget - _transferredIn(bounds);
+    final successful = budget > 0 && spent <= spendable;
     _recordCycle(
       bounds,
       budget: budget,
@@ -1652,7 +1714,7 @@ class SobraStore extends ChangeNotifier {
         occurredAt: occurredAt,
         sourceKey: 'cycle-green:$cycleKey',
         bounds: bounds,
-        budgetCentavos: budget,
+        budgetCentavos: spendable,
         spentCentavos: spent,
       );
       awarded += cycleAward;
@@ -1663,7 +1725,7 @@ class SobraStore extends ChangeNotifier {
           occurredAt: occurredAt,
           sourceKey: 'first-cycle-green',
           bounds: bounds,
-          budgetCentavos: budget,
+          budgetCentavos: spendable,
           spentCentavos: spent,
         );
       }
@@ -1672,7 +1734,7 @@ class SobraStore extends ChangeNotifier {
 
     final underLimitDays = _daysUnderDailyLimit(
       bounds: bounds,
-      budgetCentavos: budget,
+      budgetCentavos: spendable,
       trackingStart: trackingStart,
     );
     if (underLimitDays > 0) {
@@ -1683,7 +1745,7 @@ class SobraStore extends ChangeNotifier {
         sourceKey: 'daily-limit:$cycleKey',
         bounds: bounds,
         quantity: underLimitDays,
-        budgetCentavos: budget,
+        budgetCentavos: spendable,
         spentCentavos: spent,
       );
     }
@@ -2004,8 +2066,21 @@ class SobraStore extends ChangeNotifier {
     required DateTime occurredAt,
     required PaymentMethod destination,
     required IncomeAllocation allocation,
+    String? expectedGoalId,
   }) => _write(() async {
     _validateMovement(amountCentavos, occurredAt);
+    if (expectedGoalId != null &&
+        (_activeSavingsGoal?.id != expectedGoalId ||
+            allocation != IncomeAllocation.savings)) {
+      throw const SobraStoreException(StoreFailure.savingsGoalChanged);
+    }
+    if (kind == IncomeKind.budgetTransfer) {
+      if (allocation != IncomeAllocation.savings) {
+        throw ArgumentError.value(allocation);
+      }
+      final failure = _transferFailure(occurredAt, amountCentavos);
+      if (failure != null) throw SobraStoreException(failure);
+    }
     _ensureGoalCycleIncomeBaselines();
     final entry = IncomeEntry(
       id: _newId('income'),
@@ -2434,6 +2509,19 @@ class SobraStore extends ChangeNotifier {
     if (index == -1) return false;
     final previous = _incomes[index];
     if (previous.isLinkedToCashCount) return false;
+    if (updated.isBudgetTransfer != previous.isBudgetTransfer ||
+        (updated.isBudgetTransfer &&
+            updated.allocation != IncomeAllocation.savings)) {
+      throw ArgumentError('A budget transfer must remain a transfer');
+    }
+    if (updated.isBudgetTransfer) {
+      final failure = _transferFailure(
+        updated.occurredAt,
+        updated.amountCentavos,
+        previous: previous,
+      );
+      if (failure != null) throw SobraStoreException(failure);
+    }
     _ensureGoalCycleIncomeBaselines();
     _applyIncome(previous, -1);
     _incomes[index] = updated;
@@ -2445,6 +2533,10 @@ class SobraStore extends ChangeNotifier {
 
   Future<void> restoreIncome(IncomeEntry entry) => _write(() async {
     if (_incomes.any((existing) => existing.id == entry.id)) return;
+    if (entry.isBudgetTransfer && cycleBounds.contains(entry.occurredAt)) {
+      final failure = _transferFailure(entry.occurredAt, entry.amountCentavos);
+      if (failure != null) throw SobraStoreException(failure);
+    }
     _ensureGoalCycleIncomeBaselines();
     _incomes.add(entry);
     _applyIncome(entry, 1);
@@ -2751,7 +2843,7 @@ class SobraStore extends ChangeNotifier {
     if (version != null && (version is! int || version < 1)) {
       throw const FormatException('Invalid backup version');
     }
-    if (version is int && version > 13) {
+    if (version is int && version > 14) {
       throw UnsupportedError('Backup requires a newer app');
     }
     try {
@@ -2894,6 +2986,11 @@ class SobraStore extends ChangeNotifier {
     for (final entry in _incomes) {
       id(entry.id);
       require(entry.amountCentavos > 0);
+      require(
+        !entry.isBudgetTransfer ||
+            (entry.allocation == IncomeAllocation.savings &&
+                !entry.isLinkedToCashCount),
+      );
     }
     for (final entry in _cashReconciliations) {
       id(entry.id);
@@ -3937,6 +4034,7 @@ class SobraStore extends ChangeNotifier {
   }
 
   void _applyIncome(IncomeEntry entry, int direction) {
+    if (entry.isBudgetTransfer) return;
     if (entry.destination == PaymentMethod.cash &&
         hasCashBaseline &&
         entry.cashReconciliationId == null &&
@@ -4517,7 +4615,9 @@ class SobraStore extends ChangeNotifier {
   }
 
   Map<String, Object?> _toJson() => {
-    'schemaVersion': 13,
+    // Older apps cannot decode the new transfer kind. Keep ordinary
+    // ledgers compatible, and let them reject transfers as a newer backup.
+    'schemaVersion': _incomes.any((entry) => entry.isBudgetTransfer) ? 14 : 13,
     'activeSavingsGoal': _activeSavingsGoal?.toJson(),
     'goalCycleIncomeBaselines': [
       for (final start in (_goalCycleIncomeBaselines.keys.toList()..sort()))
@@ -4789,3 +4889,24 @@ class SobraScope extends InheritedNotifier<SobraStore> {
 bool reducedMotionOf(BuildContext context) =>
     SobraScope.of(context).reducedMotion ||
     MediaQuery.disableAnimationsOf(context);
+
+/// Figures after saving one new record, without changing the ledger.
+class SavingsPreview {
+  const SavingsPreview({
+    required this.appliesToGoal,
+    required this.inCurrentCycle,
+    required this.goalCentavos,
+    required this.goalPercent,
+    required this.cycleCentavos,
+    required this.remainingCentavos,
+    required this.failure,
+  });
+
+  final bool appliesToGoal;
+  final bool inCurrentCycle;
+  final int goalCentavos;
+  final int? goalPercent;
+  final int cycleCentavos;
+  final int remainingCentavos;
+  final StoreFailure? failure;
+}

@@ -126,7 +126,10 @@ class MovementRow extends StatelessWidget {
         ? categoryIcon(expense.category)
         : switch (movement.type) {
             MovementType.expense => Icons.help_outline,
-            MovementType.income => Icons.arrow_upward,
+            MovementType.income =>
+              movement.income?.isBudgetTransfer == true
+                  ? Icons.savings_outlined
+                  : Icons.arrow_upward,
             MovementType.adjustment => Icons.sync_alt,
           };
     final iconColor = expense != null
@@ -196,7 +199,7 @@ class MovementRow extends StatelessWidget {
                 // settled, and showing "+\$300" next to a budget that did not
                 // move reads as money arriving when none did.
                 text:
-                    '${isAdjustment
+                    '${isAdjustment || movement.income?.isBudgetTransfer == true
                         ? ''
                         : positive
                         ? '+'

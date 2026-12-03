@@ -162,6 +162,11 @@ class _CycleRow extends StatelessWidget {
                   style: pixelText(size: 12, color: AppColors.muted),
                 ),
                 const SizedBox(height: 2),
+                if (record.transferredCentavos > 0)
+                  Text(
+                    '${l10n.savingsBudgetTransfer} · ${l10n.money(currency, record.transferredCentavos, showCode: false)}',
+                    style: pixelText(size: 12, color: AppColors.tealInk),
+                  ),
                 Text(switch (record.averageSpentPerDayCentavos) {
                   final average? => l10n.cycleHistoryAverage(
                     l10n.money(currency, average, showCode: false),

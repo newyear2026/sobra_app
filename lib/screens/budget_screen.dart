@@ -686,6 +686,11 @@ class _CycleRingCard extends StatelessWidget {
                     color: over ? AppColors.dangerInk : AppColors.muted,
                   ),
                 ),
+                if (store.transferredThisCycleCentavos > 0)
+                  Text(
+                    '${l10n.savingsBudgetTransfer} · ${l10n.money(currency, store.transferredThisCycleCentavos)}',
+                    style: pixelText(size: 12, color: AppColors.tealInk),
+                  ),
                 Text(
                   l10n.budgetRingLeft(l10n.money(currency, remaining)),
                   style: pixelText(

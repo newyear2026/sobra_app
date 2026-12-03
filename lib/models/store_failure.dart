@@ -14,6 +14,10 @@ enum StoreFailure {
   /// The new total is at or below the income already booked to this cycle.
   budgetBelowCycleIncome,
 
+  savingsAboveBudget,
+  savingsOutsideCycle,
+  savingsGoalChanged,
+
   /// A movement dated after today.
   futureMovement,
 

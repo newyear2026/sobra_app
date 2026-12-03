@@ -3026,7 +3026,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goalProgressExplanation =>
-      'Se suman el monto inicial, los ingresos registrados como ahorro después de crear la meta y los montos que confirmes al cerrar un ciclo. No se transfiere dinero.';
+      'Se suman el monto inicial, el ahorro registrado desde que creaste la meta y los montos confirmados al cerrar cada ciclo. No se transfiere dinero.';
 
   @override
   String get goalBrowserTitle => 'Revisar producto';
@@ -3585,6 +3585,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeSavedHint => 'Ingresos que guardaste';
 
   @override
+  String get homeSavedBothSources => 'Dinero ahorrado este ciclo';
+
+  @override
   String homeProjectionPending(String date) {
     return 'Verás tu cierre estimado desde el $date';
   }
@@ -3671,4 +3674,65 @@ class AppLocalizationsEs extends AppLocalizations {
   String goalStartingSuggest(String amount) {
     return 'Sumar lo que ya guardaste este ciclo ($amount)';
   }
+
+  @override
+  String get savingsAmount => 'Monto a ahorrar';
+
+  @override
+  String get savingsSource => '¿De dónde sale el ahorro?';
+
+  @override
+  String get savingsNew => 'Ingreso nuevo';
+
+  @override
+  String get savingsNewHint => 'Dinero que aún no registraste.';
+
+  @override
+  String get savingsBudget => 'Presupuesto disponible';
+
+  @override
+  String get savingsBudgetHint => 'Dinero que ya está en tu presupuesto.';
+
+  @override
+  String get savingsBudgetTransfer => 'Ahorro del presupuesto';
+
+  @override
+  String get savingsAboveBudget =>
+      'Solo puedes ahorrar lo que queda en tu presupuesto.';
+
+  @override
+  String get savingsOutsideCycle =>
+      'Para ahorrar del presupuesto, elige una fecha de este ciclo.';
+
+  @override
+  String get savingsGoalChanged =>
+      'Tu meta cambió. Vuelve a abrirla desde Mi meta.';
+
+  @override
+  String savingsBeforeGoal(String date) {
+    return 'La fecha es anterior a la creación de la meta ($date). Este ahorro no cuenta para la meta.';
+  }
+
+  @override
+  String get savingsGeneral => 'Registrar solo como ahorro general';
+
+  @override
+  String get savingsChangeDate => 'Cambiar fecha';
+
+  @override
+  String savingsSubmit(String amount, String goal) {
+    return 'Ahorrar $amount para $goal';
+  }
+
+  @override
+  String get savingsBudgetSame => 'Tu presupuesto no cambia.';
+
+  @override
+  String savingsBudgetDeduct(String amount) {
+    return 'Tu presupuesto disponible baja $amount.';
+  }
+
+  @override
+  String get savingsOtherCycle =>
+      'Es de otro ciclo. El ahorro de este ciclo no cambia.';
 }
