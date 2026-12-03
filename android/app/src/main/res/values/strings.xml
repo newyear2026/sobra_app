@@ -41,4 +41,7 @@
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
+    <string name="widget_axolotl_description">Sobrita axolotl</string>
+    <string name="daily_reminder_channel_name">Evening recording</string>
+    <string name="daily_reminder_channel_description">Your companion reminds you to log at 8:30 PM.</string>
 </resources>

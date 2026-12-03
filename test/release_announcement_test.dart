@@ -1,3 +1,4 @@
+import 'package:sobra_app/models/character_costume.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -275,14 +276,14 @@ void main() {
         ReleaseNote(
           version: '1.1.0',
           releasedOn: DateTime(2026, 10, 28),
-          seasonalGift: true,
+          giftCampaign: CostumeCampaign.autumn,
           lines: [(_) => 'Llegaron disfraces.'],
         ),
       ];
 
-      Future<SobraStore> store({required bool claimed}) async {
+      Future<SobraStore> store({required bool claimed, DateTime? date}) async {
         final store = await SobraStore.load(
-          now: () => DateTime(2026, 10, 28, 9),
+          now: () => date ?? DateTime(2026, 10, 28, 9),
         );
         await store.configureOnboarding(
           budgetCentavos: 600000,
@@ -354,7 +355,7 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      final giftNote = releaseNotes.firstWhere((note) => note.seasonalGift);
+      final giftNote = christmasReleaseNote;
       final notesGift = find.byKey(
         ValueKey('release-notes-gift-${giftNote.version}'),
       );
@@ -362,7 +363,10 @@ void main() {
       testWidgets('its note opens the gift after the card is gone', (
         tester,
       ) async {
-        await showNotes(tester, await store(claimed: false));
+        await showNotes(
+          tester,
+          await store(claimed: false, date: DateTime(2026, 12, 1)),
+        );
 
         // The gift note sits below newer releases, so scroll the list to it
         // rather than relying on the button already being on screen.
@@ -381,7 +385,10 @@ void main() {
       });
 
       testWidgets('its note drops the button once claimed', (tester) async {
-        await showNotes(tester, await store(claimed: true));
+        await showNotes(
+          tester,
+          await store(claimed: true, date: DateTime(2026, 12, 1)),
+        );
 
         expect(notesGift, findsNothing);
       });
@@ -399,7 +406,7 @@ void main() {
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
         final store = await SobraStore.load(
-          now: () => DateTime(2026, 10, 28, 9),
+          now: () => DateTime(2026, 12, 1, 9),
         );
         await store.configureOnboarding(
           budgetCentavos: 600000,
@@ -413,9 +420,7 @@ void main() {
           }),
           // The note that brought the gift, not the newest: a later release
           // with no gift of its own would leave this card without the button.
-          versionLoader: _reports(
-            releaseNotes.firstWhere((note) => note.seasonalGift).version,
-          ),
+          versionLoader: _reports(christmasReleaseNote.version),
         );
         await announcements.start();
         await tester.pumpWidget(
@@ -433,13 +438,17 @@ void main() {
           showReleaseAnnouncement(context, announcements: announcements),
         );
         await tester.pumpAndSettle();
-        final gift = find.byKey(const ValueKey('release-announcement-gift'));
-        final l10n = AppLocalizations.of(tester.element(gift));
-        final done = find.text(l10n.releaseAnnouncementDone);
-        await tester.ensureVisible(done);
-        expect(done.hitTestable(), findsOneWidget);
-        await tester.ensureVisible(gift);
-        await tester.tap(gift);
+        final action = find.byKey(const ValueKey('release-tour-next'));
+        expect(action.hitTestable(), findsOneWidget);
+        await tester.tap(action);
+        await tester.pumpAndSettle();
+        final l10n = AppLocalizations.of(tester.element(action));
+        expect(find.text(l10n.seasonalGiftView), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('release-tour-close')).hitTestable(),
+          findsOneWidget,
+        );
+        await tester.tap(action);
         await tester.pumpAndSettle();
         expect(
           find.byKey(const ValueKey('claim-seasonal-costumes')),
@@ -483,7 +492,7 @@ void main() {
       ReleaseNote(
         version: '1.1.0',
         releasedOn: DateTime(2026, 10, 28),
-        seasonalGift: true,
+        giftCampaign: CostumeCampaign.autumn,
         lines: [(_) => 'Llegaron disfraces.'],
       ),
     ];
@@ -541,11 +550,20 @@ void main() {
       final preferences = await _preferences();
       final announcements = await giftStarted(preferences);
 
-      await announcements.muteGiftCard();
+      await announcements.muteGiftCard(CostumeCampaign.autumn);
       expect(announcements.giftCardDue(canClaim: true, now: tomorrow), isFalse);
 
       final relaunch = await giftStarted(preferences);
       expect(relaunch.giftCardDue(canClaim: true, now: tomorrow), isFalse);
+    });
+
+    test('muting the autumn card still allows the December gift', () async {
+      final announcements = await giftStarted(await _preferences());
+      await announcements.muteGiftCard(CostumeCampaign.autumn);
+      final december = DateTime(2026, 12, 1);
+      expect(announcements.giftCardDue(canClaim: true, now: december), isTrue);
+      await announcements.muteGiftCard(CostumeCampaign.christmas);
+      expect(announcements.giftCardDue(canClaim: true, now: december), isFalse);
     });
 
     test('is not owed once the gift cannot be claimed', () async {
@@ -580,6 +598,34 @@ void main() {
         await tester.pumpAndSettle();
         return announcements;
       }
+
+      testWidgets(
+        'December daily card shows only Christmas art and opens the correct free gift',
+        (tester) async {
+          final store = await onboarded(now: DateTime(2026, 12, 15));
+          await showGiftCard(tester, store);
+          expect(find.text('Un regalo de Navidad'), findsOneWidget);
+          expect(find.text('Llegaron disfraces.'), findsNothing);
+          final next = find.byKey(const ValueKey('release-tour-next'));
+          expect(
+            find.image(AssetImage(ReleaseHighlight.christmasGift.asset)),
+            findsOneWidget,
+          );
+          await tester.tap(next);
+          await tester.pumpAndSettle();
+          expect(
+            find.image(AssetImage(ReleaseHighlight.christmasHome.asset)),
+            findsOneWidget,
+          );
+          expect(find.text('Ver regalo'), findsOneWidget);
+          await tester.tap(next);
+          await tester.pumpAndSettle();
+          expect(
+            find.text('Los 13 disfraces son tuyos para siempre'),
+            findsOneWidget,
+          );
+        },
+      );
 
       testWidgets('closed with the box ticked, it does not come back', (
         tester,

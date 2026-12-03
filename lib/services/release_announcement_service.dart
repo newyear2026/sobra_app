@@ -76,12 +76,13 @@ class ReleaseAnnouncements extends ChangeNotifier {
 
   /// The note that brought the seasonal gift, which the daily gift card
   /// carries whatever version is running.
-  ReleaseNote? get giftNote {
-    if (_runningVersion == null) return null;
+  ReleaseNote? giftNoteFor(CostumeCampaign? campaign) {
+    if (_runningVersion == null || campaign == null) return null;
     for (final note in _notes) {
-      if (note.seasonalGift) return note;
+      if (note.giftCampaign == campaign) return note;
     }
-    return null;
+    // The December campaign also runs on builds with no new release note.
+    return campaign == CostumeCampaign.christmas ? christmasReleaseNote : null;
   }
 
   /// Whether today's launch owes the gift card, apart from the version card.
@@ -90,8 +91,9 @@ class ReleaseAnnouncements extends ChangeNotifier {
   /// campaign's dates and whether the gift was claimed by any route.
   bool giftCardDue({required bool canClaim, required DateTime now}) =>
       canClaim &&
-      giftNote != null &&
-      _giftMutedCampaign != CharacterCostumes.campaignId &&
+      _runningVersion != null &&
+      giftNoteFor(CostumeCampaign.activeOn(now)) != null &&
+      _giftMutedCampaign != CostumeCampaign.activeOn(now)?.id &&
       _giftShownDay != _dayKey(now);
 
   static String _dayKey(DateTime moment) =>
@@ -170,10 +172,10 @@ class ReleaseAnnouncements extends ChangeNotifier {
 
   /// "Do not show again": no more gift cards for this campaign. The banners,
   /// the note's button and the last-day reminder stay.
-  Future<void> muteGiftCard() async {
-    if (_giftMutedCampaign == CharacterCostumes.campaignId) return;
-    _giftMutedCampaign = CharacterCostumes.campaignId;
-    await _save(_giftMutedKey, CharacterCostumes.campaignId);
+  Future<void> muteGiftCard(CostumeCampaign campaign) async {
+    if (_giftMutedCampaign == campaign.id) return;
+    _giftMutedCampaign = campaign.id;
+    await _save(_giftMutedKey, campaign.id);
     notifyListeners();
   }
 

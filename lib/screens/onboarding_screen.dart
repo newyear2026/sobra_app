@@ -48,7 +48,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       // must not write over what the user has typed since.
       // A figure for the user to write over, in the money they start with.
       final currency = SobraScope.of(context).currency;
-      _budgetController.text = amountFieldText(
+      _budgetController.text = AppLocalizations.of(context).amountText(
         currency,
         currency.suggestedBudgetUnits * Currency.minorUnitsPerUnit,
       );
@@ -115,7 +115,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Future<void> _continueFromBudget() async {
-    if (parseAmount(SobraScope.of(context).currency, _budgetController.text) ==
+    if (AppLocalizations.of(
+          context,
+        ).readAmount(SobraScope.of(context).currency, _budgetController.text) ==
         null) {
       _showError(AppLocalizations.of(context).onboardingBudgetAboveZero);
       return;
@@ -133,7 +135,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (_saving) return;
     final budget = skipBudget
         ? null
-        : parseAmount(SobraScope.of(context).currency, _budgetController.text);
+        : AppLocalizations.of(
+            context,
+          ).readAmount(SobraScope.of(context).currency, _budgetController.text);
     if (!skipBudget && budget == null) {
       _showError(AppLocalizations.of(context).onboardingBudgetAboveZero);
       return;
@@ -514,7 +518,7 @@ class _CharacterPickPage extends StatelessWidget {
           SizedBox(
             height: 46,
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: IconButton(
                 onPressed: onBack,
                 icon: const Icon(Icons.arrow_back),
@@ -969,9 +973,9 @@ class _BudgetSetupPage extends StatelessWidget {
         TextField(
           controller: controller,
           keyboardType: amountKeyboardType(SobraScope.of(context).currency),
-          inputFormatters: amountInputFormattersFor(
-            SobraScope.of(context).currency,
-          ),
+          inputFormatters: AppLocalizations.of(
+            context,
+          ).amountFormatters(SobraScope.of(context).currency),
           textAlign: TextAlign.center,
           style: const TextStyle(
             color: AppColors.teal,
@@ -980,7 +984,9 @@ class _BudgetSetupPage extends StatelessWidget {
           ),
           decoration: InputDecoration(
             prefixText: SobraScope.of(context).currency.symbol,
-            suffixText: SobraScope.of(context).currency.code,
+            suffixText: AppLocalizations.of(
+              context,
+            ).currencyUnit(SobraScope.of(context).currency),
           ),
         ),
         const SizedBox(height: 20),
@@ -1102,7 +1108,7 @@ class _ReadyPage extends StatelessWidget {
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                formatMoney(store.currency, todayCentavos),
+                l10n.money(store.currency, todayCentavos),
                 style: const TextStyle(
                   color: AppColors.teal,
                   fontSize: 44,
@@ -1151,7 +1157,9 @@ class _LevelBadge extends StatelessWidget {
               height: 36,
               child: Center(
                 child: Text(
-                  '${progress.level}',
+                  AppLocalizations.of(
+                    context,
+                  ).displayDigits('${progress.level}'),
                   style: pixelText(size: 17, bold: true, color: Colors.white),
                 ),
               ),
@@ -1396,7 +1404,7 @@ class _ProgressHeader extends StatelessWidget {
       children: [
         if (onBack != null)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: IconButton(
               onPressed: onBack,
               icon: const Icon(Icons.arrow_back),

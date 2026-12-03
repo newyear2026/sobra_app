@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'l10n/generated/app_localizations.dart';
+import 'l10n/gulf_numbers.dart';
 import 'models/language.dart';
 import 'screens/startup_screen.dart';
 import 'services/app_telemetry.dart';
@@ -90,10 +90,14 @@ class _SobraStartupState extends State<SobraStartup> {
       title: 'Sobrita',
       debugShowCheckedModeBanner: false,
       theme: buildSobraTheme(),
-      locale: languageCode == null ? null : Locale(languageCode),
+      locale: SobraLanguage.explicitLocale(
+        languageCode,
+        WidgetsBinding.instance.platformDispatcher.locale,
+      ),
       supportedLocales: SobraLanguage.supportedLocales,
+      localeListResolutionCallback: SobraLanguage.resolveLocales,
       localizationsDelegates: const [
-        AppLocalizations.delegate,
+        SobraLocalizationsDelegate(),
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,

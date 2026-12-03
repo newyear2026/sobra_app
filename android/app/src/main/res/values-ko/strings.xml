@@ -29,4 +29,7 @@
     <plurals name="widget_days">
         <item quantity="other">%d일</item>
     </plurals>
+    <string name="widget_axolotl_description">Sobrita 아홀로틀</string>
+    <string name="daily_reminder_channel_name">저녁 기록 알림</string>
+    <string name="daily_reminder_channel_description">선택한 친구가 오후 8시 30분에 기록을 알려줘요.</string>
 </resources>

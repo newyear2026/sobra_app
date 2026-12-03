@@ -37,6 +37,34 @@ void main() {
     expect(v1, isNot(v0), reason: 'the controller must advance');
   });
 
+  testWidgets('axolotl celebration finishes once and holds', (tester) async {
+    var completions = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: sobraLocalizationsDelegates,
+        supportedLocales: sobraSupportedLocales,
+        home: Center(
+          child: CharacterSprite(
+            characterId: 'axolotl',
+            role: CharacterMotionRole.success,
+            onComplete: () => completions++,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 2300));
+    expect(completions, 1);
+    final state = tester.state<State>(find.byType(CharacterSprite));
+    // ignore: avoid_dynamic_calls
+    expect((state as dynamic).debugControllerValue, 1);
+    await tester.pump(const Duration(seconds: 3));
+    expect(completions, 1);
+    // ignore: avoid_dynamic_calls
+    expect((state as dynamic).debugControllerValue, 1);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Inicio builds it running, not frozen', (tester) async {
     useSpanishDevice(tester);
     SharedPreferences.setMockInitialValues({});

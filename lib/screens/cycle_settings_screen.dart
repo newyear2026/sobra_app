@@ -283,8 +283,8 @@ Future<bool?> _askBudget(
   int suggested,
 ) {
   final l10n = AppLocalizations.of(context);
-  final current = formatMoney(store.currency, store.baseBudgetCentavos);
-  final proposed = formatMoney(store.currency, suggested);
+  final current = l10n.money(store.currency, store.baseBudgetCentavos);
+  final proposed = l10n.money(store.currency, suggested);
   return showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(

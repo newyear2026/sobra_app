@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
@@ -99,6 +100,9 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('ar', 'AE'),
+    Locale('ar', 'SA'),
     Locale('de'),
     Locale('en'),
     Locale('es'),
@@ -1427,6 +1431,12 @@ abstract class AppLocalizations {
   /// **'Tapete azul y crema'**
   String get roomBlueCreamRug;
 
+  /// No description provided for @roomCloudRug.
+  ///
+  /// In es, this message translates to:
+  /// **'Tapete de nube'**
+  String get roomCloudRug;
+
   /// No description provided for @roomLaunchSofa.
   ///
   /// In es, this message translates to:
@@ -1846,6 +1856,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Europa'**
   String get currencyRegionEurope;
+
+  /// No description provided for @currencyRegionMiddleEast.
+  ///
+  /// In es, this message translates to:
+  /// **'Oriente Medio'**
+  String get currencyRegionMiddleEast;
+
+  /// No description provided for @currencyAed.
+  ///
+  /// In es, this message translates to:
+  /// **'Dírham de los Emiratos'**
+  String get currencyAed;
+
+  /// No description provided for @currencySar.
+  ///
+  /// In es, this message translates to:
+  /// **'Riyal saudí'**
+  String get currencySar;
 
   /// No description provided for @currencyRegionAsiaPacific.
   ///
@@ -2404,12 +2432,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Te pasaste del presupuesto de {budget} de este ciclo'**
   String homeOverBudget(String budget);
-
-  /// No description provided for @homeDailyLimit.
-  ///
-  /// In es, this message translates to:
-  /// **'Límite de hoy {limit} · Quedan {remaining} en el ciclo'**
-  String homeDailyLimit(String limit, String remaining);
 
   /// No description provided for @homeFirstQuestLabel.
   ///
@@ -3086,13 +3108,13 @@ abstract class AppLocalizations {
   /// No description provided for @registerThisCycle.
   ///
   /// In es, this message translates to:
-  /// **'Este ciclo'**
+  /// **'Al presupuesto'**
   String get registerThisCycle;
 
   /// No description provided for @registerSaveIt.
   ///
   /// In es, this message translates to:
-  /// **'Guardarlo'**
+  /// **'A ahorros'**
   String get registerSaveIt;
 
   /// No description provided for @registerReceivedIn.
@@ -3898,30 +3920,6 @@ abstract class AppLocalizations {
   /// **'Guardamos las últimas {count} versiones.'**
   String releaseNotesRetention(int count);
 
-  /// No description provided for @releaseNote1015Penguin.
-  ///
-  /// In es, this message translates to:
-  /// **'Penguin ya está en la colección. Una compra única y se queda contigo.'**
-  String get releaseNote1015Penguin;
-
-  /// No description provided for @releaseNote1015Ads.
-  ///
-  /// In es, this message translates to:
-  /// **'Mejoramos la carga y la estabilidad de los anuncios con recompensa.'**
-  String get releaseNote1015Ads;
-
-  /// No description provided for @releaseNote1016Costumes.
-  ///
-  /// In es, this message translates to:
-  /// **'Llegaron 12 disfraces de temporada para tus amigos. Son gratis hasta el 3 de noviembre.'**
-  String get releaseNote1016Costumes;
-
-  /// No description provided for @releaseNote1016Keeps.
-  ///
-  /// In es, this message translates to:
-  /// **'Una vez recibidos, son tuyos para siempre.'**
-  String get releaseNote1016Keeps;
-
   /// No description provided for @releaseNote1017Delete.
   ///
   /// In es, this message translates to:
@@ -4281,12 +4279,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'La vez pasada: {amount}'**
   String fixedLastTime(String amount);
-
-  /// No description provided for @fixedTodayUnchanged.
-  ///
-  /// In es, this message translates to:
-  /// **'Tu gasto de hoy sigue en {amount}.'**
-  String fixedTodayUnchanged(String amount);
 
   /// A cash payment does leave the wallet, so the cash estimate moves even though the budget does not.
   ///
@@ -4749,6 +4741,126 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{character}, {costume}'**
   String costumeDescription(String character, String costume);
+
+  /// No description provided for @releaseTourChristmasOffer.
+  ///
+  /// In es, this message translates to:
+  /// **'Del 30 de noviembre al 31 de diciembre de 2026, recibe los 13 disfraces navideños juntos, gratis y sin ver anuncios.'**
+  String get releaseTourChristmasOffer;
+
+  /// No description provided for @releaseTourChristmasHomeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Viste a Miru para Navidad'**
+  String get releaseTourChristmasHomeTitle;
+
+  /// No description provided for @releaseTourChristmasChoose.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un amigo que ya tengas en Colección y toca «{action}».'**
+  String releaseTourChristmasChoose(String action);
+
+  /// No description provided for @releaseTourChristmasWear.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un disfraz y toca «{action}».'**
+  String releaseTourChristmasWear(String action);
+
+  /// No description provided for @releaseTourChristmasHome.
+  ///
+  /// In es, this message translates to:
+  /// **'En Inicio verás a tu amigo moverse con su nuevo disfraz.'**
+  String get releaseTourChristmasHome;
+
+  /// No description provided for @christmasGiftTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Un regalo de Navidad'**
+  String get christmasGiftTitle;
+
+  /// No description provided for @christmasGiftClaim.
+  ///
+  /// In es, this message translates to:
+  /// **'Recibir los disfraces navideños gratis'**
+  String get christmasGiftClaim;
+
+  /// No description provided for @costumeSanta.
+  ///
+  /// In es, this message translates to:
+  /// **'Papá Noel'**
+  String get costumeSanta;
+
+  /// No description provided for @costumeHollyBeret.
+  ///
+  /// In es, this message translates to:
+  /// **'Corona de acebo y boina'**
+  String get costumeHollyBeret;
+
+  /// No description provided for @costumeNutcracker.
+  ///
+  /// In es, this message translates to:
+  /// **'Cascanueces'**
+  String get costumeNutcracker;
+
+  /// No description provided for @costumeChristmasPresent.
+  ///
+  /// In es, this message translates to:
+  /// **'Regalo de Navidad'**
+  String get costumeChristmasPresent;
+
+  /// No description provided for @costumeReindeer.
+  ///
+  /// In es, this message translates to:
+  /// **'Reno de nariz roja'**
+  String get costumeReindeer;
+
+  /// No description provided for @costumeChristmasTree.
+  ///
+  /// In es, this message translates to:
+  /// **'Árbol de Navidad'**
+  String get costumeChristmasTree;
+
+  /// No description provided for @costumeGiftElf.
+  ///
+  /// In es, this message translates to:
+  /// **'Duende de los regalos'**
+  String get costumeGiftElf;
+
+  /// No description provided for @costumeChristmasPost.
+  ///
+  /// In es, this message translates to:
+  /// **'Cartero de Navidad'**
+  String get costumeChristmasPost;
+
+  /// No description provided for @costumeSnowFairy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hada de nieve'**
+  String get costumeSnowFairy;
+
+  /// No description provided for @costumeCaroler.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantante de villancicos'**
+  String get costumeCaroler;
+
+  /// No description provided for @costumeCocoaSweater.
+  ///
+  /// In es, this message translates to:
+  /// **'Suéter de cacao'**
+  String get costumeCocoaSweater;
+
+  /// No description provided for @costumeSnowman.
+  ///
+  /// In es, this message translates to:
+  /// **'Muñeco de nieve'**
+  String get costumeSnowman;
+
+  /// No description provided for @costumeStarlight.
+  ///
+  /// In es, this message translates to:
+  /// **'Luz de estrella navideña'**
+  String get costumeStarlight;
 
   /// No description provided for @seasonalGiftTitle.
   ///
@@ -5547,6 +5659,582 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ver el cierre completo'**
   String get goalCycleDetails;
+
+  /// No description provided for @goalItemsType.
+  ///
+  /// In es, this message translates to:
+  /// **'Varias cosas'**
+  String get goalItemsType;
+
+  /// No description provided for @goalItemsDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Un viaje o proyecto, con varias compras en una sola meta.'**
+  String get goalItemsDescription;
+
+  /// No description provided for @goalItemsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que vas a comprar'**
+  String get goalItemsTitle;
+
+  /// No description provided for @goalItemAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar cosa'**
+  String get goalItemAdd;
+
+  /// No description provided for @goalItemName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get goalItemName;
+
+  /// No description provided for @goalItemPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio previsto'**
+  String get goalItemPrice;
+
+  /// No description provided for @goalItemsOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar orden'**
+  String get goalItemsOrder;
+
+  /// No description provided for @goalItemsOrderHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que guardas llena primero lo de arriba.'**
+  String get goalItemsOrderHint;
+
+  /// No description provided for @goalItemReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya te alcanza'**
+  String get goalItemReady;
+
+  /// No description provided for @goalItemWaiting.
+  ///
+  /// In es, this message translates to:
+  /// **'En fila'**
+  String get goalItemWaiting;
+
+  /// No description provided for @goalItemPurchased.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprado'**
+  String get goalItemPurchased;
+
+  /// No description provided for @goalItemView.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver producto'**
+  String get goalItemView;
+
+  /// No description provided for @goalItemRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo compré'**
+  String get goalItemRecord;
+
+  /// No description provided for @goalItemsRemainingFunds.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinero disponible'**
+  String get goalItemsRemainingFunds;
+
+  /// No description provided for @goalItemsSpent.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya comprado'**
+  String get goalItemsSpent;
+
+  /// No description provided for @goalItemsProgressHint.
+  ///
+  /// In es, this message translates to:
+  /// **'El avance incluye lo que ya compraste.'**
+  String get goalItemsProgressHint;
+
+  /// No description provided for @goalItemsLedgerHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se registra como gasto de tu meta. Tu dinero de hoy y el presupuesto del ciclo no cambian. No lo registres otra vez.'**
+  String get goalItemsLedgerHint;
+
+  /// No description provided for @goalItemsViewLedger.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver movimientos'**
+  String get goalItemsViewLedger;
+
+  /// No description provided for @goalItemsManual.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto propio'**
+  String get goalItemsManual;
+
+  /// No description provided for @goalItemRemoveTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar esta cosa?'**
+  String get goalItemRemoveTitle;
+
+  /// No description provided for @goalItemRemoveBody.
+  ///
+  /// In es, this message translates to:
+  /// **'El total de tu meta cambiará. El dinero guardado se queda en la meta.'**
+  String get goalItemRemoveBody;
+
+  /// No description provided for @goalItemsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} cosas'**
+  String goalItemsCount(int count);
+
+  /// No description provided for @goalItemsPurchasedCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} compradas'**
+  String goalItemsPurchasedCount(int count);
+
+  /// No description provided for @goalItemShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan {amount}'**
+  String goalItemShort(String amount);
+
+  /// No description provided for @goalItemsTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Total de la meta: {amount}'**
+  String goalItemsTotal(String amount);
+
+  /// No description provided for @goalItemsAddRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega al menos una cosa.'**
+  String get goalItemsAddRequired;
+
+  /// No description provided for @goalItemsPurchaseSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Registraste la compra: {name}'**
+  String goalItemsPurchaseSaved(String name);
+
+  /// No description provided for @goalItemsOriginalPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio previsto: {amount}'**
+  String goalItemsOriginalPrice(String amount);
+
+  /// No description provided for @goalItemsPurchaseConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar compra'**
+  String get goalItemsPurchaseConfirm;
+
+  /// No description provided for @goalItemsLimit.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo 100 cosas por meta.'**
+  String get goalItemsLimit;
+
+  /// No description provided for @goalItemMoveUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Subir'**
+  String get goalItemMoveUp;
+
+  /// No description provided for @goalItemMoveDown.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajar'**
+  String get goalItemMoveDown;
+
+  /// No description provided for @releaseNote1020Goals.
+  ///
+  /// In es, this message translates to:
+  /// **'Añade varios artículos a una sola meta, ordénalos y consulta tus compras y el saldo restante.'**
+  String get releaseNote1020Goals;
+
+  /// No description provided for @releaseNote1020Companion.
+  ///
+  /// In es, this message translates to:
+  /// **'Llegaron Ajolote y el Tapete de nube. Desbloquea cada uno para siempre viendo 2 anuncios.'**
+  String get releaseNote1020Companion;
+
+  /// No description provided for @releaseTourGoalsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo lo que quieres,\nen una sola meta'**
+  String get releaseTourGoalsTitle;
+
+  /// No description provided for @releaseTourGoalsOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'Añade artículos y elige su orden'**
+  String get releaseTourGoalsOrder;
+
+  /// No description provided for @releaseTourGoalsTrack.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta tus compras y el saldo restante'**
+  String get releaseTourGoalsTrack;
+
+  /// No description provided for @releaseTourGoalsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Añade un artículo desde Mi meta'**
+  String get releaseTourGoalsHint;
+
+  /// No description provided for @releaseTourCompanionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Un nuevo amigo,\nun rincón más acogedor'**
+  String get releaseTourCompanionTitle;
+
+  /// No description provided for @releaseTourAxolotl.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajolote · Nuevo personaje'**
+  String get releaseTourAxolotl;
+
+  /// No description provided for @releaseTourCloudRug.
+  ///
+  /// In es, this message translates to:
+  /// **'Tapete de nube · Nueva decoración'**
+  String get releaseTourCloudRug;
+
+  /// No description provided for @releaseTourUnlockHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada uno es tuyo para siempre con 2 anuncios'**
+  String get releaseTourUnlockHint;
+
+  /// No description provided for @releaseTourHeadphones.
+  ///
+  /// In es, this message translates to:
+  /// **'Audífonos'**
+  String get releaseTourHeadphones;
+
+  /// No description provided for @releaseTourBook.
+  ///
+  /// In es, this message translates to:
+  /// **'Libro'**
+  String get releaseTourBook;
+
+  /// No description provided for @releaseTourBag.
+  ///
+  /// In es, this message translates to:
+  /// **'Mochila'**
+  String get releaseTourBag;
+
+  /// No description provided for @releaseTourNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get releaseTourNext;
+
+  /// No description provided for @releaseTourView.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver novedades en imágenes'**
+  String get releaseTourView;
+
+  /// Accessible page indicator in the illustrated release announcement.
+  ///
+  /// In es, this message translates to:
+  /// **'Página {page} de {total}'**
+  String releaseTourPage(int page, int total);
+
+  /// No description provided for @dailyReminderTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo estuvo tu día?'**
+  String get dailyReminderTitle;
+
+  /// No description provided for @dailyReminderBody.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Anotamos lo que gastaste hoy?'**
+  String get dailyReminderBody;
+
+  /// No description provided for @dailyReminderEncouragement.
+  ///
+  /// In es, this message translates to:
+  /// **'Un pequeño registro basta.'**
+  String get dailyReminderEncouragement;
+
+  /// No description provided for @dailyReminderRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar hoy'**
+  String get dailyReminderRecord;
+
+  /// No description provided for @dailyReminderLater.
+  ///
+  /// In es, this message translates to:
+  /// **'Más tarde'**
+  String get dailyReminderLater;
+
+  /// No description provided for @settingsDailyReminder.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorio de la noche'**
+  String get settingsDailyReminder;
+
+  /// No description provided for @settingsDailyReminderHint.
+  ///
+  /// In es, this message translates to:
+  /// **'A las 20:30, hora local. Si ya registraste algo hoy, no te avisamos.'**
+  String get settingsDailyReminderHint;
+
+  /// No description provided for @dailyReminderDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Permite las notificaciones de Sobrita en los ajustes del teléfono.'**
+  String get dailyReminderDenied;
+
+  /// Inicio headline label for a monthly cycle: money left in the current cycle.
+  ///
+  /// In es, this message translates to:
+  /// **'Te queda este mes'**
+  String get homeLeftMonthly;
+
+  /// Inicio headline label for a quincena (1st–15th, 16th–end).
+  ///
+  /// In es, this message translates to:
+  /// **'Te queda esta quincena'**
+  String get homeLeftSemiMonthly;
+
+  /// Inicio headline label for a 14-day cycle.
+  ///
+  /// In es, this message translates to:
+  /// **'Te queda en estas dos semanas'**
+  String get homeLeftBiweekly;
+
+  /// Inicio headline label for a weekly cycle.
+  ///
+  /// In es, this message translates to:
+  /// **'Te queda esta semana'**
+  String get homeLeftWeekly;
+
+  /// Inicio headline label for a cycle with no fixed payday. {date} is the cycle's last day, short.
+  ///
+  /// In es, this message translates to:
+  /// **'Te queda hasta el {date}'**
+  String homeLeftUntil(String date);
+
+  /// Short widget label for the monthly headline.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes'**
+  String get homeLeftShortMonthly;
+
+  /// Short widget label for the quincena headline.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta quincena'**
+  String get homeLeftShortSemiMonthly;
+
+  /// Short widget label for the 14-day headline.
+  ///
+  /// In es, this message translates to:
+  /// **'Dos semanas'**
+  String get homeLeftShortBiweekly;
+
+  /// Short widget label for the weekly headline.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana'**
+  String get homeLeftShortWeekly;
+
+  /// Short widget label for a cycle with no fixed payday.
+  ///
+  /// In es, this message translates to:
+  /// **'Al {date}'**
+  String homeLeftShortUntil(String date);
+
+  /// Under the Inicio headline: how much of the cycle budget is spent.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevas {spent} de {budget}'**
+  String homeBudgetSpent(String spent, String budget);
+
+  /// Under the Inicio headline: the cycle's last day and the days left. {days} is already formatted, e.g. '29 días'.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta el {date} · {days}'**
+  String homeCycleEnds(String date, String days);
+
+  /// Inicio tile title: what can still be spent today.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy puedes gastar'**
+  String get homeTodayTile;
+
+  /// Inicio today tile: today's limit and what was spent today.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite de hoy {limit} · gastaste {spent}'**
+  String homeTodayLimitSpent(String limit, String spent);
+
+  /// Inicio today tile when nothing was spent today.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite de hoy {limit}'**
+  String homeTodayLimitOnly(String limit);
+
+  /// Inicio today tile when today is used up: tomorrow's allowance.
+  ///
+  /// In es, this message translates to:
+  /// **'Mañana vuelve a {amount}'**
+  String homeTodayRefill(String amount);
+
+  /// Inicio today tile when today is used up on the cycle's last day.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy cierra el ciclo'**
+  String get homeTodayLastDay;
+
+  /// Inicio tile title: income put into savings during the current cycle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorro del ciclo'**
+  String get homeSavedTile;
+
+  /// Inicio savings tile: progress of the active savings goal.
+  ///
+  /// In es, this message translates to:
+  /// **'{percent} % de tu meta'**
+  String homeSavedGoal(String percent);
+
+  /// Inicio savings tile without a goal: what the figure counts.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos que guardaste'**
+  String get homeSavedHint;
+
+  /// Inicio/Presupuesto before the projection is shown. {date} is when it starts, short.
+  ///
+  /// In es, this message translates to:
+  /// **'Verás tu cierre estimado desde el {date}'**
+  String homeProjectionPending(String date);
+
+  /// Second line of the pending projection note.
+  ///
+  /// In es, this message translates to:
+  /// **'Con unos días más de registros será más justo.'**
+  String get homeProjectionPendingWhy;
+
+  /// Inicio line: fixed-expense payments made this cycle, which never touch the budget.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos fijos pagados este ciclo: {amount}'**
+  String homeFixedPaid(String amount);
+
+  /// Inicio card on the first day of a new cycle.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezó un ciclo nuevo'**
+  String get homeNewCycleTitle;
+
+  /// New-cycle card: the previous cycle closed with money left.
+  ///
+  /// In es, this message translates to:
+  /// **'El anterior cerró con {amount} de sobra.'**
+  String homeNewCycleLeft(String amount);
+
+  /// New-cycle card: the previous cycle closed over budget.
+  ///
+  /// In es, this message translates to:
+  /// **'El anterior cerró {amount} por encima del presupuesto.'**
+  String homeNewCycleOver(String amount);
+
+  /// Snackbar after recording an everyday expense.
+  ///
+  /// In es, this message translates to:
+  /// **'Registraste un gasto de {amount}'**
+  String savedExpenseToast(String amount);
+
+  /// Snackbar second line: the headline figure before and after. {label} is the headline label, e.g. 'Te queda este mes'.
+  ///
+  /// In es, this message translates to:
+  /// **'{label}: de {from} a {to}'**
+  String savedLeftChange(String label, String from, String to);
+
+  /// Why the budget did not move after a fixed payment. {amount} is what is left in the cycle.
+  ///
+  /// In es, this message translates to:
+  /// **'Es un gasto fijo: lo que te queda ({amount}) no cambia'**
+  String savedFixedSame(String amount);
+
+  /// Snackbar after income added to the cycle budget.
+  ///
+  /// In es, this message translates to:
+  /// **'Sumaste {amount} a tu presupuesto'**
+  String savedIncomeBudgetToast(String amount);
+
+  /// Snackbar after income put into savings.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardaste {amount} en tus ahorros'**
+  String savedIncomeSavingsToast(String amount);
+
+  /// Before/after of the cycle budget, in the income form and its snackbar.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto: de {from} a {to}'**
+  String budgetChange(String from, String to);
+
+  /// Before/after of this cycle's savings, in the income form and its snackbar.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorro del ciclo: de {from} a {to}'**
+  String savingsChange(String from, String to);
+
+  /// Before/after of the active goal's progress in percent.
+  ///
+  /// In es, this message translates to:
+  /// **'Meta: del {from} % al {to} %'**
+  String goalPercentChange(String from, String to);
+
+  /// Income form choice: add the income to this cycle's budget.
+  ///
+  /// In es, this message translates to:
+  /// **'Sumar a mi presupuesto'**
+  String get registerAddToBudget;
+
+  /// Explains the add-to-budget choice.
+  ///
+  /// In es, this message translates to:
+  /// **'Tendrás más para gastar este ciclo'**
+  String get registerAddToBudgetHint;
+
+  /// Income form choice: put the income into savings.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardarlo en ahorros'**
+  String get registerPutInSavings;
+
+  /// Explains the savings choice.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu presupuesto no cambia; se suma a tus ahorros'**
+  String get registerPutInSavingsHint;
+
+  /// Income form button when the income goes to the budget.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar ingreso'**
+  String get registerSaveIncome;
+
+  /// New-goal form: fills the starting amount with savings recorded earlier this cycle, which a goal created today would not count. {amount} is formatted money.
+  ///
+  /// In es, this message translates to:
+  /// **'Sumar lo que ya guardaste este ciclo ({amount})'**
+  String goalStartingSuggest(String amount);
 }
 
 class _AppLocalizationsDelegate
@@ -5560,6 +6248,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) => <String>[
+    'ar',
     'de',
     'en',
     'es',
@@ -5574,8 +6263,24 @@ class _AppLocalizationsDelegate
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+country codes are specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      {
+        switch (locale.countryCode) {
+          case 'AE':
+            return AppLocalizationsArAe();
+          case 'SA':
+            return AppLocalizationsArSa();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
     case 'de':
       return AppLocalizationsDe();
     case 'en':

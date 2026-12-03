@@ -6,12 +6,15 @@ import 'package:flutter/services.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import '../l10n/labels.dart';
+import '../l10n/gulf_numbers.dart';
 import '../models/currency.dart';
 import '../models/pay_schedule.dart';
 import '../state/sobra_store.dart';
 import '../models/expense_entry.dart';
 import '../models/income_entry.dart';
 import '../theme/app_theme.dart';
+
+export '../l10n/gulf_numbers.dart' show RegionalAppNumbers;
 
 /// U+2212. The typographic minus, so a negative amount lines up with the
 /// digits around it. ASCII `-` is a hyphen and renders narrower.
@@ -29,13 +32,28 @@ const kPixelBottomBarHeight = 72.0;
 
 /// Writes an amount of minor units the way Sobra shows money.
 ///
-/// The separators come from the currency rather than the locale: $15.000 COP
-/// and $15,000 MXN are each how that money is written where it is spent,
-/// whichever language the screen is in. See [Currency.decimalComma].
+/// Gulf Arabic uses regional digits and separators for every ledger currency.
+/// Other locales use the separators defined by [Currency.decimalComma].
 ///
-/// [showCode] drops the currency code for figures that sit beside another one
-/// already carrying it, such as the two halves of a category limit.
-String formatMoney(Currency currency, int minorUnits, {bool showCode = true}) {
+/// Set [showCode] to false for a compact amount beside a labeled figure.
+String formatMoney(
+  Currency currency,
+  int minorUnits, {
+  bool showCode = true,
+  GulfNumbers? region,
+}) {
+  if (region != null) {
+    final number = _regionalAmount(
+      currency,
+      minorUnits.abs(),
+      region,
+      fixedFraction: showCode,
+    );
+    final signed = minorUnits < 0 ? '\u061c$minusSign$number' : number;
+    return showCode
+        ? '\u200f$signed\u00a0${region.unit(currency)}\u200f'
+        : signed;
+  }
   final absolute = minorUnits.abs();
   return '${minorUnits < 0 ? minusSign : ''}${currency.symbol}'
       '${_wholePart(currency, absolute)}${_decimalPart(currency, absolute)}'
@@ -55,9 +73,34 @@ String formatMoney(Currency currency, int minorUnits, {bool showCode = true}) {
 /// has to: the field cannot hold half a yen, so leaving the hidden half in
 /// place would make the amount saved disagree with the one on screen. Only
 /// figures relabelled out of a currency that had decimals carry one.
-String amountFieldText(Currency currency, int minorUnits) {
+String amountFieldText(
+  Currency currency,
+  int minorUnits, {
+  GulfNumbers? region,
+}) {
   final absolute = minorUnits.abs();
+  if (region != null) {
+    return _regionalAmount(currency, absolute, region);
+  }
   return '${_wholePart(currency, absolute)}${_decimalPart(currency, absolute)}';
+}
+
+/// Full Gulf currency amounts show both fractional digits. Compact figures
+/// and editable whole amounts can omit a zero fraction.
+String _regionalAmount(
+  Currency currency,
+  int absolute,
+  GulfNumbers region, {
+  bool fixedFraction = false,
+}) {
+  final whole = _wholePart(currency, absolute, separator: ',');
+  final minor = absolute % Currency.minorUnitsPerUnit;
+  final includeFraction =
+      currency.decimalDigits > 0 && (fixedFraction || minor != 0);
+  final fraction = includeFraction
+      ? '.${minor.toString().padLeft(2, '0')}'
+      : '';
+  return region.amountDigits('$whole$fraction');
 }
 
 /// The grouped digits ahead of the decimal point.
@@ -68,14 +111,15 @@ String amountFieldText(Currency currency, int minorUnits) {
 /// be losing the user's money rather than rounding it. Integer arithmetic on
 /// purpose — a figure of money has no business passing through a double on
 /// its way to the screen.
-String _wholePart(Currency currency, int absolute) => _groupDigits(
-  (currency.decimalDigits == 0
-          ? (absolute + Currency.minorUnitsPerUnit ~/ 2) ~/
-                Currency.minorUnitsPerUnit
-          : absolute ~/ Currency.minorUnitsPerUnit)
-      .toString(),
-  currency.groupSeparator,
-);
+String _wholePart(Currency currency, int absolute, {String? separator}) =>
+    _groupDigits(
+      (currency.decimalDigits == 0
+              ? (absolute + Currency.minorUnitsPerUnit ~/ 2) ~/
+                    Currency.minorUnitsPerUnit
+              : absolute ~/ Currency.minorUnitsPerUnit)
+          .toString(),
+      separator ?? currency.groupSeparator,
+    );
 
 /// The decimal point and what stands behind it, or nothing when a currency
 /// writes no decimals and nothing when there are none to write.
@@ -98,6 +142,17 @@ String _groupDigits(String digits, [String separator = ',']) => digits
 String _swapSeparators(String text) =>
     text.replaceAllMapped(RegExp('[.,]'), (m) => m[0] == '.' ? ',' : '.');
 
+// A pasted Arabic currency abbreviation contains periods of its own. Remove
+// it before parsing separators. Each digit substitution preserves IME offsets.
+String _normalizeArabicDigits(String text, bool decimalComma) => text
+    .replaceAll(RegExp(r'د\.إ\.|ر\.س\.'), '')
+    .replaceAllMapped(RegExp('[٠-٩۰-۹٫٬]'), (match) {
+      final unit = match[0]!.codeUnitAt(0);
+      if (unit == 0x066B) return decimalComma ? ',' : '.';
+      if (unit == 0x066C) return decimalComma ? '.' : ',';
+      return (unit - (unit >= 0x06F0 ? 0x06F0 : 0x0660)).toString();
+    });
+
 /// The most digits an amount may carry ahead of the decimal point.
 ///
 /// Twelve is past any figure a household budget holds, and it keeps the
@@ -119,7 +174,9 @@ const _maxAmountDigits = 12;
 /// only mean the decimal point and there is only ever one of it. What the
 /// field shows is what gets registered.
 class AmountInputFormatter extends TextInputFormatter {
-  const AmountInputFormatter(this.currency);
+  const AmountInputFormatter(this.currency, {this.region});
+
+  final GulfNumbers? region;
 
   /// The currency the field is labelled in, which decides whether a decimal
   /// separator means anything here. In the yen it does not, and one typed is
@@ -131,7 +188,23 @@ class AmountInputFormatter extends TextInputFormatter {
     TextEditingValue oldValue,
     TextEditingValue newValue,
   ) {
-    if (!currency.decimalComma) return _format(oldValue, newValue);
+    // Grouping is inserted automatically. An explicitly typed Arabic
+    // thousands separator is never a request for a decimal point.
+    final inserted = _insertedAt(oldValue.text, newValue.text);
+    if (inserted >= 0 && newValue.text[inserted] == '٬') return oldValue;
+    final decimalComma = region == null && currency.decimalComma;
+    oldValue = oldValue.copyWith(
+      text: _normalizeArabicDigits(oldValue.text, decimalComma),
+    );
+    newValue = newValue.copyWith(
+      text: _normalizeArabicDigits(newValue.text, decimalComma),
+    );
+    if (!decimalComma) {
+      final result = _format(oldValue, newValue);
+      return region == GulfNumbers.saudi
+          ? result.copyWith(text: region!.amountDigits(result.text))
+          : result;
+    }
     TextEditingValue swapped(TextEditingValue value) =>
         value.copyWith(text: _swapSeparators(value.text));
     return swapped(_format(swapped(oldValue), swapped(newValue)));
@@ -294,8 +367,32 @@ class AmountInputFormatter extends TextInputFormatter {
 }
 
 /// What every amount field runs its input through. See [AmountInputFormatter].
-List<TextInputFormatter> amountInputFormattersFor(Currency currency) =>
-    <TextInputFormatter>[AmountInputFormatter(currency)];
+List<TextInputFormatter> amountInputFormattersFor(
+  Currency currency, {
+  GulfNumbers? region,
+}) => <TextInputFormatter>[AmountInputFormatter(currency, region: region)];
+
+extension LocalizedLedgerAmounts on AppLocalizations {
+  String money(Currency currency, int minorUnits, {bool showCode = true}) =>
+      formatMoney(
+        currency,
+        minorUnits,
+        showCode: showCode,
+        region: gulfNumbers,
+      );
+
+  String amountText(Currency currency, int minorUnits) =>
+      amountFieldText(currency, minorUnits, region: gulfNumbers);
+
+  List<TextInputFormatter> amountFormatters(Currency currency) =>
+      amountInputFormattersFor(currency, region: gulfNumbers);
+
+  int? readAmount(Currency currency, String text) =>
+      parseAmount(currency, text, region: gulfNumbers);
+
+  int? readNonNegativeAmount(Currency currency, String text) =>
+      parseNonNegativeAmount(currency, text, region: gulfNumbers);
+}
 
 /// The keyboard an amount field asks for.
 ///
@@ -368,11 +465,13 @@ String? _normalizeAmount(String input) {
 ///
 /// Counts the centavos out of the digits rather than multiplying a double by
 /// a hundred, which is how 0.001 used to come back as an amount of nothing.
-int? _parseMinorUnits(Currency currency, String input) {
+int? _parseMinorUnits(Currency currency, String input, GulfNumbers? region) {
   // Read 1.234,56 as 1,234.56, so that $15.000 CLP is fifteen thousand and
   // not fifteen with three digits of change.
+  final decimalComma = region == null && currency.decimalComma;
+  input = _normalizeArabicDigits(input, decimalComma);
   final normalized = _normalizeAmount(
-    currency.decimalComma ? _swapSeparators(input) : input,
+    decimalComma ? _swapSeparators(input) : input,
   );
   if (normalized == null) return null;
   final negative = normalized.startsWith('-');
@@ -398,13 +497,17 @@ int? _parseMinorUnits(Currency currency, String input) {
   return negative ? -minorUnits : minorUnits;
 }
 
-int? parseAmount(Currency currency, String input) {
-  final value = _parseMinorUnits(currency, input);
+int? parseAmount(Currency currency, String input, {GulfNumbers? region}) {
+  final value = _parseMinorUnits(currency, input, region);
   return value == null || value <= 0 ? null : value;
 }
 
-int? parseNonNegativeAmount(Currency currency, String input) {
-  final value = _parseMinorUnits(currency, input);
+int? parseNonNegativeAmount(
+  Currency currency,
+  String input, {
+  GulfNumbers? region,
+}) {
+  final value = _parseMinorUnits(currency, input, region);
   return value == null || value < 0 ? null : value;
 }
 
@@ -878,7 +981,9 @@ class PixelSwitch extends StatelessWidget {
             border: Border.all(color: AppColors.ink, width: 2.5),
           ),
           child: Align(
-            alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: value
+                ? AlignmentDirectional.centerEnd
+                : AlignmentDirectional.centerStart,
             child: Container(
               width: knob,
               height: knob,

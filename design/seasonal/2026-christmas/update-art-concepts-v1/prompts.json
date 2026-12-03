@@ -1,0 +1,29 @@
+[
+  {
+    "file": "01-open-the-gift.png",
+    "references": [
+      "../concepts-v1/01-michi.png",
+      "../miru-revisions-v1/02-holly-bell-beret.png",
+      "../concepts-v1/13-axolotl.png"
+    ],
+    "prompt": "A completely text-free 3:2 landscape illustration for the art area of Sobrita's in-app Christmas update announcement. A premium illustrated game gift card, the emotional beat is the instant a Christmas present opens. Use the three supplied cutouts as exact model sheets: first is Michi the dark navy-and-cream cat with three cream forehead stripes, amber eyes, a floppy star-marked ear, red Santa hat and cape, and teal collar with square gold buckle. Second is Miru the apricot poodle with a tiny cranberry beret, holly wreath collar, gold-edged red bow and bell; third is the smiling pink axolotl with side gills and star-tipped cap and cape. Feature all three outfits accurately, Michi a little larger in the center, Miru left and axolotl right. A single big open ivory gift box with a wide cranberry ribbon sits low in the frame; low front lip lets collars and bows show, three happy characters look out together; detached lid resting at an angle at the lower right. The gift box conveys the gift of the outfits. Scene tightly art-directed with broad uncluttered warm ivory background, spruce green wrapping tissue, a couple large gold four-point stars and small evergreen tips at the outer corners. Strong silhouette, thick midnight pixel-edged outline, warm amber eyes, careful soft pixel shading faithful to game sprites, high contrast at 320px. Front view, generous breathing room, all ears and hats fit. Single unified image, no borders, no letters, no numerals, no text, no UI, no mockup around the illustration, no logos or watermarks. Illustrate a festive gift, do not show money or ads."
+  },
+  {
+    "file": "02-christmas-stamps.png",
+    "references": [
+      "../concepts-v1/03-schnauzer.png",
+      "../concepts-v1/06-alpaca.png",
+      "../concepts-v1/08-platypus.png",
+      "../concepts-v1/09-rabbit.png"
+    ],
+    "prompt": "A distinct editorial concept for a text-free Christmas costume collection illustration in Sobrita's mobile update card, 3:2 landscape. A playful philatelic keepsake: four big ivory perforated postage stamps arranged in two rows of two on a dark evergreen paper envelope with a very small exposed red-and-cream airmail stripe in one corner. Crop tightly on the group of stamps, let each stamp occupy one quadrant. Very slight hand-placed tilts without overlap over any portrait, NO extra stamps. Each single oversized waist-up portrait is faithful to its respective supplied game character model sheet: top left Yoshi the grey schnauzer with tall red/navy/gold nutcracker uniform, top right Lana the cream alpaca with golden star on forehead and evergreen Christmas-tree costume with round red ornaments (show several tiers); bottom left Pico the warm brown platypus in postal cap, scarf and mailbag, bottom right Bunny the grey and cream rabbit, with upright ears, delicate star tiara and light blue snowflake cape with gold clasp. Clean large faces, costumes visible and contented expressions. Colored stamp fields in buttercream gold, pale mint, muted coral and ice blue. A single blind-embossed abstract postmark made only of curved lines at the envelope edge for crafted texture. Fine soft-shaded pixel-art and very dark outlines on characters exactly like reference; tactile graphic hierarchy and restrained paper texture on materials. Mobile legibility, subtly detailed, cozy and collected, strong graphic contrast. This is a decorative illustration, not a feature or inventory UI. Absolutely no lettering, value, country name, numbering, writing, caption, icons for prices, text, watermark, controls or printed words anywhere (even on stamps and envelope)."
+  },
+  {
+    "file": "03-miru-comes-home.png",
+    "references": [
+      "../miru-revisions-v1/02-holly-bell-beret.png",
+      "../implementation/03-home-miru.png"
+    ],
+    "prompt": "A cozy text-free 3:2 landscape update-card illustration for Sobrita explaining choosing a costume in the collection and wearing it at home. Make the right two thirds a sunny illustrated room based on the second reference's actual room art ONLY: cream wall, simple two-sash window with teal curtains and a pale blue skyline, warm pale-oak floorboards and a small lavender rectangular rug. The first reference is the exact model for Miru, the apricot poodle, tiny cranberry beret perched on viewer's left, dark teal collar with gold buckle, green holly wreath, gold-trimmed red bow and small gold bell. Show ONE full-sized Miru on the rug, smiling with bright amber eyes, turning their head slightly with one ear swinging and a couple of subtle movement ticks at the bell or tail. On the left, a single flat ivory collection tile with a teal check in its upper corner illustrates the selected item: a clean softly shaded illustration of the matching tiny beret and holly collar/ribbon/bell displayed together as an outfit on a simple ivory mount, no extra animal. A short stepped rightward teal arrow between tile and room makes the swap self-explanatory, like a textless instruction vignette. The left field is softly mint tinted. Match the warm pixel art of the original Sobrita game, large and intentional shapes, strong dark-navy contours contrasting with light background. Strong horizontal composition reads instantly at phone width. Maintain the original character's body proportions; dog remains clearly bigger than the left tile. Use screenshot as reference ONLY for the room background hue and architecture. No app chrome, no toolbar, no buttons, no copy from screenshot, no balance, numbers, letters, words, speech bubbles, labels, no multiple exposures, no duplicated limbs, no fake additional unlockable decorations, no watermark."
+  }
+]

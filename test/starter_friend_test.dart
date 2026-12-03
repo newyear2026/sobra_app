@@ -6,6 +6,7 @@ import 'package:sobra_app/models/expense_entry.dart';
 import 'package:sobra_app/models/pay_schedule.dart';
 import 'package:sobra_app/state/sobra_store.dart';
 import 'support/localizations.dart';
+import 'support/home_scroll.dart';
 
 void main() {
   late DateTime now;
@@ -53,7 +54,7 @@ void main() {
     expect(find.text('Miru espera en la puerta'), findsOneWidget);
     expect(find.text('Llega con 3 días con registros'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Llamar ya con 2 anuncios · 0/2'));
+    await scrollHomeTo(tester, find.text('Llamar ya con 2 anuncios · 0/2'));
     await tester.tap(find.text('Llamar ya con 2 anuncios · 0/2'));
     await tester.pumpAndSettle();
 

@@ -27,6 +27,7 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -42,9 +43,8 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        // Meta App Events, read by AndroidManifest.xml. Debug and profile runs
-        // send nothing, the same default the Firebase telemetry keeps, so a
-        // developer's phone never counts as an install from a Meta ad.
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Enables the Meta privacy gate in release only; SDK auto-start is always off.
         manifestPlaceholders["metaAppEventsEnabled"] = "false"
     }
 
@@ -77,8 +77,17 @@ flutter {
 }
 
 dependencies {
+    // Decode UMP's applicable GPP sections using the IAB's official codec.
+    implementation("com.iabgpp:iabgpp-encoder:4.0.0")
+    // Same SDK versions as the Flutter mediation plugins; needed for their privacy APIs.
+    implementation("com.unity3d.ads:unity-ads:4.20.1")
+    implementation("com.vungle:vungle-ads:7.7.9")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
     // Install and open events for Meta app-install campaigns. Core only: no
     // Facebook Login or sharing. The SDK initializes itself from the manifest
-    // and reads the Play Install Referrer, so no Dart code calls it.
+    // and reads the Play Install Referrer after MetaPrivacy permits initialization.
     implementation("com.facebook.android:facebook-core:18.3.0")
 }

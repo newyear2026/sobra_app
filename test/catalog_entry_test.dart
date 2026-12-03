@@ -8,7 +8,7 @@ void main() {
   test('Michi and Miru are starters; companions have one unlock route', () {
     final entries = CatalogPreviewData.characters;
 
-    expect(entries, hasLength(16));
+    expect(entries, hasLength(17));
     expect(
       entries.where(
         (entry) => entry.unlockMethod == CatalogUnlockMethod.included,
@@ -31,7 +31,7 @@ void main() {
       entries.where(
         (entry) => entry.unlockMethod == CatalogUnlockMethod.rewardedAd,
       ),
-      hasLength(9),
+      hasLength(10),
     );
     // The ordinary character tier: two views, back to back if wanted.
     final schnauzer = entries.firstWhere((entry) => entry.id == 'schnauzer');
@@ -181,6 +181,7 @@ void main() {
         RoomDecorAssets.blueCreamRugId: 'level 6',
         RoomDecorAssets.ivorySofaId: 'level 8',
         RoomDecorAssets.bronzeLanternLampId: 'level 10',
+        RoomDecorAssets.cloudRugId: 'ad 2',
         RoomDecorAssets.wallClockId: 'ad 1',
         RoomDecorAssets.trailingPlantId: 'ad 1',
         RoomDecorAssets.shelfBooksId: 'ad 1',

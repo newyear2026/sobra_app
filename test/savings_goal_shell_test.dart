@@ -7,10 +7,12 @@ import 'package:sobra_app/models/expense_entry.dart';
 import 'package:sobra_app/models/income_entry.dart';
 import 'package:sobra_app/models/pay_schedule.dart';
 import 'package:sobra_app/screens/app_shell.dart';
+import 'package:sobra_app/screens/home_screen.dart';
 import 'package:sobra_app/screens/savings_goal_screen.dart';
 import 'package:sobra_app/state/sobra_store.dart';
 import 'package:sobra_app/theme/app_theme.dart';
 
+import 'support/home_scroll.dart';
 import 'support/localizations.dart';
 
 class _Clock {
@@ -81,6 +83,10 @@ Future<void> _pumpShell(WidgetTester tester, SobraStore store) async {
 
 Future<void> _tap(WidgetTester tester, String key) async {
   final finder = find.byKey(ValueKey(key));
+  if (finder.evaluate().isEmpty &&
+      find.byType(HomeScreen).evaluate().isNotEmpty) {
+    await scrollHomeTo(tester, finder);
+  }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
@@ -148,6 +154,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.activeSavingsGoal, isNull);
     expect(store.savingsGoalProgressCentavos, 0);
+    await scrollHomeTo(
+      tester,
+      find.byKey(const ValueKey('savings-goal-empty')),
+    );
     expect(find.byKey(const ValueKey('savings-goal-empty')), findsOneWidget);
     expect(find.byType(Dialog), findsNothing);
     expect(tester.takeException(), isNull);
@@ -172,6 +182,10 @@ void main() {
     expect(store.pendingSavingsGoalCompletionId, isNull);
     await _tap(tester, 'goal-completion-confirm');
     expect(find.byType(Dialog), findsNothing);
+    await scrollHomeTo(
+      tester,
+      find.byKey(const ValueKey('savings-goal-complete-icon')),
+    );
     expect(
       find.byKey(const ValueKey('savings-goal-complete-icon')),
       findsOneWidget,

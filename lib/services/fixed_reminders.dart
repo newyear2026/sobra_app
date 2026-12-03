@@ -130,7 +130,7 @@ String _amount(
   Currency currency,
   RecurringExpense expense,
 ) {
-  final amount = formatMoney(currency, expense.amountCentavos);
+  final amount = l10n.money(currency, expense.amountCentavos);
   return expense.isVariable ? l10n.fixedApprox(amount) : amount;
 }
 

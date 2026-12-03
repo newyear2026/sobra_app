@@ -214,6 +214,10 @@ object SobraWidgetUpdater {
                 R.drawable.widget_schnauzer_1, R.drawable.widget_schnauzer_2,
                 R.drawable.widget_schnauzer_3, R.drawable.widget_schnauzer_4,
             )
+            "axolotl" -> intArrayOf(
+                R.drawable.widget_axolotl_1, R.drawable.widget_axolotl_2,
+                R.drawable.widget_axolotl_3, R.drawable.widget_axolotl_4,
+            )
             "guinea-pig" -> intArrayOf(
                 R.drawable.widget_guinea_pig_1, R.drawable.widget_guinea_pig_2,
                 R.drawable.widget_guinea_pig_3, R.drawable.widget_guinea_pig_4,
@@ -237,6 +241,7 @@ object SobraWidgetUpdater {
             "poodle" -> R.string.widget_poodle_description
             "schnauzer" -> R.string.widget_schnauzer_description
             "guinea-pig" -> R.string.widget_guinea_pig_description
+            "axolotl" -> R.string.widget_axolotl_description
             else -> R.string.widget_cat_description
         })
         frameIds.forEachIndexed { index, id ->
@@ -262,7 +267,7 @@ object SobraWidgetUpdater {
     // Read the same bundled atlas and crop metadata Flutter uses. No duplicate
     // full-resolution Android resources, and the binder receives only small
     // rendered frames. A failed/unknown pack falls back to the base companion.
-    private var costumeLayouts: JSONObject? = null
+    private val costumeLayouts = mutableMapOf<String, JSONObject>()
 
     private fun applyCostume(
         context: Context,
@@ -272,13 +277,16 @@ object SobraWidgetUpdater {
     ): Boolean {
         if (characterId == null) return false
         val preferences = preferences(context)
-        if (preferences.getString("costumeId", "") != "autumn-2026-$characterId") {
-            return false
+        val folder = when (preferences.getString("costumeId", "")) {
+            "autumn-2026-$characterId" -> "autumn_2026/motion_v2"
+            "christmas-2026-$characterId" -> "christmas_2026"
+            else -> return false
         }
         return try {
-            val layouts = costumeLayouts ?: context.assets.open(
-                "flutter_assets/assets/costumes/autumn_2026/motion_v2/layout.json",
-            ).bufferedReader().use { JSONObject(it.readText()) }.also { costumeLayouts = it }
+            val layouts = costumeLayouts.getOrPut(folder) {
+                context.assets.open("flutter_assets/assets/costumes/$folder/layout.json")
+                    .bufferedReader().use { JSONObject(it.readText()) }
+            }
             val layout = layouts.optJSONObject(characterId)
                 ?.optJSONObject(if (summary) "positive" else "idle") ?: return false
             val poses = layout.getJSONArray("sources")
@@ -359,7 +367,9 @@ object SobraWidgetUpdater {
     private fun copy(preferences: SharedPreferences, key: String): String? =
         preferences.getString(key, null)?.takeIf { it.isNotEmpty() }
 
-    // Over budget the figure is the cycle's deficit, not the day's room.
+    // The figure is what is left in the cycle, as on Inicio; the app sends a
+    // label named after the pay schedule. Before it has, the fallback is the
+    // generic cycle wording, never "left today".
     private fun todayLabel(
         context: Context,
         preferences: SharedPreferences,
@@ -376,10 +386,10 @@ object SobraWidgetUpdater {
                 ?: context.getString(R.string.widget_cycle_balance)
         } else if (short) {
             copy(preferences, "todayLeftShortText")
-                ?: context.getString(R.string.widget_today_remaining_short)
+                ?: context.getString(R.string.widget_cycle_balance_short)
         } else {
             copy(preferences, "todayLeftText")
-                ?: context.getString(R.string.widget_today_remaining)
+                ?: context.getString(R.string.widget_cycle_balance)
         }
     }
 
@@ -403,7 +413,7 @@ object SobraWidgetUpdater {
         preferences.getString("noAmountText", null)?.takeIf { it.isNotEmpty() } ?: "\$—"
 
     private fun currencyCode(preferences: SharedPreferences): String =
-        preferences.getString("currencyCode", null)?.takeIf { it.isNotEmpty() } ?: "MXN"
+        copy(preferences, "currencyLabel") ?: copy(preferences, "currencyCode") ?: "MXN"
 
     private fun money(centavos: Long): String {
         val negative = centavos < 0

@@ -22,6 +22,23 @@ void main() {
 
   Future<SobraStore> loadStore() => SobraStore.load(now: () => now);
 
+  test(
+    'privacy pause replaces the native creative without resetting its impression cap',
+    () async {
+      final store = await loadStore();
+      final ads = NativeAds(store: store, graceDays: 0)..setSdkReady(true);
+      ads.startVisit();
+      final oldVisit = ads.visitId;
+      ads.recordImpression();
+      ads.setSdkReady(false);
+      expect(ads.shouldPlace, isFalse);
+      ads.setSdkReady(true);
+      expect(ads.visitId, isNot(oldVisit));
+      expect(ads.canOffer, isFalse);
+      await pumpEventQueue();
+    },
+  );
+
   test('native ads wait through the configured install grace period', () async {
     final store = await loadStore();
     final ads = NativeAds(store: store, graceDays: 7)..setSdkReady(true);

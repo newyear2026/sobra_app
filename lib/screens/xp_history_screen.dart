@@ -194,17 +194,17 @@ class _XpEventCard extends StatelessWidget {
               if (budget != null)
                 _DetailRow(
                   label: l10n.xpDetailBudget,
-                  value: formatMoney(currency, budget),
+                  value: l10n.money(currency, budget),
                 ),
               if (spent != null)
                 _DetailRow(
                   label: l10n.xpDetailSpent,
-                  value: formatMoney(currency, spent),
+                  value: l10n.money(currency, spent),
                 ),
               if (budget != null && spent != null)
                 _DetailRow(
                   label: l10n.xpDetailResult,
-                  value: formatMoney(currency, budget - spent),
+                  value: l10n.money(currency, budget - spent),
                 ),
               _DetailRow(
                 label: l10n.xpDetailRule,

@@ -12,6 +12,8 @@ void main() {
     });
 
     test('the euro area and the dollar countries', () {
+      expect(Currency.forCountry('ae'), Currency.aed);
+      expect(Currency.forCountry('SA'), Currency.sar);
       expect(Currency.forCountry('ES'), Currency.eur);
       expect(Currency.forCountry('BG'), Currency.eur);
       expect(Currency.forCountry('EC'), Currency.usd);

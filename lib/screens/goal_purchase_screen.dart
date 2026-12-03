@@ -29,9 +29,15 @@ class GoalPurchaseResult {
 /// moves to the history (see [SobraStore.recordSavingsGoalPurchase]). Only
 /// saved money can be spent here; the store refuses anything above it.
 class GoalPurchaseScreen extends StatefulWidget {
-  const GoalPurchaseScreen({super.key, required this.goal, this.readPrice});
+  const GoalPurchaseScreen({
+    super.key,
+    required this.goal,
+    this.item,
+    this.readPrice,
+  });
 
   final SavingsGoal goal;
+  final SavingsGoalItem? item;
 
   /// Reads the product page again. Tests pass a fake; the app opens the
   /// same in-app browser the goal was created with.
@@ -56,13 +62,16 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
     if (_initialized) return;
     _initialized = true;
     final store = SobraScope.of(context);
-    final saved = store.savingsGoalProgressCentavos;
+    final saved = widget.item == null
+        ? store.savingsGoalProgressCentavos
+        : store.savingsGoalAvailableCentavos;
     // The list price when it fits; otherwise everything saved, which the
     // user lowers to what the till actually said.
-    final suggested = widget.goal.targetCentavos <= saved
-        ? widget.goal.targetCentavos
-        : saved;
-    _amount.text = amountFieldText(store.currency, suggested);
+    final target = widget.item?.targetCentavos ?? widget.goal.targetCentavos;
+    final suggested = target <= saved ? target : saved;
+    _amount.text = AppLocalizations.of(
+      context,
+    ).amountText(store.currency, suggested);
   }
 
   @override
@@ -72,7 +81,9 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
   }
 
   Future<void> _readPrice() async {
-    final url = safeGoalUrl(widget.goal.productUrl);
+    final url = safeGoalUrl(
+      widget.item == null ? widget.goal.productUrl : widget.item!.productUrl,
+    );
     if (url == null || _reading || _saving) return;
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -94,9 +105,9 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
           // Never relabel a price in another currency as the user's money.
           _priceNote = l10n.goalCurrencyMismatch(result.currencyCode ?? '?');
         } else {
-          _amount.text = amountFieldText(currency, price);
+          _amount.text = l10n.amountText(currency, price);
           _priceNote = l10n.goalPurchasePriceRead(
-            formatMoney(currency, price, showCode: false),
+            l10n.money(currency, price, showCode: false),
           );
         }
       });
@@ -115,12 +126,14 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
     if (_saving || _reading) return;
     final store = SobraScope.of(context);
     final l10n = AppLocalizations.of(context);
-    final saved = store.savingsGoalProgressCentavos;
-    final amount = parseAmount(store.currency, _amount.text);
+    final saved = widget.item == null
+        ? store.savingsGoalProgressCentavos
+        : store.savingsGoalAvailableCentavos;
+    final amount = l10n.readAmount(store.currency, _amount.text);
     if (amount == null || amount <= 0 || amount > saved) {
       setState(
         () => _error = l10n.goalPurchaseTooMuch(
-          formatMoney(store.currency, saved, showCode: false),
+          l10n.money(store.currency, saved, showCode: false),
         ),
       );
       return;
@@ -135,11 +148,18 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
     final recorded = await guardStoreWrite(
       messenger,
       l10n,
-      () => store.recordSavingsGoalPurchase(
-        goalId: widget.goal.id,
-        amountCentavos: amount,
-        paymentMethod: _payment,
-      ),
+      () => widget.item == null
+          ? store.recordSavingsGoalPurchase(
+              goalId: widget.goal.id,
+              amountCentavos: amount,
+              paymentMethod: _payment,
+            )
+          : store.recordSavingsGoalItemPurchase(
+              goalId: widget.goal.id,
+              itemId: widget.item!.id,
+              amountCentavos: amount,
+              paymentMethod: _payment,
+            ),
     );
     if (!mounted) return;
     setState(() => _saving = false);
@@ -147,7 +167,11 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text(l10n.goalPurchaseRecorded(widget.goal.name))),
+        SnackBar(
+          content: Text(
+            l10n.goalPurchaseRecorded(widget.item?.name ?? widget.goal.name),
+          ),
+        ),
       );
     navigator.pop(
       GoalPurchaseResult(
@@ -161,16 +185,21 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
     final l10n = AppLocalizations.of(context);
     final store = SobraScope.of(context);
     final currency = store.currency;
-    String money(int value) => formatMoney(currency, value, showCode: false);
+    String money(int value) => l10n.money(currency, value, showCode: false);
     final goal = widget.goal;
-    final saved = store.savingsGoalProgressCentavos;
-    final typed = parseAmount(currency, _amount.text) ?? 0;
+    final saved = widget.item == null
+        ? store.savingsGoalProgressCentavos
+        : store.savingsGoalAvailableCentavos;
+    final typed = l10n.readAmount(currency, _amount.text) ?? 0;
     final left = saved - typed;
     final busy = _saving || _reading;
-    final canReadPrice = safeGoalUrl(goal.productUrl) != null;
+    final item = widget.item;
+    final canReadPrice =
+        safeGoalUrl(item == null ? goal.productUrl : item.productUrl) != null;
     return PopScope(
       canPop: !_saving,
       child: Scaffold(
+        backgroundColor: AppColors.surface,
         body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
@@ -178,7 +207,9 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 PixelTopBar(
-                  title: l10n.goalPurchaseTitle,
+                  title: item == null
+                      ? l10n.goalPurchaseTitle
+                      : l10n.goalItemsPurchaseConfirm,
                   onBack: () {
                     if (!_saving) Navigator.pop(context);
                   },
@@ -186,8 +217,15 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
                 const SizedBox(height: 18),
                 Row(
                   children: [
-                    if (goal.kind == SavingsGoalKind.product) ...[
-                      GoalProductThumbnail(url: goal.imageUrl, size: 56),
+                    if (item != null ||
+                        goal.kind == SavingsGoalKind.product) ...[
+                      GoalProductThumbnail(
+                        url: item == null ? goal.imageUrl : item.imageUrl,
+                        size: 56,
+                        icon: item == null
+                            ? Icons.flag_outlined
+                            : Icons.shopping_bag_outlined,
+                      ),
                       const SizedBox(width: 12),
                     ],
                     Expanded(
@@ -195,14 +233,17 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            goal.name,
+                            item?.name ?? goal.name,
                             style: pixelText(
                               size: 18,
                               bold: true,
                               color: AppColors.tealInk,
                             ),
                           ),
-                          if (goal.merchantName case final merchant?) ...[
+                          if ((item == null
+                                  ? goal.merchantName
+                                  : item.merchantName)
+                              case final merchant?) ...[
                             const SizedBox(height: 2),
                             Text(
                               merchant,
@@ -217,28 +258,40 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
                     ),
                   ],
                 ),
+                if (item != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    goal.name,
+                    style: pixelText(size: 14, color: AppColors.muted),
+                  ),
+                ],
                 const SizedBox(height: 20),
                 TextField(
                   key: const ValueKey('goal-purchase-amount'),
                   controller: _amount,
                   enabled: !busy,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  inputFormatters: [AmountInputFormatter(currency)],
+                  keyboardType: amountKeyboardType(currency),
+                  inputFormatters: l10n.amountFormatters(currency),
                   decoration: InputDecoration(
                     labelText: l10n.goalPurchaseAmount,
                     prefixText: currency.symbol,
-                    suffixText: currency.code,
+                    suffixText: l10n.currencyUnit(currency),
                     helperText: l10n.goalPurchaseAmountHelper(money(saved)),
                     helperMaxLines: 2,
                   ),
                   onChanged: (_) => setState(() => _error = null),
                 ),
+                if (item != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.goalItemsOriginalPrice(money(item.targetCentavos)),
+                    style: pixelText(size: 13, color: AppColors.muted),
+                  ),
+                ],
                 if (canReadPrice) ...[
                   const SizedBox(height: 6),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       key: const ValueKey('goal-purchase-read-price'),
                       onPressed: busy ? null : _readPrice,
@@ -319,7 +372,9 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          l10n.goalPurchaseOutsideBudget,
+                          item == null
+                              ? l10n.goalPurchaseOutsideBudget
+                              : l10n.goalItemsLedgerHint,
                           style: pixelText(
                             size: 13,
                             color: AppColors.tealInk,
@@ -341,11 +396,13 @@ class _GoalPurchaseScreenState extends State<GoalPurchaseScreen> {
                 const SizedBox(height: 20),
                 PixelButton(
                   key: const ValueKey('goal-purchase-confirm'),
-                  label: l10n.goalPurchaseConfirm,
+                  label: item == null
+                      ? l10n.goalPurchaseConfirm
+                      : l10n.goalItemsPurchaseConfirm,
                   maxLines: 2,
                   onPressed: busy ? null : () => _confirm(startNext: false),
                 ),
-                if (left > 0 && typed > 0) ...[
+                if (item == null && left > 0 && typed > 0) ...[
                   const SizedBox(height: 12),
                   PixelButton(
                     key: const ValueKey('goal-purchase-confirm-next'),

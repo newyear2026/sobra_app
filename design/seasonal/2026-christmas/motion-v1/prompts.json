@@ -1,0 +1,704 @@
+[
+  {
+    "id": "michi",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/01-michi.png",
+    "label": "미치 · 산타",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "poodle",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/miru-revisions-v1/02-holly-bell-beret.png",
+    "label": "미루 · 리스와 베레모",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted.  Keep the tiny viewer-left beret, green holly wreath, right berries, red bow and dangling gold bell on the left ribbon; the bell gently follows head motion."
+  },
+  {
+    "id": "schnauzer",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/03-schnauzer.png",
+    "label": "요시 · 호두까기 병정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "guinea-pig",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/04-guinea-pig.png",
+    "label": "쿠키 · 크리스마스 선물",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "capybara",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/05-capybara.png",
+    "label": "트란키 · 루돌프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "alpaca",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/06-alpaca.png",
+    "label": "라나 · 크리스마스 트리",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "raccoon",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/07-raccoon.png",
+    "label": "반디 · 선물 엘프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "platypus",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/08-platypus.png",
+    "label": "피코 · 크리스마스 우체부",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "rabbit",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/09-rabbit.png",
+    "label": "버니 · 눈꽃 요정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "penguin",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/10-penguin.png",
+    "label": "펭귄 · 캐럴 합창단",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "quokka",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/11-quokka.png",
+    "label": "쿼카 · 코코아 니트",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "maltese",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/12-maltese.png",
+    "label": "해피 · 꼬마 눈사람",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "axolotl",
+    "role": "idle",
+    "count": 8,
+    "duration": 2800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/13-axolotl.png",
+    "label": "아홀로틀 · 크리스마스 별빛",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Quiet breathing and a slow genuine eyelid blink. First and last pose are resting, eyes open. The middle frames go from half-closed to shut to open. A very slight questioning head tilt and one small ear, tail or accessory follow-through while the feet stay planted. "
+  },
+  {
+    "id": "michi",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/01-michi.png",
+    "label": "미치 · 산타",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. light little kitten steps with opposite paw swings, cream paws and curled tail clearly separated"
+  },
+  {
+    "id": "poodle",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/miru-revisions-v1/02-holly-bell-beret.png",
+    "label": "미루 · 리스와 베레모",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. alternating puppy trot in place with four short legs, dangling gold bell follows head tilt a fraction late, low red beret stays tucked left; keep seated for non-walks"
+  },
+  {
+    "id": "schnauzer",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/03-schnauzer.png",
+    "label": "요시 · 호두까기 병정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. small proud marching trot"
+  },
+  {
+    "id": "guinea-pig",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/04-guinea-pig.png",
+    "label": "쿠키 · 크리스마스 선물",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. a quick tiny guinea-pig shuffle, grounded and low, short pink feet peeking from present tunic, not a walking cardboard box"
+  },
+  {
+    "id": "capybara",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/05-capybara.png",
+    "label": "트란키 · 루돌프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. gentle slow four-legged trot of capybara, head and antlers follow, scarf sways"
+  },
+  {
+    "id": "alpaca",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/06-alpaca.png",
+    "label": "라나 · 크리스마스 트리",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. four slim ungulate legs perform a slow walk, knees bend naturally under the poncho; ears twitch and the tree's baubles follow gently"
+  },
+  {
+    "id": "raccoon",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/07-raccoon.png",
+    "label": "반디 · 선물 엘프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. lightfoot raccoon stepping with an alternating diagonal paw and trailing banded tail, bell at hat tip"
+  },
+  {
+    "id": "platypus",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/08-platypus.png",
+    "label": "피코 · 크리스마스 우체부",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. low waddling walk on webbed feet; flat tail counterbalances and mail bag follows"
+  },
+  {
+    "id": "rabbit",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/09-rabbit.png",
+    "label": "버니 · 눈꽃 요정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. rabbit takes short hop-steps, long ears follow and lag, both feet return to ground"
+  },
+  {
+    "id": "penguin",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/10-penguin.png",
+    "label": "펭귄 · 캐럴 합창단",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. penguin waddles left-right with alternate webbed feet and swinging flippers; crest remains yellow"
+  },
+  {
+    "id": "quokka",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/11-quokka.png",
+    "label": "쿼카 · 코코아 니트",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. quokka takes short bouncing steps on hind legs, tail counterbalances"
+  },
+  {
+    "id": "maltese",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/12-maltese.png",
+    "label": "해피 · 꼬마 눈사람",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. small Maltese trot with soft ear-flop, striped scarf and jaunty little snowman hat"
+  },
+  {
+    "id": "axolotl",
+    "role": "activity",
+    "count": 12,
+    "duration": 1800,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/13-axolotl.png",
+    "label": "아홀로틀 · 크리스마스 별빛",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Walk in place through a full left-right gait cycle, alternating foot contact, passing strides, clear knee or hock bend, no whole-body camera translation. Finish on the starting foot phase. axolotl takes short little shuffling steps, three pairs of gills gently fan and the curved tail sways"
+  },
+  {
+    "id": "michi",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/01-michi.png",
+    "label": "미치 · 산타",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "poodle",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/miru-revisions-v1/02-holly-bell-beret.png",
+    "label": "미루 · 리스와 베레모",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable.  Keep the tiny viewer-left beret, green holly wreath, right berries, red bow and dangling gold bell on the left ribbon; the bell gently follows head motion."
+  },
+  {
+    "id": "schnauzer",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/03-schnauzer.png",
+    "label": "요시 · 호두까기 병정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "guinea-pig",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/04-guinea-pig.png",
+    "label": "쿠키 · 크리스마스 선물",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "capybara",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/05-capybara.png",
+    "label": "트란키 · 루돌프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "alpaca",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/06-alpaca.png",
+    "label": "라나 · 크리스마스 트리",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "raccoon",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/07-raccoon.png",
+    "label": "반디 · 선물 엘프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "platypus",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/08-platypus.png",
+    "label": "피코 · 크리스마스 우체부",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "rabbit",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/09-rabbit.png",
+    "label": "버니 · 눈꽃 요정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "penguin",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/10-penguin.png",
+    "label": "펭귄 · 캐럴 합창단",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable.  Its original mug or carol book rests on the floor to the opposite side for this entire action, leaving paws or flippers free."
+  },
+  {
+    "id": "quokka",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/11-quokka.png",
+    "label": "쿼카 · 코코아 니트",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable.  Its original mug or carol book rests on the floor to the opposite side for this entire action, leaving paws or flippers free."
+  },
+  {
+    "id": "maltese",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/12-maltese.png",
+    "label": "해피 · 꼬마 눈사람",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "axolotl",
+    "role": "processing",
+    "count": 12,
+    "duration": 3600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/13-axolotl.png",
+    "label": "아홀로틀 · 크리스마스 별빛",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Mental calculation: a small turquoise pocket calculator sits on the ground beside the nearest paw, flipper or hoof in EVERY frame. Look down at it, reach to press one key, release, glance upwards in thought, return. Leave natural anatomy recognizable. Exactly the normal limbs. Calculator stays in exactly one position. Numbers need not be readable. "
+  },
+  {
+    "id": "michi",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/01-michi.png",
+    "label": "미치 · 산타",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "poodle",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/miru-revisions-v1/02-holly-bell-beret.png",
+    "label": "미루 · 리스와 베레모",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin.  Keep the tiny viewer-left beret, green holly wreath, right berries, red bow and dangling gold bell on the left ribbon; the bell gently follows head motion."
+  },
+  {
+    "id": "schnauzer",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/03-schnauzer.png",
+    "label": "요시 · 호두까기 병정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "guinea-pig",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/04-guinea-pig.png",
+    "label": "쿠키 · 크리스마스 선물",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "capybara",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/05-capybara.png",
+    "label": "트란키 · 루돌프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "alpaca",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/06-alpaca.png",
+    "label": "라나 · 크리스마스 트리",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "raccoon",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/07-raccoon.png",
+    "label": "반디 · 선물 엘프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "platypus",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/08-platypus.png",
+    "label": "피코 · 크리스마스 우체부",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "rabbit",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/09-rabbit.png",
+    "label": "버니 · 눈꽃 요정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "penguin",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/10-penguin.png",
+    "label": "펭귄 · 캐럴 합창단",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin.  Its original mug or carol book rests on the floor to the opposite side for this entire action, leaving paws or flippers free."
+  },
+  {
+    "id": "quokka",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/11-quokka.png",
+    "label": "쿼카 · 코코아 니트",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin.  Its original mug or carol book rests on the floor to the opposite side for this entire action, leaving paws or flippers free."
+  },
+  {
+    "id": "maltese",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/12-maltese.png",
+    "label": "해피 · 꼬마 눈사람",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "axolotl",
+    "role": "positive",
+    "count": 12,
+    "duration": 4000,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/13-axolotl.png",
+    "label": "아홀로틀 · 크리스마스 별빛",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Saving: one warm gold coin standing on edge beside one little coral piggy bank, both on ground in every frame. The companion gently nudges that same coin up to the bank slot with one paw, flipper or muzzle, pauses happily, and draws it back to prepare the next loop; do not drop or duplicate the coin. "
+  },
+  {
+    "id": "michi",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/01-michi.png",
+    "label": "미치 · 산타",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "poodle",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/miru-revisions-v1/02-holly-bell-beret.png",
+    "label": "미루 · 리스와 베레모",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects.  Keep the tiny viewer-left beret, green holly wreath, right berries, red bow and dangling gold bell on the left ribbon; the bell gently follows head motion."
+  },
+  {
+    "id": "schnauzer",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/03-schnauzer.png",
+    "label": "요시 · 호두까기 병정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "guinea-pig",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/04-guinea-pig.png",
+    "label": "쿠키 · 크리스마스 선물",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "capybara",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/05-capybara.png",
+    "label": "트란키 · 루돌프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "alpaca",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/06-alpaca.png",
+    "label": "라나 · 크리스마스 트리",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "raccoon",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/07-raccoon.png",
+    "label": "반디 · 선물 엘프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "platypus",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/08-platypus.png",
+    "label": "피코 · 크리스마스 우체부",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "rabbit",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/09-rabbit.png",
+    "label": "버니 · 눈꽃 요정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "penguin",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/10-penguin.png",
+    "label": "펭귄 · 캐럴 합창단",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "quokka",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/11-quokka.png",
+    "label": "쿼카 · 코코아 니트",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "maltese",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/12-maltese.png",
+    "label": "해피 · 꼬마 눈사람",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "axolotl",
+    "role": "success",
+    "count": 12,
+    "duration": 2200,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/13-axolotl.png",
+    "label": "아홀로틀 · 크리스마스 별빛",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 12 separate full-body drawings arranged in a strict FOUR column by 3 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Celebrate with a single small joyful leap: gather low, bend knees, push up, all feet raised and open happy face at peak, front limbs lift, descend, touch down, return to original resting pose. Clothing reacts with a secondary upward flick and settles. No additional confetti or detached effects. "
+  },
+  {
+    "id": "michi",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/01-michi.png",
+    "label": "미치 · 산타",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "poodle",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/miru-revisions-v1/02-holly-bell-beret.png",
+    "label": "미루 · 리스와 베레모",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props.  Keep the tiny viewer-left beret, green holly wreath, right berries, red bow and dangling gold bell on the left ribbon; the bell gently follows head motion."
+  },
+  {
+    "id": "schnauzer",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/03-schnauzer.png",
+    "label": "요시 · 호두까기 병정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "guinea-pig",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/04-guinea-pig.png",
+    "label": "쿠키 · 크리스마스 선물",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "capybara",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/05-capybara.png",
+    "label": "트란키 · 루돌프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "alpaca",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/06-alpaca.png",
+    "label": "라나 · 크리스마스 트리",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "raccoon",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/07-raccoon.png",
+    "label": "반디 · 선물 엘프",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "platypus",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/08-platypus.png",
+    "label": "피코 · 크리스마스 우체부",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "rabbit",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/09-rabbit.png",
+    "label": "버니 · 눈꽃 요정",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "penguin",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/10-penguin.png",
+    "label": "펭귄 · 캐럴 합창단",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "quokka",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/11-quokka.png",
+    "label": "쿼카 · 코코아 니트",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "maltese",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/12-maltese.png",
+    "label": "해피 · 꼬마 눈사람",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  },
+  {
+    "id": "axolotl",
+    "role": "warning",
+    "count": 8,
+    "duration": 1600,
+    "ref": "/Users/jaewook/dev_app/sobra_app/design/seasonal/2026-christmas/concepts-v1/13-axolotl.png",
+    "label": "아홀로틀 · 크리스마스 별빛",
+    "prompt": "Production game animation sprite sheet. The supplied reference is the approved Sobrita Christmas costume: reproduce this exact same character in every cell with identical fur/skin, face, eye colors, marks, proportions, palette, clothing/accessories on same side, fine dark pixel outline and expressive shaded pixel-art. One continuous motion, not alternative designs. Fixed orthographic camera, same angle and scale as reference, smooth sequential hand-drawn key poses with clear locally moving anatomy. The full character appears EXACTLY ONCE PER CELL, all paws, tail, hat and ornaments completely inside its cell with generous 12% transparent padding on all sides, same floor line within each row. Flat, truly TRANSPARENT alpha background in cells and gutters, absolutely no floor, text, frame numbers, borders or grid lines. Consistent body volume. Avoid extra limbs; when props are involved the character can interact with just one paw or muzzle. Exactly 8 separate full-body drawings arranged in a strict FOUR column by 2 row rectangular evenly spaced grid read left-to-right. Row-major frames are consecutive. Gentle concerned reaction: from calm expression, eyes glance down, eyebrows tilt sympathetically, shoulders lower, head tips a few degrees, ears or gills droop softly. End in a readable concerned held pose rather than smiling or resetting. No alarm icons or props. "
+  }
+]

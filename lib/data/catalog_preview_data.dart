@@ -130,6 +130,15 @@ abstract final class CatalogPreviewData {
       rewardedAdTarget: 2,
     ),
     CatalogEntry(
+      id: 'axolotl',
+      name: 'Axolotl',
+      kind: CatalogKind.character,
+      unlockMethod: CatalogUnlockMethod.rewardedAd,
+      visual: CatalogVisual.axolotl,
+      assetPath: 'assets/characters/axolotl/idle-8.webp',
+      rewardedAdTarget: 2,
+    ),
+    CatalogEntry(
       id: 'character-03',
       name: 'Personaje 03',
       kind: CatalogKind.character,
@@ -268,6 +277,15 @@ abstract final class CatalogPreviewData {
       requiredLevel: 10,
     ),
     // Small pieces take one ad, the larger ones two.
+    CatalogEntry(
+      id: RoomDecorAssets.cloudRugId,
+      name: 'Cloud rug',
+      kind: CatalogKind.item,
+      unlockMethod: CatalogUnlockMethod.rewardedAd,
+      visual: CatalogVisual.rug,
+      assetPath: RoomDecorAssets.cloudRug,
+      rewardedAdTarget: 2,
+    ),
     CatalogEntry(
       id: RoomDecorAssets.wallClockId,
       name: 'Reloj de pared',

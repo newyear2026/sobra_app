@@ -97,6 +97,14 @@ const characterTopRows = <String, Map<CharacterMotionRole, int>>{
     CharacterMotionRole.success: 16,
     CharacterMotionRole.warning: 33,
   },
+  'axolotl': {
+    CharacterMotionRole.idle: 44,
+    CharacterMotionRole.activity: 44,
+    CharacterMotionRole.processing: 44,
+    CharacterMotionRole.positive: 44,
+    CharacterMotionRole.success: 24,
+    CharacterMotionRole.warning: 44,
+  },
   'penguin': {
     CharacterMotionRole.idle: 78,
     CharacterMotionRole.activity: 81,

@@ -10,6 +10,7 @@ enum SobraLanguage {
   automatic(null),
   spanish('es'),
   english('en'),
+  arabic('ar'),
   portuguese('pt'),
   german('de'),
   french('fr'),
@@ -57,7 +58,35 @@ enum SobraLanguage {
   static List<Locale> get supportedLocales => [
     for (final language in [english, ...available.where((l) => l != english)])
       if (language.code != null) Locale(language.code!),
+    const Locale('ar', 'AE'),
+    const Locale('ar', 'SA'),
   ];
+
+  static Locale resolveLocales(
+    List<Locale>? preferred,
+    Iterable<Locale> supported,
+  ) {
+    final language = basicLocaleListResolution(
+      preferred,
+      supported.where((locale) => locale.countryCode == null),
+    );
+    if (language.languageCode == 'ar' && preferred != null) {
+      for (final locale in preferred) {
+        if (locale.languageCode == 'ar') return explicitLocale('ar', locale)!;
+      }
+    }
+    return language;
+  }
+
+  /// Picking Arabic changes the language while preserving the phone's region.
+  static Locale? explicitLocale(String? code, Locale device) {
+    if (code == null) return null;
+    if (code == 'ar' &&
+        (device.countryCode == 'AE' || device.countryCode == 'SA')) {
+      return Locale('ar', device.countryCode);
+    }
+    return Locale(code);
+  }
 
   /// Reads a stored code, ignoring one this build cannot show.
   ///

@@ -1,13 +1,113 @@
 /// Two entry paths share the same saved amount and progress calculation.
 enum SavingsGoalKind { amount, product }
 
+/// An ordered purchase within one shared savings goal. The planned price is
+/// retained after purchase so undo can restore the original plan.
+class SavingsGoalItem {
+  SavingsGoalItem({
+    required this.id,
+    required String name,
+    required this.targetCentavos,
+    this.productUrl,
+    this.imageUrl,
+    this.merchantName,
+    this.purchaseExpenseId,
+    this.purchaseCentavos,
+    this.purchasedAt,
+  }) : name = name.trim() {
+    if (id.isEmpty ||
+        id.length > 256 ||
+        this.name.isEmpty ||
+        this.name.runes.length > 60 ||
+        targetCentavos <= 0 ||
+        targetCentavos > SavingsGoal.maxAmountCentavos ||
+        (merchantName?.runes.length ?? 0) > 80) {
+      throw ArgumentError('Invalid goal item');
+    }
+    for (final url in [productUrl, imageUrl]) {
+      if (url != null && !SavingsGoal.isSupportedUrl(url)) {
+        throw ArgumentError('Invalid goal item URL');
+      }
+    }
+    final bought = purchaseExpenseId != null;
+    if (bought != (purchaseCentavos != null) ||
+        bought != (purchasedAt != null) ||
+        (bought &&
+            (purchaseExpenseId!.isEmpty ||
+                purchaseExpenseId!.length > 256 ||
+                purchaseCentavos! <= 0 ||
+                purchaseCentavos! > SavingsGoal.maxAmountCentavos ||
+                purchasedAt!.year < 1900 ||
+                purchasedAt!.year > 9999))) {
+      throw ArgumentError('Invalid goal item purchase');
+    }
+  }
+
+  final String id;
+  final String name;
+  final int targetCentavos;
+  final String? productUrl;
+  final String? imageUrl;
+  final String? merchantName;
+  final String? purchaseExpenseId;
+  final int? purchaseCentavos;
+  final DateTime? purchasedAt;
+  bool get isPurchased => purchaseExpenseId != null;
+  int get effectiveTargetCentavos => purchaseCentavos ?? targetCentavos;
+
+  SavingsGoalItem withPurchase({
+    String? expenseId,
+    int? amount,
+    DateTime? at,
+  }) => SavingsGoalItem(
+    id: id,
+    name: name,
+    targetCentavos: targetCentavos,
+    productUrl: productUrl,
+    imageUrl: imageUrl,
+    merchantName: merchantName,
+    purchaseExpenseId: expenseId,
+    purchaseCentavos: amount,
+    purchasedAt: at,
+  );
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'name': name,
+    'targetCentavos': targetCentavos,
+    'productUrl': productUrl,
+    'imageUrl': imageUrl,
+    'merchantName': merchantName,
+    if (isPurchased) ...{
+      'purchaseExpenseId': purchaseExpenseId,
+      'purchaseCentavos': purchaseCentavos,
+      'purchasedAt': purchasedAt!.toIso8601String(),
+    },
+  };
+
+  factory SavingsGoalItem.fromJson(Map<String, dynamic> json) =>
+      SavingsGoalItem(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        targetCentavos: json['targetCentavos'] as int,
+        productUrl: json['productUrl'] as String?,
+        imageUrl: json['imageUrl'] as String?,
+        merchantName: json['merchantName'] as String?,
+        purchaseExpenseId: json['purchaseExpenseId'] as String?,
+        purchaseCentavos: json['purchaseCentavos'] as int?,
+        purchasedAt: json['purchasedAt'] == null
+            ? null
+            : SavingsGoal._readDate(json['purchasedAt']),
+      );
+}
+
 /// A single, optional reason to save. Amounts label money already recorded;
 /// creating or editing a goal never moves the budget or the wallet.
 class SavingsGoal {
   SavingsGoal({
     required this.id,
     required String name,
-    required this.targetCentavos,
+    required int targetCentavos,
     required this.startingCentavos,
     required this.createdAt,
     required Set<String> excludedIncomeIds,
@@ -16,7 +116,10 @@ class SavingsGoal {
     String? productUrl,
     String? imageUrl,
     String? merchantName,
-  }) : kind =
+    List<SavingsGoalItem> items = const [],
+  }) : _targetCentavos = targetCentavos,
+       items = List.unmodifiable(items),
+       kind =
            kind ??
            inferKind(
              productUrl: productUrl,
@@ -34,7 +137,7 @@ class SavingsGoal {
     if (this.name.isEmpty || this.name.runes.length > 60) {
       throw ArgumentError.value(name, 'name');
     }
-    if (targetCentavos <= 0 || targetCentavos > maxAmountCentavos) {
+    if (this.targetCentavos <= 0 || this.targetCentavos > maxAmountCentavos) {
       throw ArgumentError.value(targetCentavos, 'targetCentavos');
     }
     if (startingCentavos < 0 || startingCentavos > maxAmountCentavos) {
@@ -69,6 +172,11 @@ class SavingsGoal {
             this.merchantName != null)) {
       throw ArgumentError('An amount goal cannot contain product information');
     }
+    if (items.length > 100 ||
+        items.map((item) => item.id).toSet().length != items.length ||
+        items.any((item) => item.purchasedAt?.isBefore(createdAt) ?? false)) {
+      throw ArgumentError('Invalid goal items');
+    }
   }
 
   /// The same twelve whole digits accepted by the app's amount fields.
@@ -78,7 +186,42 @@ class SavingsGoal {
   final String id;
   final SavingsGoalKind kind;
   final String name;
-  final int targetCentavos;
+  final int _targetCentavos;
+  final List<SavingsGoalItem> items;
+  int get targetCentavos => items.isEmpty
+      ? _targetCentavos
+      : items.fold(0, (total, item) => total + item.effectiveTargetCentavos);
+  int get purchasedCentavos =>
+      items.fold(0, (total, item) => total + (item.purchaseCentavos ?? 0));
+
+  SavingsGoal withItems(List<SavingsGoalItem> value) => SavingsGoal(
+    id: id,
+    kind: kind,
+    name: name,
+    targetCentavos: targetCentavos,
+    startingCentavos: startingCentavos,
+    createdAt: createdAt,
+    excludedIncomeIds: excludedIncomeIds,
+    targetDate: targetDate,
+    productUrl: productUrl,
+    imageUrl: imageUrl,
+    merchantName: merchantName,
+    items: value,
+  );
+
+  /// Legacy goals become the first item only when the user adds another item.
+  List<SavingsGoalItem> get editableItems => items.isNotEmpty
+      ? items
+      : [
+          SavingsGoalItem(
+            id: '$id-item',
+            name: name,
+            targetCentavos: targetCentavos,
+            productUrl: productUrl,
+            imageUrl: imageUrl,
+            merchantName: merchantName,
+          ),
+        ];
   final int startingCentavos;
   final DateTime createdAt;
   final DateTime? targetDate;
@@ -155,6 +298,7 @@ class SavingsGoal {
     'imageUrl': imageUrl,
     'merchantName': merchantName,
     'excludedIncomeIds': excludedIncomeIds.toList()..sort(),
+    if (items.isNotEmpty) 'items': items.map((item) => item.toJson()).toList(),
   };
 
   factory SavingsGoal.fromJson(Map<String, dynamic> json) {
@@ -166,7 +310,7 @@ class SavingsGoal {
       throw const FormatException('Invalid savings goal baseline');
     }
     final targetDate = json['targetDate'];
-    return SavingsGoal(
+    final goal = SavingsGoal(
       id: json['id'] as String,
       kind: _readKind(json),
       name: json['name'] as String,
@@ -178,7 +322,15 @@ class SavingsGoal {
       imageUrl: json['imageUrl'] as String?,
       merchantName: json['merchantName'] as String?,
       excludedIncomeIds: excluded.cast<String>().toSet(),
+      items: (json['items'] as List<dynamic>? ?? const [])
+          .map((item) => SavingsGoalItem.fromJson(item as Map<String, dynamic>))
+          .toList(),
     );
+    if (goal.items.isNotEmpty &&
+        goal.targetCentavos != json['targetCentavos']) {
+      throw const FormatException('Goal item total does not match');
+    }
+    return goal;
   }
 
   static SavingsGoalKind? _readKind(Map<String, dynamic> json) {
@@ -279,7 +431,9 @@ class CompletedSavingsGoal {
         (purchase != null && (purchase <= 0 || purchase > progressCentavos)) ||
         (purchaseExpenseId != null &&
             (purchaseExpenseId!.isEmpty || purchaseExpenseId!.length > 256)) ||
-        (!bought && progressCentavos < goal.targetCentavos) ||
+        (!bought &&
+            goal.items.isEmpty &&
+            progressCentavos < goal.targetCentavos) ||
         progressCentavos < 0 ||
         progressCentavos > 9007199254740991 ||
         completedAt.isBefore(goal.createdAt) ||

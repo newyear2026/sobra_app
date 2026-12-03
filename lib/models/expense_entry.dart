@@ -27,6 +27,7 @@ class ExpenseEntry {
     this.recurringId,
     this.occurrenceDate,
     this.savingsGoalId,
+    this.savingsGoalItemId,
   }) : assert(recurringId == null || savingsGoalId == null);
 
   final String id;
@@ -72,6 +73,7 @@ class ExpenseEntry {
   /// ledger and the wallet, and out of every budget figure. The id outlives
   /// the goal: the purchase was still the goal's money after it is archived.
   final String? savingsGoalId;
+  final String? savingsGoalItemId;
 
   bool get isGoalPurchase => savingsGoalId != null;
 
@@ -116,6 +118,7 @@ class ExpenseEntry {
       recurringId: recurringId,
       occurrenceDate: occurrenceDate,
       savingsGoalId: savingsGoalId,
+      savingsGoalItemId: savingsGoalItemId,
     );
   }
 
@@ -134,6 +137,7 @@ class ExpenseEntry {
     // Written only when set, so every existing expense keeps its exact JSON
     // (and the ledger fingerprint that backup import undo compares).
     if (savingsGoalId != null) 'savingsGoalId': savingsGoalId,
+    if (savingsGoalItemId != null) 'savingsGoalItemId': savingsGoalItemId,
   };
 
   factory ExpenseEntry.fromJson(Map<String, dynamic> json) {
@@ -156,6 +160,7 @@ class ExpenseEntry {
         _ => null,
       },
       savingsGoalId: json['savingsGoalId'] as String?,
+      savingsGoalItemId: json['savingsGoalItemId'] as String?,
     );
   }
 }

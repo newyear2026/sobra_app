@@ -62,6 +62,7 @@ object SobraSeasonalReminder {
     fun fire(context: Context) {
         val plan = saved(context) ?: return
         preferences(context).edit().remove(KEY_PLAN).apply()
+        if (!SeasonalReminderSchedule.isDue(java.time.ZonedDateTime.now(), plan.optLong("at"))) return
         if (!canNotify(context)) return
         post(context, plan)
     }
@@ -199,10 +200,11 @@ object SobraSeasonalReminder {
 class SobraSeasonalReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when {
-            SobraSeasonalReminder.isFire(intent) -> SobraSeasonalReminder.fire(context)
+            SobraSeasonalReminder.isFire(intent) ->
+                runNotificationWork(context, intent.action, SobraSeasonalReminder::fire)
             intent.action == Intent.ACTION_BOOT_COMPLETED ||
                 intent.action == Intent.ACTION_MY_PACKAGE_REPLACED ->
-                SobraSeasonalReminder.restore(context)
+                runNotificationWork(context, intent.action, SobraSeasonalReminder::restore)
         }
     }
 }

@@ -12,6 +12,7 @@ import '../services/app_telemetry.dart';
 import '../state/sobra_store.dart';
 import '../theme/app_theme.dart';
 import 'pixel_ui.dart';
+import 'record_toast.dart';
 
 /// The budget tab's list of this month's fixed expenses.
 ///
@@ -70,8 +71,8 @@ class FixedExpensesSection extends StatelessWidget {
           if (occurrences.isNotEmpty) ...[
             Text(
               l10n.fixedPaidOfTotal(
-                formatMoney(currency, paid, showCode: false),
-                formatMoney(currency, total, showCode: false),
+                l10n.money(currency, paid, showCode: false),
+                l10n.money(currency, total, showCode: false),
               ),
               style: pixelText(size: 13, bold: true, color: AppColors.inkSoft),
             ),
@@ -144,7 +145,7 @@ class FixedOccurrenceRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final currency = SobraScope.of(context).currency;
     final expense = occurrence.expense;
-    final amount = formatMoney(
+    final amount = l10n.money(
       currency,
       occurrence.amountCentavos,
       showCode: false,
@@ -258,7 +259,6 @@ class _FixedPaymentSheet extends StatefulWidget {
 
   final FixedOccurrence occurrence;
 
-  /// Handed in: the field's opening figure is spelled in [initState].
   final Currency currency;
 
   @override
@@ -272,11 +272,17 @@ class _FixedPaymentSheetState extends State<_FixedPaymentSheet> {
 
   RecurringExpense get _expense => widget.occurrence.expense;
 
+  bool _initialized = false;
+
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
     _amount = TextEditingController(
-      text: amountFieldText(widget.currency, _expense.amountCentavos),
+      text: AppLocalizations.of(
+        context,
+      ).amountText(widget.currency, _expense.amountCentavos),
     )..addListener(() => setState(() {}));
     _method = _expense.paymentMethod;
   }
@@ -288,11 +294,11 @@ class _FixedPaymentSheetState extends State<_FixedPaymentSheet> {
   }
 
   Future<void> _pay() async {
-    final amount = parseAmount(widget.currency, _amount.text);
+    final l10n = AppLocalizations.of(context);
+    final amount = l10n.readAmount(widget.currency, _amount.text);
     if (amount == null || _saving) return;
     final store = SobraScope.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final l10n = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
     setState(() => _saving = true);
     final saved = await guardStoreWrite(
@@ -314,17 +320,20 @@ class _FixedPaymentSheetState extends State<_FixedPaymentSheet> {
     setState(() => _saving = false);
     if (!saved) return;
     navigator.pop();
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.fixedPaymentSaved(_expense.name))),
+    showRecordSnackBar(
+      messenger,
+      store,
+      title: l10n.fixedPaymentSaved(_expense.name),
+      detail: fixedBudgetSameLine(l10n, store),
     );
   }
 
   Future<void> _billOnly() async {
-    final amount = parseAmount(widget.currency, _amount.text);
+    final l10n = AppLocalizations.of(context);
+    final amount = l10n.readAmount(widget.currency, _amount.text);
     if (amount == null || _saving) return;
     final store = SobraScope.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final l10n = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
     final saved = await guardStoreWrite(
       messenger,
@@ -337,9 +346,7 @@ class _FixedPaymentSheetState extends State<_FixedPaymentSheet> {
     navigator.pop();
     messenger.showSnackBar(
       SnackBar(
-        content: Text(
-          l10n.fixedBillSaved(formatMoney(widget.currency, amount)),
-        ),
+        content: Text(l10n.fixedBillSaved(l10n.money(widget.currency, amount))),
       ),
     );
   }
@@ -349,7 +356,7 @@ class _FixedPaymentSheetState extends State<_FixedPaymentSheet> {
     final l10n = AppLocalizations.of(context);
     final store = SobraScope.of(context);
     final currency = widget.currency;
-    final amount = parseAmount(currency, _amount.text);
+    final amount = l10n.readAmount(currency, _amount.text);
     final cashMoves =
         amount != null &&
         _method == PaymentMethod.cash &&
@@ -395,18 +402,18 @@ class _FixedPaymentSheetState extends State<_FixedPaymentSheet> {
             TextField(
               controller: _amount,
               keyboardType: amountKeyboardType(currency),
-              inputFormatters: amountInputFormattersFor(currency),
+              inputFormatters: l10n.amountFormatters(currency),
               style: pixelText(size: 26, bold: true),
               decoration: InputDecoration(
                 labelText: l10n.fixedHowMuch,
-                suffixText: currency.code,
+                suffixText: l10n.currencyUnit(currency),
               ),
             ),
             if (_expense.isVariable) ...[
               const SizedBox(height: 6),
               Text(
                 l10n.fixedLastTime(
-                  formatMoney(currency, _expense.amountCentavos),
+                  l10n.money(currency, _expense.amountCentavos),
                 ),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
@@ -416,18 +423,15 @@ class _FixedPaymentSheetState extends State<_FixedPaymentSheet> {
               PixelHint(
                 tone: PixelHintTone.teal,
                 text: [
-                  if (store.hasBudget)
-                    l10n.fixedTodayUnchanged(
-                      formatMoney(currency, store.todayRemainingCentavos),
-                    ),
+                  ?fixedBudgetSameLine(l10n, store),
                   if (cashMoves)
                     l10n.fixedCashChange(
-                      formatMoney(
+                      l10n.money(
                         currency,
                         store.expectedCashCentavos,
                         showCode: false,
                       ),
-                      formatMoney(
+                      l10n.money(
                         currency,
                         store.expectedCashCentavos - amount,
                         showCode: false,
@@ -517,7 +521,7 @@ Future<bool?> showFixedIntroSheet(
               const SizedBox(height: 10),
               Text(
                 l10n.fixedIntroBody(
-                  formatMoney(store.currency, store.baseBudgetCentavos),
+                  l10n.money(store.currency, store.baseBudgetCentavos),
                   first.name,
                 ),
                 style: pixelText(
@@ -579,8 +583,11 @@ class FixedDueCard extends StatelessWidget {
       unawaited(
         AppTelemetry.instance.event(TelemetryEvent.fixedPaymentRecorded),
       );
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.fixedPaymentSaved(due.expense.name))),
+      showRecordSnackBar(
+        messenger,
+        store,
+        title: l10n.fixedPaymentSaved(due.expense.name),
+        detail: fixedBudgetSameLine(l10n, store),
       );
     }
   }
@@ -628,7 +635,7 @@ class FixedDueCard extends StatelessWidget {
                           ? l10n.fixedHomeMany(occurrences.length)
                           : l10n.movementSubtitle(
                               single.expense.name,
-                              formatMoney(
+                              l10n.money(
                                 currency,
                                 single.amountCentavos,
                                 showCode: false,
@@ -672,9 +679,7 @@ class FixedDueCard extends StatelessWidget {
           if (store.hasBudget) ...[
             const SizedBox(height: 4),
             Text(
-              l10n.fixedTodayUnchanged(
-                formatMoney(currency, store.todayRemainingCentavos),
-              ),
+              fixedBudgetSameLine(l10n, store)!,
               style: pixelText(size: 12, color: AppColors.violet),
             ),
           ],
@@ -683,3 +688,19 @@ class FixedDueCard extends StatelessWidget {
     );
   }
 }
+
+/// Why paying a fixed expense moves no budget figure, with what is left in
+/// the cycle; null without a budget, when there is no figure to keep.
+///
+/// The pay sheet and the due card used to say today's amount stays put. The
+/// headline is the cycle's money now, so that is the figure it names.
+String? fixedBudgetSameLine(AppLocalizations l10n, SobraStore store) =>
+    store.hasBudget
+    ? l10n.savedFixedSame(
+        l10n.money(
+          store.currency,
+          store.remainingBudgetCentavos,
+          showCode: false,
+        ),
+      )
+    : null;

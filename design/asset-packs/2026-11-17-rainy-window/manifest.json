@@ -1,0 +1,135 @@
+{
+  "name": "rainy-window-first-assets",
+  "date": "2026-11-17",
+  "generation": "built-in image_gen",
+  "status": "static-source-art",
+  "browser_preview_verified": false,
+  "runtime_integrated": false,
+  "animations_created": false,
+  "alpha_inspection_threshold": 16,
+  "assets": [
+    {
+      "id": "axolotl",
+      "name_ko": "아홀로틀",
+      "kind": "character",
+      "path": "design/characters/axolotl/base-v1.png",
+      "sha256": "099804837727db67bb0a6452946113d34ea73c779f4d2b9ab62d17424e0f3ea0",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        56,
+        61,
+        1165,
+        1174
+      ],
+      "fully_transparent_fraction": 0.4973,
+      "partially_transparent_fraction": 0.5022,
+      "opaque_fraction": 0.0005,
+      "max_edge_alpha": 1,
+      "checks_passed": [
+        "RGBA",
+        "transparent_background",
+        "visible_content_inside_canvas_at_alpha_16"
+      ],
+      "note": "Low alpha (1/255) pixels exist at canvas edges, as in existing source art; preserve original and clean during future sprite normalization."
+    },
+    {
+      "id": "cloud-rug",
+      "name_ko": "구름 러그",
+      "kind": "rug",
+      "path": "design/rooms/rainy_window/items/cloud_rug-v1.png",
+      "sha256": "1c6e4e5a4311217c60155bc087c8e1f6d0ba02c4e0ff640f718133361f99bcdc",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        62,
+        213,
+        1712,
+        695
+      ],
+      "fully_transparent_fraction": 0.6022,
+      "partially_transparent_fraction": 0.397,
+      "opaque_fraction": 0.0008,
+      "max_edge_alpha": 1,
+      "checks_passed": [
+        "RGBA",
+        "transparent_background",
+        "visible_content_inside_canvas_at_alpha_16"
+      ],
+      "note": "Low alpha (1/255) pixels exist at canvas edges, as in existing source art; preserve original and clean during future sprite normalization.",
+      "runtime_integration": {
+        "date": "2026-11-17",
+        "catalog_id": "decor-cloud-rug",
+        "asset": "assets/rooms/shared_items/cloud_rug.webp",
+        "unlock_method": "rewardedAd",
+        "rewarded_ad_target": 2,
+        "category": "wallAndFloor",
+        "slot": "rug",
+        "verification": "output/cloud-rug-integration-20261117/README.md"
+      }
+    },
+    {
+      "id": "raindrop-mobile",
+      "name_ko": "빗방울 모빌",
+      "kind": "wall",
+      "path": "design/rooms/rainy_window/items/raindrop_mobile-v1.png",
+      "sha256": "4ee4917e5b10851725de8020d6586a93ab5028053133d26107b30614923557cc",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        279,
+        61,
+        975,
+        1193
+      ],
+      "fully_transparent_fraction": 0.7794,
+      "partially_transparent_fraction": 0.2189,
+      "opaque_fraction": 0.0018,
+      "max_edge_alpha": 1,
+      "checks_passed": [
+        "RGBA",
+        "transparent_background",
+        "visible_content_inside_canvas_at_alpha_16"
+      ],
+      "note": "Low alpha (1/255) pixels exist at canvas edges, as in existing source art; preserve original and clean during future sprite normalization."
+    },
+    {
+      "id": "mushroom-lamp",
+      "name_ko": "버섯 무드등",
+      "kind": "tabletop",
+      "path": "design/rooms/rainy_window/items/mushroom_lamp-v1.png",
+      "sha256": "6d3979bde0d32ccf0512fdd8fd6619ca1145faa069a09f59a8b6c71821f2746f",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        179,
+        203,
+        1076,
+        1094
+      ],
+      "fully_transparent_fraction": 0.659,
+      "partially_transparent_fraction": 0.3399,
+      "opaque_fraction": 0.0012,
+      "max_edge_alpha": 1,
+      "checks_passed": [
+        "RGBA",
+        "transparent_background",
+        "visible_content_inside_canvas_at_alpha_16"
+      ],
+      "note": "Low alpha (1/255) pixels exist at canvas edges, as in existing source art; preserve original and clean during future sprite normalization."
+    }
+  ],
+  "status_note": "Original v1 generation snapshot; current runtime integration is recorded per asset below."
+}

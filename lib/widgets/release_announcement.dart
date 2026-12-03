@@ -11,6 +11,7 @@ import '../theme/app_theme.dart';
 import 'cat_sprite.dart';
 import 'gamification_ui.dart';
 import 'pixel_ui.dart';
+import 'release_highlights_dialog.dart';
 import 'seasonal_costume_gift.dart';
 
 enum _AnnouncementChoice { seeAll, openGift }
@@ -30,11 +31,12 @@ Future<void> showReleaseAnnouncement(
   // Decided once, before the card opens: a gift that has been claimed or has
   // run out leaves the card with the ordinary way into the notes.
   final canClaim = store?.canClaimSeasonalCostumes ?? false;
+  final campaign = store?.activeCostumeCampaign;
   final ReleaseNote? note;
   if (announcements.shouldAnnounce) {
     note = announcements.currentNote;
   } else if (announcements.giftCardDue(canClaim: canClaim, now: now)) {
-    note = announcements.giftNote;
+    note = announcements.giftNoteFor(campaign);
   } else {
     return;
   }
@@ -46,23 +48,31 @@ Future<void> showReleaseAnnouncement(
   await announcements.markGiftCardShown(now);
   if (!context.mounted) return;
 
-  final offersGift = note.seasonalGift && canClaim;
+  final offersGift = canClaim && note.giftCampaign == campaign;
   final mute = ValueNotifier(false);
   final navigator = Navigator.of(context);
   final choice = await showDialog<_AnnouncementChoice>(
     context: context,
     barrierColor: const Color(0x99242B4A),
-    builder: (context) => _ReleaseAnnouncementDialog(
-      note: note!,
-      offersGift: offersGift,
-      showsArt: note.showsArtOn(now),
-      mute: offersGift ? mute : null,
-    ),
+    builder: (context) => note!.highlights.isNotEmpty
+        ? ReleaseHighlightsDialog(
+            note: note,
+            onViewGift: offersGift
+                ? () => Navigator.pop(context, _AnnouncementChoice.openGift)
+                : null,
+            reminderPreference: offersGift ? _DontShowAgain(value: mute) : null,
+          )
+        : _ReleaseAnnouncementDialog(
+            note: note,
+            offersGift: offersGift,
+            showsArt: note.showsArtOn(now),
+            mute: offersGift ? mute : null,
+          ),
   );
   // However it was closed — a button, the scrim or back — the box counts.
   final muted = mute.value;
   mute.dispose();
-  if (muted) await announcements.muteGiftCard();
+  if (muted && campaign != null) await announcements.muteGiftCard(campaign);
   switch (choice) {
     case null:
       return;
@@ -102,7 +112,8 @@ class _ReleaseAnnouncementDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     // The gift release wears the gift banner's pumpkin tint instead of teal.
-    final seasonal = note.seasonalGift;
+    final campaign = note.giftCampaign;
+    final seasonal = campaign != null;
     final soft = seasonal ? AppColors.cashSoft : AppColors.tealSoft;
     final ink = seasonal ? AppColors.cashInk : AppColors.tealInk;
     final accent = seasonal ? AppColors.cash : AppColors.teal;
@@ -130,8 +141,8 @@ class _ReleaseAnnouncementDialog extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (seasonal)
-                      const _CostumeNight()
+                    if (campaign != null)
+                      _CostumeNight(campaign: campaign)
                     else if (showsArt && note.art == ReleaseNoteArt.saleNight)
                       const _SaleNight(),
                     Padding(
@@ -283,7 +294,8 @@ class _DontShowAgain extends StatelessWidget {
 /// Three of the costumes under a night sky, the same three the gift sheet
 /// previews.
 class _CostumeNight extends StatelessWidget {
-  const _CostumeNight();
+  const _CostumeNight({required this.campaign});
+  final CostumeCampaign campaign;
 
   static const _sky = Color(0xFF2B2550);
   static const _star = Color(0xFFF7E9CE);
@@ -338,9 +350,9 @@ class _CostumeNight extends StatelessWidget {
                         fit: BoxFit.scaleDown,
                         child: CharacterSprite(
                           characterId: id,
-                          costumeId: CharacterCostumes.forCharacter(
-                            id,
-                          ).single.id,
+                          costumeId: campaign.costumes
+                              .firstWhere((c) => c.characterId == id)
+                              .id,
                           role: CharacterMotionRole.idle,
                           width: 82,
                           animate: false,

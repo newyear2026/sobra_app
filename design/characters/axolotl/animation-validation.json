@@ -1,0 +1,36 @@
+{
+  "sourceArtVersion": 5,
+  "totalFrames": 64,
+  "allFramesInsideSafeArea": true,
+  "groundedRolesAtBaseline344": true,
+  "successLandingExactlyMatchesIdle": true,
+  "jumpScaleCheckPassed": true,
+  "sourceAlphaNormalization": "Existing Michi pipeline: discard alpha below 96 and isolated specks; original raw PNGs preserved.",
+  "preview": "motion-preview.gif uses role durations and once-hold policies; restarts the comparison after 4.2 seconds.",
+  "flutterTests": {
+    "passed": 44,
+    "suites": [
+      "character_sprite_test.dart",
+      "character_headroom_test.dart",
+      "character_animation_test.dart",
+      "character_costume_animation_test.dart"
+    ]
+  },
+  "webp": {
+    "files": 6,
+    "totalBytes": 1696386,
+    "alphaExact": true,
+    "minimumVisiblePsnrDb": 35.5
+  },
+  "runtimeScope": "Renderer, collection, 2 rewarded ads, room character selection and Android widget.",
+  "deviceVisualReview": true,
+  "deviceVisualReviewDetails": {
+    "device": "Pixel_3 emulator-5556",
+    "date": "2026-11-17",
+    "rewardProvider": "simulated; real app UI and native Android input",
+    "verified": ["collection", "two reward unlock", "character picker", "room selection", "process restart persistence", "home animated renderer"],
+    "evidence": "output/axolotl-integration-20261117/README.md",
+    "liveAdDeliveryVerified": false
+  },
+  "integrationFlutterTestsPassed": 148
+}

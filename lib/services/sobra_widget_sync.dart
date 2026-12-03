@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../models/money_movement.dart';
+import '../models/currency.dart';
+import '../l10n/gulf_numbers.dart' show GulfNumbers;
 import '../state/sobra_store.dart';
 import '../widgets/pixel_ui.dart';
 import 'app_telemetry.dart';
@@ -33,6 +35,7 @@ typedef MovementLabeler = String Function(MoneyMovement movement);
 @immutable
 class SobraWidgetCopy {
   const SobraWidgetCopy({
+    this.region,
     required this.todayLeft,
     required this.todayLeftShort,
     required this.cycleBalanceShort,
@@ -41,9 +44,11 @@ class SobraWidgetCopy {
     required this.openApp,
     required this.registerExpense,
     required this.days,
+    this.cycleLeft,
     this.characterDescription,
   });
 
+  final GulfNumbers? region;
   final String todayLeft;
 
   /// [todayLeft] and [cycleBalance] for the 2×1 widget, which has room for
@@ -61,6 +66,12 @@ class SobraWidgetCopy {
 
   /// "3 days", with the language's own plural.
   final String Function(int count) days;
+
+  /// The headline's label for the store's current cycle, full or [short]:
+  /// "Te queda esta quincena". It depends on the pay schedule, so it is
+  /// asked of the store on every sync; [todayLeft] and [cycleBalance] remain
+  /// for a copy built without it.
+  final String Function(SobraStore store, bool short)? cycleLeft;
   final String Function(String characterId, String? costumeId)?
   characterDescription;
 }
@@ -103,8 +114,10 @@ class SobraWidgetSnapshot {
   const SobraWidgetSnapshot({
     required this.hasCompletedOnboarding,
     required this.hasBudget,
-    required this.todayRemainingCentavos,
-    required this.todayRemainingText,
+    required this.leftCentavos,
+    required this.leftText,
+    this.leftLabel,
+    this.leftLabelShort,
     required this.noAmountText,
     required this.currencyCode,
     required this.overCycleBudget,
@@ -128,19 +141,27 @@ class SobraWidgetSnapshot {
   /// cannot tell that apart would show a confident "0 left today".
   final bool hasBudget;
 
-  final int todayRemainingCentavos;
+  /// The figure the widget leads with: what is left in the current cycle,
+  /// the same number Inicio leads with. It was today's slice until Inicio
+  /// moved to the cycle; a widget and a home screen disagreeing about "what
+  /// I have left" would be worse than either.
+  final int leftCentavos;
 
-  /// [todayRemainingCentavos] as the app writes it: the currency's own sign
-  /// and separators. Written here so the widget cannot drift from the app —
-  /// it used to print every currency as dollars in the Mexican style.
-  final String todayRemainingText;
+  /// [leftCentavos] as the app writes it: the currency's own sign and
+  /// separators. Written here so the widget cannot drift from the app — it
+  /// used to print every currency as dollars in the Mexican style.
+  final String leftText;
+
+  /// The label above [leftCentavos], named after the pay schedule; null
+  /// when the copy has no [SobraWidgetCopy.cycleLeft].
+  final String? leftLabel;
+  final String? leftLabelShort;
 
   /// What stands in for the figure when there is no budget to slice.
   final String noAmountText;
   final String currencyCode;
 
-  /// Over budget, [todayRemainingCentavos] carries the cycle's deficit rather
-  /// than the day's room, so the widget has to relabel the figure too.
+  /// Over budget [leftCentavos] is negative; the widget paints it as danger.
   final bool overCycleBudget;
   final int daysRemaining;
   final int totalBudgetCentavos;
@@ -165,12 +186,15 @@ class SobraWidgetSnapshot {
     return SobraWidgetSnapshot(
       hasCompletedOnboarding: store.hasCompletedOnboarding,
       hasBudget: store.hasBudget,
-      todayRemainingCentavos: store.todayRemainingCentavos,
-      todayRemainingText: formatMoney(
+      leftCentavos: store.remainingBudgetCentavos,
+      leftText: formatMoney(
         store.currency,
-        store.todayRemainingCentavos,
+        store.remainingBudgetCentavos,
         showCode: false,
+        region: copy?.region,
       ),
+      leftLabel: copy?.cycleLeft?.call(store, false),
+      leftLabelShort: copy?.cycleLeft?.call(store, true),
       noAmountText: '${store.currency.symbol}$emDash',
       currencyCode: store.currency.code,
       overCycleBudget: store.remainingBudgetCentavos < 0,
@@ -199,10 +223,14 @@ class SobraWidgetSnapshot {
     final result = <String, Object>{
       'hasData': hasCompletedOnboarding,
       'hasBudget': hasBudget,
-      'todayRemainingCentavos': todayRemainingCentavos,
-      'todayRemainingText': todayRemainingText,
+      // The keys keep their first names: renaming them would strand the
+      // payload an installed widget already holds until the app reopens.
+      'todayRemainingCentavos': leftCentavos,
+      'todayRemainingText': leftText,
       'noAmountText': noAmountText,
       'currencyCode': currencyCode,
+      if (copy?.region case final region?)
+        'currencyLabel': region.unit(Currency.fromCode(currencyCode)),
       'overCycleBudget': overCycleBudget,
       'daysRemaining': daysRemaining,
       'totalBudgetCentavos': totalBudgetCentavos,
@@ -215,10 +243,10 @@ class SobraWidgetSnapshot {
       'movementCount': movements.length,
       // Empty until the app is localized; Android falls back to its own
       // resource strings for an empty one.
-      'todayLeftText': copy?.todayLeft ?? '',
-      'todayLeftShortText': copy?.todayLeftShort ?? '',
-      'cycleBalanceText': copy?.cycleBalance ?? '',
-      'cycleBalanceShortText': copy?.cycleBalanceShort ?? '',
+      'todayLeftText': leftLabel ?? copy?.todayLeft ?? '',
+      'todayLeftShortText': leftLabelShort ?? copy?.todayLeftShort ?? '',
+      'cycleBalanceText': leftLabel ?? copy?.cycleBalance ?? '',
+      'cycleBalanceShortText': leftLabelShort ?? copy?.cycleBalanceShort ?? '',
       'cycleProgressText': copy?.cycleProgress ?? '',
       'openAppText': copy?.openApp ?? '',
       'registerExpenseText': copy?.registerExpense ?? '',

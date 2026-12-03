@@ -24,16 +24,14 @@ void main() {
                 ),
               )
               as Map<String, dynamic>;
-      expect(
-        CharacterCostumes.all.map((costume) => costume.characterId).toSet(),
-        CharacterCatalog.all.keys.toSet(),
-      );
-      expect(
-        costumeMotionAtlases.keys.toSet(),
-        CharacterCatalog.all.keys.toSet(),
-      );
+      final costumeCharacters = CostumeCampaign.autumn.costumes
+          .map((costume) => costume.characterId)
+          .toSet();
+      // Later companions need not have costumes from an earlier campaign.
+      expect(CharacterCatalog.all.keys, containsAll(costumeCharacters));
+      expect(costumeMotionAtlases.keys.toSet(), costumeCharacters);
       var totalFrames = 0;
-      for (final costume in CharacterCostumes.all) {
+      for (final costume in CostumeCampaign.autumn.costumes) {
         final motions = costumeMotionAtlases[costume.characterId]!;
         expect(
           motions.keys.toSet(),

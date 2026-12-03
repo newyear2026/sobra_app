@@ -130,7 +130,7 @@ void main() {
     await frames(tester);
     expect(find.text('Celular · \$200'), findsOneWidget);
 
-    await tester.tap(find.text('Ya lo pagué'));
+    await tapVisible(tester, find.text('Ya lo pagué'));
     await frames(tester);
 
     expect(store.transactions.single.isFixedPayment, isTrue);
@@ -154,7 +154,7 @@ void main() {
 
     await tester.pumpWidget(SobraApp(store: store));
     await frames(tester);
-    await tester.tap(find.text('Todavía no'));
+    await tapVisible(tester, find.text('Todavía no'));
     await frames(tester);
 
     expect(find.text('Celular · \$200'), findsNothing);

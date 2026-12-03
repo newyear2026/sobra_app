@@ -70,7 +70,7 @@ class BudgetScreen extends StatelessWidget {
           SnackBar(
             content: Text(
               l10n.budgetTooLow(
-                formatMoney(store.currency, store.cycleBudgetExtrasCentavos),
+                l10n.money(store.currency, store.cycleBudgetExtrasCentavos),
               ),
             ),
           ),
@@ -128,6 +128,25 @@ class BudgetScreen extends StatelessWidget {
               );
             },
           ),
+          // Savings do not depend on a budget, and this used to be the one
+          // screen that listed them, so without a budget they showed nowhere.
+          if (store.savedThisCycleCentavos > 0) ...[
+            const SizedBox(height: 16),
+            PixelCard(
+              key: const ValueKey('budget-unset-saved'),
+              elevation: PixelElevation.none,
+              color: AppColors.cashSoft,
+              borderColor: AppColors.cashInk,
+              child: _ProjectionLine(
+                label: l10n.budgetSavedThisCycle,
+                amount: l10n.money(
+                  store.currency,
+                  store.savedThisCycleCentavos,
+                  showCode: false,
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     ),
@@ -177,10 +196,10 @@ class BudgetScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: FittedBox(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        formatMoney(currency, store.totalBudgetCentavos),
+                        l10n.money(currency, store.totalBudgetCentavos),
                         style: Theme.of(context).textTheme.displayMedium,
                       ),
                     ),
@@ -217,41 +236,67 @@ class BudgetScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 8),
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                formatMoney(
-                                  currency,
-                                  store.projectedRemainderCentavos,
+                            // Too early in the cycle the estimate is mostly
+                            // noise; see [SobraStore.projectionReadyDay].
+                            if (!store.isProjectionReady) ...[
+                              Text(
+                                l10n.homeProjectionPending(
+                                  shortCycleDate(
+                                    l10n,
+                                    store.projectionReadyDate,
+                                  ),
                                 ),
+                                key: const ValueKey(
+                                  'budget-projection-pending',
+                                ),
+                                style: pixelText(size: 15, bold: true),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                l10n.homeProjectionPendingWhy,
                                 style: pixelText(
-                                  size: 28,
-                                  bold: true,
-                                  color: projectionPositive
-                                      ? AppColors.tealInk
-                                      : AppColors.dangerInk,
+                                  size: 12,
+                                  color: AppColors.cashInk,
+                                  height: 1.45,
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              !projectionPositive
-                                  ? l10n.homeAdjustCalmly
-                                  : averagePerDay == null
-                                  ? l10n.budgetEstimatedLeft
-                                  : l10n.budgetProjectionBasis(
-                                      formatMoney(
-                                        currency,
-                                        averagePerDay,
-                                        showCode: false,
-                                      ),
-                                    ),
-                              style: pixelText(
-                                size: 12,
-                                color: AppColors.cashInk,
-                                height: 1.45,
+                            ] else ...[
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  l10n.money(
+                                    currency,
+                                    store.projectedRemainderCentavos,
+                                  ),
+                                  style: pixelText(
+                                    size: 28,
+                                    bold: true,
+                                    color: projectionPositive
+                                        ? AppColors.tealInk
+                                        : AppColors.dangerInk,
+                                  ),
+                                ),
                               ),
-                            ),
+                              const SizedBox(height: 6),
+                              Text(
+                                !projectionPositive
+                                    ? l10n.homeAdjustCalmly
+                                    : averagePerDay == null
+                                    ? l10n.budgetEstimatedLeft
+                                    : l10n.budgetProjectionBasis(
+                                        l10n.money(
+                                          currency,
+                                          averagePerDay,
+                                          showCode: false,
+                                        ),
+                                      ),
+                                style: pixelText(
+                                  size: 12,
+                                  color: AppColors.cashInk,
+                                  height: 1.45,
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ),
@@ -272,12 +317,12 @@ class BudgetScreen extends StatelessWidget {
                     if (saved > 0)
                       _ProjectionLine(
                         label: l10n.budgetSavedThisCycle,
-                        amount: formatMoney(currency, saved, showCode: false),
+                        amount: l10n.money(currency, saved, showCode: false),
                       ),
                     if (hasClosedCycles)
                       _ProjectionLine(
                         label: l10n.budgetClosedCyclesResult,
-                        amount: formatMoney(
+                        amount: l10n.money(
                           currency,
                           store.closedCyclesResultCentavos,
                           showCode: false,
@@ -374,12 +419,12 @@ class BudgetScreen extends StatelessWidget {
                                 ),
                                 Text(
                                   l10n.budgetSpentOfLimit(
-                                    formatMoney(
+                                    l10n.money(
                                       currency,
                                       spent,
                                       showCode: false,
                                     ),
-                                    formatMoney(
+                                    l10n.money(
                                       currency,
                                       limit,
                                       showCode: false,
@@ -517,9 +562,6 @@ class _AmountDialog extends StatefulWidget {
   final String title;
   final int currentCentavos;
 
-  /// Handed in rather than read from the scope, because the figure the field
-  /// opens on is spelled in [initState], where an inherited widget is out of
-  /// reach.
   final Currency currency;
 
   @override
@@ -529,11 +571,17 @@ class _AmountDialog extends StatefulWidget {
 class _AmountDialogState extends State<_AmountDialog> {
   late final TextEditingController _controller;
 
+  bool _initialized = false;
+
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
     _controller = TextEditingController(
-      text: amountFieldText(widget.currency, widget.currentCentavos),
+      text: AppLocalizations.of(
+        context,
+      ).amountText(widget.currency, widget.currentCentavos),
     );
   }
 
@@ -552,8 +600,10 @@ class _AmountDialogState extends State<_AmountDialog> {
         controller: _controller,
         autofocus: true,
         keyboardType: amountKeyboardType(widget.currency),
-        inputFormatters: amountInputFormattersFor(widget.currency),
-        decoration: InputDecoration(suffixText: widget.currency.code),
+        inputFormatters: l10n.amountFormatters(widget.currency),
+        decoration: InputDecoration(
+          suffixText: l10n.currencyUnit(widget.currency),
+        ),
       ),
       actions: [
         TextButton(
@@ -563,7 +613,7 @@ class _AmountDialogState extends State<_AmountDialog> {
         FilledButton(
           onPressed: () => Navigator.pop(
             context,
-            parseAmount(widget.currency, _controller.text),
+            l10n.readAmount(widget.currency, _controller.text),
           ),
           child: Text(l10n.save),
         ),
@@ -630,14 +680,14 @@ class _CycleRingCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  l10n.budgetRingSpent(formatMoney(currency, spent)),
+                  l10n.budgetRingSpent(l10n.money(currency, spent)),
                   style: pixelText(
                     size: 12,
                     color: over ? AppColors.dangerInk : AppColors.muted,
                   ),
                 ),
                 Text(
-                  l10n.budgetRingLeft(formatMoney(currency, remaining)),
+                  l10n.budgetRingLeft(l10n.money(currency, remaining)),
                   style: pixelText(
                     size: 12,
                     color: over ? AppColors.dangerInk : AppColors.muted,

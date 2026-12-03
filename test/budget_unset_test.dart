@@ -151,7 +151,7 @@ void main() {
       await pumpApp(tester, await _unbudgeted());
 
       // The label stays, so the screen still reads as the one it always was.
-      expect(find.text('Hoy te queda'), findsOneWidget);
+      expect(find.text('Te queda esta quincena'), findsOneWidget);
       expect(find.text(emDash), findsOneWidget);
       expect(find.text('Primera misión'), findsOneWidget);
       expect(find.text('Definir presupuesto'), findsOneWidget);

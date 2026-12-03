@@ -394,6 +394,7 @@
   "roomTrailingPlant": "Planta colgante",
   "roomTerracottaPouf": "Puf terracota",
   "roomBlueCreamRug": "Tapete azul y crema",
+  "roomCloudRug": "Tapete de nube",
   "roomLaunchSofa": "Sofá de terciopelo",
   "roomLaunchTv": "Tele de historias",
   "roomIvorySofa": "Sofá marfil",
@@ -497,6 +498,9 @@
   "currencyChangeConfirm": "Cambiar etiqueta",
   "currencyRegionAmericas": "América",
   "currencyRegionEurope": "Europa",
+  "currencyRegionMiddleEast": "Oriente Medio",
+  "currencyAed": "Dírham de los Emiratos",
+  "currencySar": "Riyal saudí",
   "currencyRegionAsiaPacific": "Asia y Oceanía",
   "settingsCurrency": "Moneda",
   "settingsBudgetCycle": "Ciclo de presupuesto",
@@ -626,13 +630,6 @@
   "homeTodayLeft": "Hoy te queda",
   "homeOverBudget": "Te pasaste del presupuesto de {budget} de este ciclo",
   "@homeOverBudget": { "placeholders": { "budget": { "type": "String" } } },
-  "homeDailyLimit": "Límite de hoy {limit} · Quedan {remaining} en el ciclo",
-  "@homeDailyLimit": {
-    "placeholders": {
-      "limit": { "type": "String" },
-      "remaining": { "type": "String" }
-    }
-  },
   "homeFirstQuestLabel": "Primera misión",
   "homeBudgetQuestBody": "Ponle un presupuesto y te digo cuánto puedes gastar cada día.",
   "homeCycleProgress": "Avance del ciclo",
@@ -808,8 +805,8 @@
   "registerPaymentHint": "El efectivo se descuenta de tu conteo. La tarjeta no.",
   "registerIncomeKind": "Tipo de ingreso",
   "registerWhatToDo": "¿Qué quieres hacer?",
-  "registerThisCycle": "Este ciclo",
-  "registerSaveIt": "Guardarlo",
+  "registerThisCycle": "Al presupuesto",
+  "registerSaveIt": "A ahorros",
   "registerReceivedIn": "Lo recibiste en",
   "registerAccount": "Cuenta",
   "registerReconcileQuestion": "¿Este gasto explica la diferencia?",
@@ -1020,13 +1017,6 @@
     "placeholders": { "count": { "type": "int" } }
   },
 
-  "releaseNote1015Penguin": "Penguin ya está en la colección. Una compra única y se queda contigo.",
-
-  "releaseNote1015Ads": "Mejoramos la carga y la estabilidad de los anuncios con recompensa.",
-
-  "releaseNote1016Costumes": "Llegaron 12 disfraces de temporada para tus amigos. Son gratis hasta el 3 de noviembre.",
-  "releaseNote1016Keeps": "Una vez recibidos, son tuyos para siempre.",
-
   "releaseNote1017Delete": "Ahora puedes eliminar un gasto desde la pantalla donde lo editas.",
 
   "releaseNote1017Dates": "Puedes cambiar la fecha de un gasto o un ingreso, y ahora los ingresos también se editan.",
@@ -1148,8 +1138,6 @@
   "fixedHowMuch": "¿Cuánto pagaste?",
   "fixedLastTime": "La vez pasada: {amount}",
   "@fixedLastTime": {"placeholders": {"amount": {"type": "String"}}},
-  "fixedTodayUnchanged": "Tu gasto de hoy sigue en {amount}.",
-  "@fixedTodayUnchanged": {"placeholders": {"amount": {"type": "String"}}},
   "fixedCashChange": "Efectivo estimado: de {from} a {to}",
   "@fixedCashChange": {"description": "A cash payment does leave the wallet, so the cash estimate moves even though the budget does not.", "placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
   "fixedPaidWith": "Pago con {method}",
@@ -1306,6 +1294,40 @@
       }
     }
   },
+  "releaseTourChristmasOffer": "Del 30 de noviembre al 31 de diciembre de 2026, recibe los 13 disfraces navideños juntos, gratis y sin ver anuncios.",
+  "releaseTourChristmasHomeTitle": "Viste a Miru para Navidad",
+  "releaseTourChristmasChoose": "Elige un amigo que ya tengas en Colección y toca «{action}».",
+  "@releaseTourChristmasChoose": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "releaseTourChristmasWear": "Elige un disfraz y toca «{action}».",
+  "@releaseTourChristmasWear": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "releaseTourChristmasHome": "En Inicio verás a tu amigo moverse con su nuevo disfraz.",
+  "christmasGiftTitle": "Un regalo de Navidad",
+  "christmasGiftClaim": "Recibir los disfraces navideños gratis",
+  "costumeSanta": "Papá Noel",
+  "costumeHollyBeret": "Corona de acebo y boina",
+  "costumeNutcracker": "Cascanueces",
+  "costumeChristmasPresent": "Regalo de Navidad",
+  "costumeReindeer": "Reno de nariz roja",
+  "costumeChristmasTree": "Árbol de Navidad",
+  "costumeGiftElf": "Duende de los regalos",
+  "costumeChristmasPost": "Cartero de Navidad",
+  "costumeSnowFairy": "Hada de nieve",
+  "costumeCaroler": "Cantante de villancicos",
+  "costumeCocoaSweater": "Suéter de cacao",
+  "costumeSnowman": "Muñeco de nieve",
+  "costumeStarlight": "Luz de estrella navideña",
   "seasonalGiftTitle": "Un regalo de temporada",
   "seasonalGiftBody": "Primero te mostramos a los amigos que ya tienes.",
   "seasonalGiftView": "Ver regalo",
@@ -1560,5 +1582,194 @@
   "goalCompletedPurchased": "Comprado por {amount}",
   "@goalCompletedPurchased": {"description": "Goal history row of a goal that ended in a purchase.", "placeholders": {"amount": {"type": "String"}}},
   "goalCycleDetails": "Ver el cierre completo",
-  "@goalCycleDetails": {"description": "Link in the cycle-close goal popup that opens the full settlement screen (XP breakdown, collection, share)."}
+  "@goalCycleDetails": {"description": "Link in the cycle-close goal popup that opens the full settlement screen (XP breakdown, collection, share)."},
+  "goalItemsType": "Varias cosas",
+  "goalItemsDescription": "Un viaje o proyecto, con varias compras en una sola meta.",
+  "goalItemsTitle": "Lo que vas a comprar",
+  "goalItemAdd": "Agregar cosa",
+  "goalItemName": "Nombre",
+  "goalItemPrice": "Precio previsto",
+  "goalItemsOrder": "Cambiar orden",
+  "goalItemsOrderHint": "Lo que guardas llena primero lo de arriba.",
+  "goalItemReady": "Ya te alcanza",
+  "goalItemWaiting": "En fila",
+  "goalItemPurchased": "Comprado",
+  "goalItemView": "Ver producto",
+  "goalItemRecord": "Ya lo compré",
+  "goalItemsRemainingFunds": "Dinero disponible",
+  "goalItemsSpent": "Ya comprado",
+  "goalItemsProgressHint": "El avance incluye lo que ya compraste.",
+  "goalItemsLedgerHint": "Se registra como gasto de tu meta. Tu dinero de hoy y el presupuesto del ciclo no cambian. No lo registres otra vez.",
+  "goalItemsViewLedger": "Ver movimientos",
+  "goalItemsManual": "Monto propio",
+  "goalItemRemoveTitle": "¿Quitar esta cosa?",
+  "goalItemRemoveBody": "El total de tu meta cambiará. El dinero guardado se queda en la meta.",
+  "goalItemsCount": "{count} cosas",
+  "goalItemsPurchasedCount": "{count} compradas",
+  "goalItemShort": "Faltan {amount}",
+  "goalItemsTotal": "Total de la meta: {amount}",
+  "goalItemsAddRequired": "Agrega al menos una cosa.",
+  "goalItemsPurchaseSaved": "Registraste la compra: {name}",
+  "goalItemsOriginalPrice": "Precio previsto: {amount}",
+  "goalItemsPurchaseConfirm": "Registrar compra",
+  "goalItemsLimit": "Máximo 100 cosas por meta.",
+  "goalItemMoveUp": "Subir",
+  "goalItemMoveDown": "Bajar",
+  "@goalItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@goalItemsPurchasedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@goalItemShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalItemsTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalItemsPurchaseSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalItemsOriginalPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "releaseNote1020Goals": "Añade varios artículos a una sola meta, ordénalos y consulta tus compras y el saldo restante.",
+  "releaseNote1020Companion": "Llegaron Ajolote y el Tapete de nube. Desbloquea cada uno para siempre viendo 2 anuncios.",
+  "releaseTourGoalsTitle": "Todo lo que quieres,\nen una sola meta",
+  "releaseTourGoalsOrder": "Añade artículos y elige su orden",
+  "releaseTourGoalsTrack": "Consulta tus compras y el saldo restante",
+  "releaseTourGoalsHint": "Añade un artículo desde Mi meta",
+  "releaseTourCompanionTitle": "Un nuevo amigo,\nun rincón más acogedor",
+  "releaseTourAxolotl": "Ajolote · Nuevo personaje",
+  "releaseTourCloudRug": "Tapete de nube · Nueva decoración",
+  "releaseTourUnlockHint": "Cada uno es tuyo para siempre con 2 anuncios",
+  "releaseTourHeadphones": "Audífonos",
+  "releaseTourBook": "Libro",
+  "releaseTourBag": "Mochila",
+  "releaseTourNext": "Siguiente",
+  "releaseTourView": "Ver novedades en imágenes",
+  "releaseTourPage": "Página {page} de {total}",
+  "@releaseTourPage": {
+    "description": "Accessible page indicator in the illustrated release announcement.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyReminderTitle": "¿Cómo estuvo tu día?",
+  "dailyReminderBody": "¿Anotamos lo que gastaste hoy?",
+  "dailyReminderEncouragement": "Un pequeño registro basta.",
+  "dailyReminderRecord": "Registrar hoy",
+  "dailyReminderLater": "Más tarde",
+  "settingsDailyReminder": "Recordatorio de la noche",
+  "settingsDailyReminderHint": "A las 20:30, hora local. Si ya registraste algo hoy, no te avisamos.",
+  "dailyReminderDenied": "Permite las notificaciones de Sobrita en los ajustes del teléfono.",
+  "homeLeftMonthly": "Te queda este mes",
+  "@homeLeftMonthly": {"description": "Inicio headline label for a monthly cycle: money left in the current cycle."},
+  "homeLeftSemiMonthly": "Te queda esta quincena",
+  "@homeLeftSemiMonthly": {"description": "Inicio headline label for a quincena (1st–15th, 16th–end)."},
+  "homeLeftBiweekly": "Te queda en estas dos semanas",
+  "@homeLeftBiweekly": {"description": "Inicio headline label for a 14-day cycle."},
+  "homeLeftWeekly": "Te queda esta semana",
+  "@homeLeftWeekly": {"description": "Inicio headline label for a weekly cycle."},
+  "homeLeftUntil": "Te queda hasta el {date}",
+  "@homeLeftUntil": {"description": "Inicio headline label for a cycle with no fixed payday. {date} is the cycle's last day, short.", "placeholders": {"date": {"type": "String"}}},
+  "homeLeftShortMonthly": "Este mes",
+  "@homeLeftShortMonthly": {"description": "Short widget label for the monthly headline."},
+  "homeLeftShortSemiMonthly": "Esta quincena",
+  "@homeLeftShortSemiMonthly": {"description": "Short widget label for the quincena headline."},
+  "homeLeftShortBiweekly": "Dos semanas",
+  "@homeLeftShortBiweekly": {"description": "Short widget label for the 14-day headline."},
+  "homeLeftShortWeekly": "Esta semana",
+  "@homeLeftShortWeekly": {"description": "Short widget label for the weekly headline."},
+  "homeLeftShortUntil": "Al {date}",
+  "@homeLeftShortUntil": {"description": "Short widget label for a cycle with no fixed payday.", "placeholders": {"date": {"type": "String"}}},
+  "homeBudgetSpent": "Llevas {spent} de {budget}",
+  "@homeBudgetSpent": {"description": "Under the Inicio headline: how much of the cycle budget is spent.", "placeholders": {"spent": {"type": "String"}, "budget": {"type": "String"}}},
+  "homeCycleEnds": "Hasta el {date} · {days}",
+  "@homeCycleEnds": {"description": "Under the Inicio headline: the cycle's last day and the days left. {days} is already formatted, e.g. '29 días'.", "placeholders": {"date": {"type": "String"}, "days": {"type": "String"}}},
+  "homeTodayTile": "Hoy puedes gastar",
+  "@homeTodayTile": {"description": "Inicio tile title: what can still be spent today."},
+  "homeTodayLimitSpent": "Límite de hoy {limit} · gastaste {spent}",
+  "@homeTodayLimitSpent": {"description": "Inicio today tile: today's limit and what was spent today.", "placeholders": {"limit": {"type": "String"}, "spent": {"type": "String"}}},
+  "homeTodayLimitOnly": "Límite de hoy {limit}",
+  "@homeTodayLimitOnly": {"description": "Inicio today tile when nothing was spent today.", "placeholders": {"limit": {"type": "String"}}},
+  "homeTodayRefill": "Mañana vuelve a {amount}",
+  "@homeTodayRefill": {"description": "Inicio today tile when today is used up: tomorrow's allowance.", "placeholders": {"amount": {"type": "String"}}},
+  "homeTodayLastDay": "Hoy cierra el ciclo",
+  "@homeTodayLastDay": {"description": "Inicio today tile when today is used up on the cycle's last day."},
+  "homeSavedTile": "Ahorro del ciclo",
+  "@homeSavedTile": {"description": "Inicio tile title: income put into savings during the current cycle."},
+  "homeSavedGoal": "{percent} % de tu meta",
+  "@homeSavedGoal": {"description": "Inicio savings tile: progress of the active savings goal.", "placeholders": {"percent": {"type": "String"}}},
+  "homeSavedHint": "Ingresos que guardaste",
+  "@homeSavedHint": {"description": "Inicio savings tile without a goal: what the figure counts."},
+  "homeProjectionPending": "Verás tu cierre estimado desde el {date}",
+  "@homeProjectionPending": {"description": "Inicio/Presupuesto before the projection is shown. {date} is when it starts, short.", "placeholders": {"date": {"type": "String"}}},
+  "homeProjectionPendingWhy": "Con unos días más de registros será más justo.",
+  "@homeProjectionPendingWhy": {"description": "Second line of the pending projection note."},
+  "homeFixedPaid": "Gastos fijos pagados este ciclo: {amount}",
+  "@homeFixedPaid": {"description": "Inicio line: fixed-expense payments made this cycle, which never touch the budget.", "placeholders": {"amount": {"type": "String"}}},
+  "homeNewCycleTitle": "Empezó un ciclo nuevo",
+  "@homeNewCycleTitle": {"description": "Inicio card on the first day of a new cycle."},
+  "homeNewCycleLeft": "El anterior cerró con {amount} de sobra.",
+  "@homeNewCycleLeft": {"description": "New-cycle card: the previous cycle closed with money left.", "placeholders": {"amount": {"type": "String"}}},
+  "homeNewCycleOver": "El anterior cerró {amount} por encima del presupuesto.",
+  "@homeNewCycleOver": {"description": "New-cycle card: the previous cycle closed over budget.", "placeholders": {"amount": {"type": "String"}}},
+  "savedExpenseToast": "Registraste un gasto de {amount}",
+  "@savedExpenseToast": {"description": "Snackbar after recording an everyday expense.", "placeholders": {"amount": {"type": "String"}}},
+  "savedLeftChange": "{label}: de {from} a {to}",
+  "@savedLeftChange": {"description": "Snackbar second line: the headline figure before and after. {label} is the headline label, e.g. 'Te queda este mes'.", "placeholders": {"label": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}},
+  "savedFixedSame": "Es un gasto fijo: lo que te queda ({amount}) no cambia",
+  "@savedFixedSame": {"description": "Why the budget did not move after a fixed payment. {amount} is what is left in the cycle.", "placeholders": {"amount": {"type": "String"}}},
+  "savedIncomeBudgetToast": "Sumaste {amount} a tu presupuesto",
+  "@savedIncomeBudgetToast": {"description": "Snackbar after income added to the cycle budget.", "placeholders": {"amount": {"type": "String"}}},
+  "savedIncomeSavingsToast": "Guardaste {amount} en tus ahorros",
+  "@savedIncomeSavingsToast": {"description": "Snackbar after income put into savings.", "placeholders": {"amount": {"type": "String"}}},
+  "budgetChange": "Presupuesto: de {from} a {to}",
+  "@budgetChange": {"description": "Before/after of the cycle budget, in the income form and its snackbar.", "placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "savingsChange": "Ahorro del ciclo: de {from} a {to}",
+  "@savingsChange": {"description": "Before/after of this cycle's savings, in the income form and its snackbar.", "placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "goalPercentChange": "Meta: del {from} % al {to} %",
+  "@goalPercentChange": {"description": "Before/after of the active goal's progress in percent.", "placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "registerAddToBudget": "Sumar a mi presupuesto",
+  "@registerAddToBudget": {"description": "Income form choice: add the income to this cycle's budget."},
+  "registerAddToBudgetHint": "Tendrás más para gastar este ciclo",
+  "@registerAddToBudgetHint": {"description": "Explains the add-to-budget choice."},
+  "registerPutInSavings": "Guardarlo en ahorros",
+  "@registerPutInSavings": {"description": "Income form choice: put the income into savings."},
+  "registerPutInSavingsHint": "Tu presupuesto no cambia; se suma a tus ahorros",
+  "@registerPutInSavingsHint": {"description": "Explains the savings choice."},
+  "registerSaveIncome": "Registrar ingreso",
+  "@registerSaveIncome": {"description": "Income form button when the income goes to the budget."},
+  "goalStartingSuggest": "Sumar lo que ya guardaste este ciclo ({amount})",
+  "@goalStartingSuggest": {"description": "New-goal form: fills the starting amount with savings recorded earlier this cycle, which a goal created today would not count. {amount} is formatted money.", "placeholders": {"amount": {"type": "String"}}}
 }

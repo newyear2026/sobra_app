@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import '../data/costume_motion_atlases.dart';
+import '../data/seasonal_motion.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../models/character_costume.dart';
 import '../state/sobra_store.dart';
@@ -70,20 +70,28 @@ PlannedSeasonalReminder? planSeasonalGiftReminder({
   required SobraStore store,
   required AppLocalizations l10n,
 }) {
-  if (!store.hasCompletedOnboarding || store.hasClaimedSeasonalCostumes) {
+  final now = store.currentMoment;
+  final campaign = CostumeCampaign.values
+      .where((c) => now.isBefore(c.endsAt))
+      .firstOrNull;
+  if (!store.hasCompletedOnboarding ||
+      campaign == null ||
+      store.hasClaimedCostumes(campaign)) {
     return null;
   }
-  final at = CharacterCostumes.lastDayReminderAt;
-  if (!store.currentMoment.isBefore(at)) return null;
+  final at = campaign.lastDayReminderAt;
+  if (!now.isBefore(at)) return null;
 
   final costume =
-      CharacterCostumes.forCharacter(store.characterId).firstOrNull ??
-      CharacterCostumes.all.first;
-  final idle = costumeMotionAtlases[costume.characterId]!['idle']!;
+      campaign.costumes
+          .where((c) => c.characterId == store.characterId)
+          .firstOrNull ??
+      campaign.costumes.first;
+  final idle = costumeAtlas(costume, 'idle')!;
   return PlannedSeasonalReminder(
     at: at,
     title: l10n.seasonalGiftLastDayTitle,
-    body: l10n.seasonalGiftLastDayBody(CharacterCostumes.all.length),
+    body: l10n.seasonalGiftLastDayBody(campaign.costumes.length),
     iconAsset: idle.asset,
     iconSource: idle.sources[idle.posterFrame],
   );

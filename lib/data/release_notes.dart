@@ -1,4 +1,5 @@
 import '../l10n/generated/app_localizations.dart';
+import '../models/character_costume.dart';
 
 /// How many shipped versions the notes screen keeps.
 ///
@@ -21,14 +22,26 @@ enum ReleaseNoteArt {
   saleNight,
 }
 
+/// Illustrated feature pages. Unlike seasonal art, these do not expire.
+enum ReleaseHighlight {
+  goalItems('assets/events/update-goals-2026.png'),
+  companionAndRug('assets/events/update-companion-2026.png'),
+  christmasGift('assets/events/christmas-gift-2026.webp'),
+  christmasHome('assets/events/christmas-home-2026.webp');
+
+  const ReleaseHighlight(this.asset);
+  final String asset;
+}
+
 class ReleaseNote {
   ReleaseNote({
     required this.version,
     required this.releasedOn,
     required this.lines,
-    this.seasonalGift = false,
+    this.giftCampaign,
     this.art,
     this.artShownThrough,
+    this.highlights = const [],
   }) : assert((art == null) == (artShownThrough == null));
 
   /// Matches `pubspec.yaml`'s version without the build number, because that
@@ -37,10 +50,11 @@ class ReleaseNote {
 
   final DateTime releasedOn;
   final List<String Function(AppLocalizations)> lines;
+  final List<ReleaseHighlight> highlights;
 
   /// Whether the release brought the seasonal costume gift. Its card shows
   /// the costumes and, while the gift can still be claimed, opens it.
-  final bool seasonalGift;
+  final CostumeCampaign? giftCampaign;
 
   final ReleaseNoteArt? art;
 
@@ -57,6 +71,20 @@ class ReleaseNote {
   }
 }
 
+final christmasReleaseNote = ReleaseNote(
+  version: '1.0.21',
+  releasedOn: DateTime(2026, 11, 30),
+  giftCampaign: CostumeCampaign.christmas,
+  highlights: const [
+    ReleaseHighlight.christmasGift,
+    ReleaseHighlight.christmasHome,
+  ],
+  lines: [
+    (l10n) => l10n.releaseTourChristmasOffer,
+    (l10n) => l10n.releaseTourChristmasHome,
+  ],
+);
+
 /// What changed in each shipped version, newest first.
 ///
 /// Only versions that actually reached users belong here, and only changes a
@@ -64,6 +92,16 @@ class ReleaseNote {
 /// eligibility, build plumbing — ships without an entry and announces
 /// nothing, which is what [ReleaseAnnouncements] reads a missing note as.
 final releaseNotes = <ReleaseNote>[
+  christmasReleaseNote,
+  ReleaseNote(
+    version: '1.0.20',
+    releasedOn: DateTime(2026, 11, 17),
+    highlights: [ReleaseHighlight.goalItems, ReleaseHighlight.companionAndRug],
+    lines: [
+      (l10n) => l10n.releaseNote1020Goals,
+      (l10n) => l10n.releaseNote1020Companion,
+    ],
+  ),
   ReleaseNote(
     version: '1.0.19',
     releasedOn: DateTime(2026, 11, 11),
@@ -87,23 +125,6 @@ final releaseNotes = <ReleaseNote>[
       (l10n) => l10n.releaseNote1017Delete,
       (l10n) => l10n.releaseNote1017Dates,
       (l10n) => l10n.releaseNote1017Projection,
-    ],
-  ),
-  ReleaseNote(
-    version: '1.0.16',
-    releasedOn: DateTime(2026, 10, 28),
-    seasonalGift: true,
-    lines: [
-      (l10n) => l10n.releaseNote1016Costumes,
-      (l10n) => l10n.releaseNote1016Keeps,
-    ],
-  ),
-  ReleaseNote(
-    version: '1.0.15',
-    releasedOn: DateTime(2026, 10, 21),
-    lines: [
-      (l10n) => l10n.releaseNote1015Penguin,
-      (l10n) => l10n.releaseNote1015Ads,
     ],
   ),
 ];

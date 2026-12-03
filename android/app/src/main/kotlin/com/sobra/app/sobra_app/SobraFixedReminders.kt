@@ -201,11 +201,15 @@ object SobraFixedReminders {
 class SobraFixedReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when {
-            SobraFixedReminders.isFire(intent) ->
-                SobraFixedReminders.fire(context, SobraFixedReminders.idOf(intent))
+            SobraFixedReminders.isFire(intent) -> {
+                val id = SobraFixedReminders.idOf(intent)
+                runNotificationWork(context, intent.action) { app ->
+                    SobraFixedReminders.fire(app, id)
+                }
+            }
             intent.action == Intent.ACTION_BOOT_COMPLETED ||
                 intent.action == Intent.ACTION_MY_PACKAGE_REPLACED ->
-                SobraFixedReminders.restore(context)
+                runNotificationWork(context, intent.action, SobraFixedReminders::restore)
         }
     }
 }

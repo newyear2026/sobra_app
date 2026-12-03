@@ -28,44 +28,49 @@ class TransactionRow extends StatelessWidget {
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 7),
-        child: Row(
-          children: [
-            CategoryIconBox(category: entry.category),
-            const SizedBox(width: 11),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    expenseTitle(l10n, entry),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: pixelText(size: 14, bold: true),
-                  ),
-                  const SizedBox(height: 2),
-                  _SubtitleLine(
-                    // Same rule as a movement row: a headline that already
-                    // says the category leaves the second line to the clock.
-                    text: entry.note.trim().isEmpty
-                        ? shortTime(entry.occurredAt)
-                        : l10n.movementSubtitle(
-                            entry.category.label(l10n),
-                            shortTime(entry.occurredAt),
-                          ),
-                    style: Theme.of(context).textTheme.bodySmall,
-                    hasReceipt: entry.hasReceipt,
-                  ),
-                ],
+        child: _AmountRowLayout(
+          regional: l10n.gulfNumbers != null,
+          builder: (maxAmountWidth) => Row(
+            children: [
+              CategoryIconBox(category: entry.category),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      expenseTitle(l10n, entry),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: pixelText(size: 14, bold: true),
+                    ),
+                    const SizedBox(height: 2),
+                    _SubtitleLine(
+                      // Same rule as a movement row: a headline that already
+                      // says the category leaves the second line to the clock.
+                      text: entry.note.trim().isEmpty
+                          ? l10n.displayDigits(shortTime(entry.occurredAt))
+                          : l10n.movementSubtitle(
+                              entry.category.label(l10n),
+                              l10n.displayDigits(shortTime(entry.occurredAt)),
+                            ),
+                      style: Theme.of(context).textTheme.bodySmall,
+                      hasReceipt: entry.hasReceipt,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              '$minusSign'
-              '${formatMoney(currency, entry.amountCentavos, showCode: false)}',
-              style: pixelText(size: 15, bold: true),
-            ),
-            ?trailing,
-          ],
+              const SizedBox(width: 8),
+              _LedgerRowAmount(
+                maxWidth: maxAmountWidth,
+                text:
+                    '$minusSign'
+                    '${l10n.money(currency, entry.amountCentavos, showCode: l10n.gulfNumbers != null)}',
+                style: pixelText(size: 15, bold: true),
+              ),
+              ?trailing,
+            ],
+          ),
         ),
       ),
     );
@@ -110,6 +115,13 @@ class MovementRow extends StatelessWidget {
     // An expense shows its category, the way the same row does on Inicio.
     // One generic bag for every expense made the list unscannable.
     final expense = movement.isPending ? null : movement.expense;
+    final store = SobraScope.of(context);
+    final goal = expense?.savingsGoalId == store.activeSavingsGoal?.id
+        ? store.activeSavingsGoal
+        : store.completedSavingsGoals
+              .where((record) => record.goal.id == expense?.savingsGoalId)
+              .firstOrNull
+              ?.goal;
     final icon = expense != null
         ? categoryIcon(expense.category)
         : switch (movement.type) {
@@ -129,60 +141,111 @@ class MovementRow extends StatelessWidget {
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 7),
-        child: Row(
-          children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: iconTint,
-                border: Border.all(color: AppColors.ink, width: 2.5),
+        child: _AmountRowLayout(
+          regional: l10n.gulfNumbers != null,
+          builder: (maxAmountWidth) => Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: iconTint,
+                  border: Border.all(color: AppColors.ink, width: 2.5),
+                ),
+                child: Icon(icon, color: iconColor, size: 23),
               ),
-              child: Icon(icon, color: iconColor, size: 23),
-            ),
-            const SizedBox(width: 11),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    movementTitle(l10n, movement),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: pixelText(size: 14, bold: true),
-                  ),
-                  const SizedBox(height: 2),
-                  _SubtitleLine(
-                    text: movementSubtitle(l10n, movement),
-                    style: pixelText(
-                      size: 12,
-                      bold: movement.isPending,
-                      color: movement.isPending
-                          ? AppColors.cashInk
-                          : AppColors.muted,
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      movementTitle(l10n, movement),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: pixelText(size: 14, bold: true),
                     ),
-                    hasReceipt: expense?.hasReceipt ?? false,
-                  ),
-                ],
+                    const SizedBox(height: 2),
+                    _SubtitleLine(
+                      text: movementSubtitle(l10n, movement),
+                      style: pixelText(
+                        size: 12,
+                        bold: movement.isPending,
+                        color: movement.isPending
+                            ? AppColors.cashInk
+                            : AppColors.muted,
+                      ),
+                      hasReceipt: expense?.hasReceipt ?? false,
+                    ),
+                    if (expense?.isGoalPurchase == true && goal != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        goal.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: pixelText(size: 12, color: AppColors.tealInk),
+                      ),
+                    ],
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              // An adjustment carries no sign. It records what a cash count
-              // settled, and showing "+\$300" next to a budget that did not
-              // move reads as money arriving when none did.
-              '${isAdjustment
-                  ? ''
-                  : positive
-                  ? '+'
-                  : minusSign}'
-              '${formatMoney(currency, movement.amountCentavos.abs(), showCode: false)}',
-              style: pixelText(size: 15, bold: true, color: textColor),
-            ),
-            ?trailing,
-          ],
+              const SizedBox(width: 8),
+              _LedgerRowAmount(
+                maxWidth: maxAmountWidth,
+                // An adjustment carries no sign. It records what a cash count
+                // settled, and showing "+\$300" next to a budget that did not
+                // move reads as money arriving when none did.
+                text:
+                    '${isAdjustment
+                        ? ''
+                        : positive
+                        ? '+'
+                        : minusSign}'
+                    '${l10n.money(currency, movement.amountCentavos.abs(), showCode: l10n.gulfNumbers != null)}',
+                style: pixelText(size: 15, bold: true, color: textColor),
+              ),
+              ?trailing,
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Reserve space for the localized unit on compact Gulf ledger rows.
+class _AmountRowLayout extends StatelessWidget {
+  const _AmountRowLayout({required this.regional, required this.builder});
+  final bool regional;
+  final Widget Function(double?) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!regional) return builder(null);
+    return LayoutBuilder(
+      builder: (_, constraints) => builder(constraints.maxWidth * 0.45),
+    );
+  }
+}
+
+class _LedgerRowAmount extends StatelessWidget {
+  const _LedgerRowAmount({
+    required this.text,
+    required this.style,
+    required this.maxWidth,
+  });
+  final String text;
+  final TextStyle style;
+  final double? maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final amount = Text(text, style: style);
+    final width = maxWidth;
+    if (width == null) return amount;
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: width),
+      child: FittedBox(fit: BoxFit.scaleDown, child: amount),
     );
   }
 }

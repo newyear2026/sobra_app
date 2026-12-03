@@ -36,6 +36,7 @@ String catalogEntryDisplayName(AppLocalizations l10n, CatalogEntry entry) {
   if (entry.id == RoomDecorAssets.blueCreamRugId) {
     return l10n.roomBlueCreamRug;
   }
+  if (entry.id == RoomDecorAssets.cloudRugId) return l10n.roomCloudRug;
   if (entry.id == RoomDecorAssets.launchSofaId) return l10n.roomLaunchSofa;
   if (entry.id == RoomDecorAssets.launchTvId) return l10n.roomLaunchTv;
   if (entry.id == RoomDecorAssets.ivorySofaId) return l10n.roomIvorySofa;
@@ -61,4 +62,5 @@ const _namedCharacterIds = {
   'raccoon',
   'maltese',
   'penguin',
+  'axolotl',
 };

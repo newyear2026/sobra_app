@@ -71,6 +71,8 @@ class NativeAds extends ChangeNotifier {
   void setSdkReady(bool value) {
     if (_sdkReady == value) return;
     _sdkReady = value;
+    // Replace the widget even if consent changes twice before the next frame.
+    if (!value) _visitId++;
     notifyListeners();
   }
 

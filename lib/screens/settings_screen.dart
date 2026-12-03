@@ -18,6 +18,7 @@ import '../services/release_announcement_service.dart';
 import '../services/admob_consent_service.dart';
 import '../services/purchase_service.dart';
 import '../services/sobra_quick_entry.dart';
+import '../services/daily_reminder.dart';
 import '../state/sobra_store.dart';
 import '../theme/app_theme.dart';
 import '../services/ledger_export.dart';
@@ -53,6 +54,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// happens here once instead of inside a FutureBuilder that would re-fire.
   AppVersion? _version;
   bool _quickEntrySaving = false;
+  bool _dailyReminderSaving = false;
   bool _checkingUpdate = false;
 
   /// Guards the restore row while the store is being asked.
@@ -297,7 +299,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             icon: Icons.attach_money,
             iconColor: AppColors.teal,
             label: l10n.settingsCurrency,
-            value: store.currency.code,
+            value: l10n.currencyUnit(store.currency),
             onTap: () => _pickCurrency(context, store),
           ),
           const SizedBox(height: 10),
@@ -309,6 +311,49 @@ class _SettingsScreenState extends State<SettingsScreen> {
             value: SobraLanguage.fromCode(store.languageCode).label(l10n),
             onTap: () => _pickLanguage(context, store),
           ),
+          if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+            ValueListenableBuilder<bool>(
+              valueListenable: DailyReminder.enabled,
+              builder: (context, enabled, _) => Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: PixelCard(
+                  elevation: PixelElevation.none,
+                  child: Row(
+                    children: [
+                      const _IconTile(
+                        icon: Icons.nights_stay_outlined,
+                        color: AppColors.teal,
+                      ),
+                      const SizedBox(width: 13),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.settingsDailyReminder,
+                              style: pixelText(size: 15, bold: true),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              l10n.settingsDailyReminderHint,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      PixelSwitch(
+                        value: enabled,
+                        onChanged: _dailyReminderSaving
+                            ? null
+                            : (value) => _setDailyReminder(value),
+                        semanticLabel: l10n.settingsDailyReminder,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
             ValueListenableBuilder<bool>(
               valueListenable: SobraQuickEntry.enabled,
@@ -634,6 +679,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _setDailyReminder(bool value) async {
+    setState(() => _dailyReminderSaving = true);
+    final applied = await DailyReminder.setEnabled(value);
+    if (!mounted) return;
+    setState(() => _dailyReminderSaving = false);
+    if (!applied && value) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).dailyReminderDenied),
+        ),
+      );
+    }
+  }
+
   /// Relabels money in another currency, after saying that is all it does.
   ///
   /// Amounts are stored as a plain count of minor units, so switching would
@@ -673,7 +732,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 RadioListTile<Currency>(
                   value: currency,
                   title: Text(currency.code),
-                  subtitle: Text(formatMoney(currency, sample)),
+                  subtitle: Text(switch (currency) {
+                    Currency.aed =>
+                      '${l10n.currencyAed} · ${l10n.money(currency, sample)}',
+                    Currency.sar =>
+                      '${l10n.currencySar} · ${l10n.money(currency, sample)}',
+                    _ => l10n.money(currency, sample),
+                  }),
                 ),
             ],
           ],
@@ -682,8 +747,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     if (chosen == null || chosen == store.currency || !context.mounted) return;
 
-    final example = formatMoney(store.currency, sample);
-    final relabelled = formatMoney(chosen, sample);
+    final example = l10n.money(store.currency, sample);
+    final relabelled = l10n.money(chosen, sample);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -837,7 +902,9 @@ class _ProfileCard extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            '${xp.level}',
+                            AppLocalizations.of(
+                              context,
+                            ).displayDigits('${xp.level}'),
                             style: pixelText(
                               size: 15,
                               bold: true,

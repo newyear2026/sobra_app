@@ -11,6 +11,7 @@ import 'package:sobra_app/services/native_ad_service.dart';
 import 'package:sobra_app/state/sobra_store.dart';
 import 'package:sobra_app/theme/app_theme.dart';
 import 'package:sobra_app/widgets/sobra_native_ad.dart';
+import 'package:sobra_app/widgets/cat_sprite.dart';
 
 import 'support/localizations.dart';
 
@@ -182,6 +183,18 @@ void main() {
         .clearSnackBars();
     await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsNothing);
+    // pumpAndSettle does not wait for asset decoding. The sprite paints its
+    // atlas directly, so it is not included in a search for Image widgets.
+    final context = tester.element(find.byType(Scaffold).first);
+    await tester.runAsync(() async {
+      await Future.wait([
+        for (final sprite in tester.widgetList<CharacterSprite>(
+          find.byType(CharacterSprite),
+        ))
+          precacheImage(AssetImage(sprite.asset), context),
+      ]);
+    });
+    await tester.pumpAndSettle();
     final ad = tester.getRect(_budgetAd);
     expect(tester.getRect(find.text('Otros')).bottom, lessThan(ad.top));
 

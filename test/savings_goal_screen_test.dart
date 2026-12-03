@@ -21,6 +21,7 @@ import 'package:sobra_app/widgets/goal_product_thumbnail.dart';
 import 'package:sobra_app/widgets/room_scene.dart';
 import 'package:sobra_app/widgets/savings_goal_card.dart';
 
+import 'support/home_scroll.dart';
 import 'support/localizations.dart';
 
 const _capture = bool.fromEnvironment('CAPTURE_GOAL_UI');
@@ -254,6 +255,7 @@ void main() {
       isNull,
     );
     await _tap(tester, find.byKey(const ValueKey('savings-goal-active')));
+    await _tap(tester, find.byKey(const ValueKey('goal-edit-plan')));
     expect(find.byKey(const ValueKey('goal-link')), findsNothing);
     expect(_fieldText(tester, 'goal-target'), '100,000,000');
     expect(tester.takeException(), isNull);
@@ -274,6 +276,7 @@ void main() {
     expect(store.activeSavingsGoal!.productUrl, isNull);
 
     await _tap(tester, find.byKey(const ValueKey('savings-goal-active')));
+    await _tap(tester, find.byKey(const ValueKey('goal-edit-plan')));
     expect(find.byKey(const ValueKey('goal-link')), findsOneWidget);
     expect(_fieldText(tester, 'goal-name'), 'New sneakers');
     expect(tester.takeException(), isNull);
@@ -453,6 +456,7 @@ void main() {
     );
     await _pumpCard(tester, store);
     await _tap(tester, find.byKey(const ValueKey('savings-goal-active')));
+    await _tap(tester, find.byKey(const ValueKey('goal-edit-plan')));
     await _tap(tester, find.text('Delete goal'));
     expect(find.byType(AlertDialog), findsOneWidget);
     await _tap(tester, find.text('Cancel'));
@@ -522,14 +526,34 @@ void main() {
     final roomFinder = find.byType(RoomScene).first;
     final roomBefore = tester.getRect(roomFinder);
     expect(roomBefore.width, closeTo(roomBefore.height, .01));
+    // The cycle's headline and tiles come first, so the goal card under the
+    // room starts below the fold on this phone.
+    final homeScroll = tester.state<ScrollableState>(
+      find
+          .descendant(
+            of: find.byKey(const PageStorageKey('home-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await scrollHomeTo(
+      tester,
+      find.byKey(const ValueKey('savings-goal-empty')),
+    );
     expect(find.byKey(const ValueKey('savings-goal-empty')), findsOneWidget);
     final emptyTop = tester.getTopLeft(
       find.byKey(const ValueKey('savings-goal-empty')),
     );
-    expect(emptyTop.dy, greaterThan(roomBefore.bottom));
+    expect(emptyTop.dy, greaterThan(tester.getRect(roomFinder).bottom));
     expect(find.byType(PixelBottomNavigation), findsOneWidget);
+    homeScroll.position.jumpTo(0);
+    await tester.pumpAndSettle();
     await _captureScreen(tester, '01-home-empty-ko.png');
 
+    await scrollHomeTo(
+      tester,
+      find.byKey(const ValueKey('savings-goal-empty')),
+    );
     await _tap(tester, find.byKey(const ValueKey('savings-goal-empty')));
     await _captureScreen(tester, '02-goal-type-choice-ko.png');
     await _tap(tester, find.byKey(const ValueKey('goal-type-amount')));
@@ -564,17 +588,13 @@ void main() {
     await tester.pumpAndSettle();
     // Revealing the card may scroll the home. Reset to its opening position
     // before comparing the unchanged character scene and capturing it.
-    final homeScroll = tester.state<ScrollableState>(
-      find
-          .descendant(
-            of: find.byKey(const PageStorageKey('home-scroll')),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
     homeScroll.position.jumpTo(0);
     await tester.pumpAndSettle();
     expect(tester.getRect(roomFinder), roomBefore);
+    await scrollHomeTo(
+      tester,
+      find.byKey(const ValueKey('savings-goal-active')),
+    );
     expect(find.byKey(const ValueKey('savings-goal-active')), findsOneWidget);
     expect(find.text('10%'), findsOneWidget);
     await _captureScreen(tester, '04-home-amount-goal-ko.png');

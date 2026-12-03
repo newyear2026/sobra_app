@@ -70,14 +70,14 @@ class SettlementScreen extends StatelessWidget {
                         const SizedBox(height: 14),
                         _AmountLine(
                           label: l10n.settlementSpent,
-                          value: formatMoney(currency, closed.spentCentavos),
+                          value: l10n.money(currency, closed.spentCentavos),
                         ),
                         const SizedBox(height: 8),
                         _AmountLine(
                           label: leftover >= 0
                               ? l10n.settlementLeft
                               : l10n.settlementOver,
-                          value: formatMoney(currency, leftover.abs()),
+                          value: l10n.money(currency, leftover.abs()),
                           emphasize: true,
                           color: leftover >= 0
                               ? AppColors.tealInk
@@ -87,7 +87,7 @@ class SettlementScreen extends StatelessWidget {
                         _AmountLine(
                           label: l10n.settlementAverage,
                           value: switch (closed.averageSpentPerDayCentavos) {
-                            final average? => formatMoney(currency, average),
+                            final average? => l10n.money(currency, average),
                             null => l10n.cycleHistoryAveragePending,
                           },
                         ),

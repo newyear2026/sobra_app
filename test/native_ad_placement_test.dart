@@ -111,7 +111,11 @@ Future<SobraStore> _storeWithExpenses(int count) async {
   return store;
 }
 
-Future<void> _pumpHome(WidgetTester tester, SobraStore store, NativeAds ads) async {
+Future<void> _pumpHome(
+  WidgetTester tester,
+  SobraStore store,
+  NativeAds ads,
+) async {
   await tester.pumpWidget(SobraApp(store: store, homeNativeAds: ads));
   // Two frames: Inicio's first visit opens in a post-frame callback, because
   // notifying from didChangeDependencies would mark the scope dirty mid-build.

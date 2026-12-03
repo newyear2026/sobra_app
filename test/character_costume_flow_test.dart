@@ -21,9 +21,12 @@ import 'support/localizations.dart';
 
 Future<SobraStore> _store({
   bool claim = true,
+  DateTime? date,
   Set<String> characters = const {'poodle', 'schnauzer'},
 }) async {
-  final store = await SobraStore.load(now: () => DateTime(2026, 10, 24, 12));
+  final store = await SobraStore.load(
+    now: () => date ?? DateTime(2026, 10, 24, 12),
+  );
   await store.configureOnboarding(
     budgetCentavos: 600000,
     schedule: const PaySchedule.semiMonthly(),
@@ -242,6 +245,43 @@ void main() {
     },
   );
 
+  testWidgets(
+    'Christmas selection from the room collection is staged until Done',
+    (tester) async {
+      final store = await _store(
+        characters: {'poodle'},
+        date: DateTime(2026, 12, 1),
+      );
+      await _pump(tester, store, size: const Size(520, 1200));
+      final more = find.text('Ver más en la colección');
+      await tester.ensureVisible(more);
+      await tester.pumpAndSettle();
+      await tester.tap(more);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Miru').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('collection-choose-outfit')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('costume-option-christmas-2026-poodle')),
+      );
+      await tester.tap(find.byKey(const ValueKey('apply-costume')));
+      await tester.pumpAndSettle();
+      expect(store.characterId, 'michi');
+      expect(store.equippedCostumeFor('poodle'), isNull);
+      expect(
+        tester.widget<RoomScene>(find.byType(RoomScene)).costumeId,
+        'christmas-2026-poodle',
+      );
+      await tester.tap(
+        find.text(lookupAppLocalizations(const Locale('es')).roomDone),
+      );
+      await tester.pumpAndSettle();
+      expect(store.characterId, 'poodle');
+      expect(store.equippedCostumeFor('poodle'), 'christmas-2026-poodle');
+    },
+  );
+
   testWidgets('leaving Decorate without Done discards the appearance preview', (
     tester,
   ) async {
@@ -296,7 +336,10 @@ void main() {
       await tester.ensureVisible(claim);
       await tester.tap(claim);
       await tester.pumpAndSettle();
-      expect(store.ownedCostumeIds, hasLength(CharacterCostumes.all.length));
+      expect(
+        store.ownedCostumeIds,
+        hasLength(CostumeCampaign.autumn.costumes.length),
+      );
       expect(store.ownedCatalogIds, before);
       expect(store.costumeSelections, isEmpty);
       await _capture(tester, '06-owned-gift-list-received');
@@ -339,7 +382,9 @@ void main() {
       (tester) async {
         final store = await _store(
           claim: false,
-          characters: CharacterCostumes.all.map((c) => c.characterId).toSet(),
+          characters: CostumeCampaign.autumn.costumes
+              .map((c) => c.characterId)
+              .toSet(),
         );
         await _pump(
           tester,

@@ -16,6 +16,7 @@ import '../services/native_ad_service.dart';
 import '../services/exit_native_ad_service.dart';
 import '../services/release_announcement_service.dart';
 import '../services/sobra_quick_entry.dart';
+import '../services/daily_reminder.dart';
 import '../services/sobra_widget_sync.dart';
 import '../state/sobra_store.dart';
 import '../theme/app_theme.dart';
@@ -125,7 +126,14 @@ class _AppShellState extends State<AppShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _onWidgetDestination());
     _versionReady = _loadRunningVersion();
     // The shell is past onboarding, for a new install and an old one alike.
-    unawaited(SobraQuickEntry.applyDefaultOnce());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_prepareNotifications());
+    });
+  }
+
+  Future<void> _prepareNotifications() async {
+    await SobraQuickEntry.applyDefaultOnce();
+    if (mounted) await DailyReminder.applyDefaultOnce();
   }
 
   /// Only for the dialog's "your version" row, so a failure to read it is a

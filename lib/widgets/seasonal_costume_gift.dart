@@ -16,6 +16,8 @@ import 'pixel_ui.dart';
 Future<void> openSeasonalCostumeGift(BuildContext context) async {
   // Claiming removes the banner. Keep the route's navigator rather than the
   // banner's soon-to-be-unmounted context for the wardrobe continuation.
+  final campaign = SobraScope.of(context).activeCostumeCampaign;
+  if (campaign == null) return;
   final navigator = Navigator.of(context);
   final wardrobe = await showModalBottomSheet<bool>(
     context: context,
@@ -25,7 +27,7 @@ Future<void> openSeasonalCostumeGift(BuildContext context) async {
     shape: const RoundedRectangleBorder(
       side: BorderSide(color: AppColors.ink, width: 3),
     ),
-    builder: (_) => const _SeasonalGiftSheet(),
+    builder: (_) => _SeasonalGiftSheet(campaign: campaign),
   );
   if (!navigator.mounted || wardrobe != true) return;
   await navigator.push<void>(
@@ -45,7 +47,10 @@ class SeasonalCostumeGiftBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = SobraScope.of(context);
-    if (!store.canClaimSeasonalCostumes) return const SizedBox.shrink();
+    final campaign = store.activeCostumeCampaign;
+    if (campaign == null || !store.canClaimSeasonalCostumes) {
+      return const SizedBox.shrink();
+    }
     final l10n = AppLocalizations.of(context);
     return Semantics(
       button: true,
@@ -69,7 +74,7 @@ class SeasonalCostumeGiftBanner extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n.seasonalGiftTitle,
+                      costumeGiftTitle(l10n, campaign),
                       style: pixelText(size: 16, bold: true),
                     ),
                     const SizedBox(height: 5),
@@ -100,7 +105,8 @@ class SeasonalCostumeGiftBanner extends StatelessWidget {
 }
 
 class _SeasonalGiftSheet extends StatefulWidget {
-  const _SeasonalGiftSheet();
+  const _SeasonalGiftSheet({required this.campaign});
+  final CostumeCampaign campaign;
 
   @override
   State<_SeasonalGiftSheet> createState() => _SeasonalGiftSheetState();
@@ -120,10 +126,13 @@ class _SeasonalGiftSheetState extends State<_SeasonalGiftSheet> {
       _error = null;
     });
     try {
-      final delivered = await store.claimSeasonalCostumes();
+      final delivered = await store.claimSeasonalCostumes(
+        expectedCampaign: widget.campaign,
+      );
       if (mounted) {
         setState(
-          () => _closed = !delivered && !store.hasClaimedSeasonalCostumes,
+          () => _closed =
+              !delivered && !store.hasClaimedCostumes(widget.campaign),
         );
       }
     } on Object catch (error) {
@@ -137,13 +146,13 @@ class _SeasonalGiftSheetState extends State<_SeasonalGiftSheet> {
   Widget build(BuildContext context) {
     final store = SobraScope.of(context);
     final l10n = AppLocalizations.of(context);
-    final claimed = store.hasClaimedSeasonalCostumes;
-    final outfits = CharacterCostumes.all
+    final claimed = store.hasClaimedCostumes(widget.campaign);
+    final outfits = widget.campaign.costumes
         .where((costume) => store.ownsCharacter(costume.characterId))
         .toList(growable: false);
     final deadline = MaterialLocalizations.of(
       context,
-    ).formatShortMonthDay(CharacterCostumes.lastClaimDay);
+    ).formatShortMonthDay(widget.campaign.lastClaimDay);
     return SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(
@@ -170,7 +179,9 @@ class _SeasonalGiftSheetState extends State<_SeasonalGiftSheet> {
                 ],
               ),
               Text(
-                claimed ? l10n.seasonalGiftReceived : l10n.seasonalGiftTitle,
+                claimed
+                    ? l10n.seasonalGiftReceived
+                    : costumeGiftTitle(l10n, widget.campaign),
                 style: pixelText(size: 30, bold: true, height: 1.15),
               ),
               if (!claimed) ...[
@@ -228,11 +239,12 @@ class _SeasonalGiftSheetState extends State<_SeasonalGiftSheet> {
                       children: [
                         Text(
                           l10n.seasonalGiftStorageTitle(
-                            CharacterCostumes.all.length,
+                            widget.campaign.costumes.length,
                           ),
                           style: pixelText(size: 17, bold: true, height: 1.2),
                         ),
-                        if (outfits.length < CharacterCostumes.all.length) ...[
+                        if (outfits.length <
+                            widget.campaign.costumes.length) ...[
                           const SizedBox(height: 5),
                           Text(
                             l10n.seasonalGiftLockedCharacters,
@@ -264,6 +276,8 @@ class _SeasonalGiftSheetState extends State<_SeasonalGiftSheet> {
                 maxLines: 3,
                 label: claimed
                     ? l10n.seasonalGiftWardrobe
+                    : widget.campaign == CostumeCampaign.christmas
+                    ? l10n.christmasGiftClaim
                     : l10n.seasonalGiftClaim,
                 onPressed: _busy || _closed
                     ? null

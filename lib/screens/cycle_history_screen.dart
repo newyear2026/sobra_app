@@ -152,23 +152,19 @@ class _CycleRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   l10n.cycleHistoryAmounts(
-                    formatMoney(
+                    l10n.money(
                       currency,
                       record.budgetCentavos,
                       showCode: false,
                     ),
-                    formatMoney(
-                      currency,
-                      record.spentCentavos,
-                      showCode: false,
-                    ),
+                    l10n.money(currency, record.spentCentavos, showCode: false),
                   ),
                   style: pixelText(size: 12, color: AppColors.muted),
                 ),
                 const SizedBox(height: 2),
                 Text(switch (record.averageSpentPerDayCentavos) {
                   final average? => l10n.cycleHistoryAverage(
-                    formatMoney(currency, average, showCode: false),
+                    l10n.money(currency, average, showCode: false),
                   ),
                   // A cycle shorter than the minimum. Rare, but a pay
                   // schedule that moves can cut one.
@@ -179,7 +175,7 @@ class _CycleRow extends StatelessWidget {
                   Text(
                     allocated > 0
                         ? l10n.goalCycleAllocated(
-                            formatMoney(currency, allocated, showCode: false),
+                            l10n.money(currency, allocated, showCode: false),
                           )
                         : l10n.goalAllocateFromCycle,
                     style: pixelText(
@@ -195,7 +191,7 @@ class _CycleRow extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             '${good ? '+' : minusSign}'
-            '${formatMoney(currency, record.resultCentavos.abs(), showCode: false)}',
+            '${l10n.money(currency, record.resultCentavos.abs(), showCode: false)}',
             style: pixelText(size: 15, bold: true, color: ink),
           ),
         ],

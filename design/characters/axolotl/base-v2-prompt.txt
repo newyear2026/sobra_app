@@ -1,0 +1,18 @@
+Use case: precise-object-edit.
+Edit the FIRST reference image, the existing pink axolotl character, in a tightly scoped revision. Preserve its identity and original transparent background. Output ONE full-body transparent RGBA character asset, same square canvas and same camera/pose as the edit target.
+
+INPUT ROLES:
+Image 1: EDIT TARGET. Preserve this exact character.
+Image 2 (Michi cat), Image 3 (capybara): SUPPORTING STYLE REFERENCES ONLY, used solely for more dimensional body shading and crisp illustrative pixel edges. Do not copy their species, fur, face, shape or colors.
+
+STRICT INVARIANTS:
+Keep the axolotl's facial appearance and head scale unchanged: exact round face, gentle head tilt, same golden-amber eyes and pupil positions, same white eye highlights, tiny nostrils, W-shaped smile, pale muzzle, pink cheek circles and forehead markings. Keep the same pastel pink/salmon overall palette, cream belly, coral gills, teal collar and square beveled gold tag. Same seated posture, body proportions, four limbs and foot placement. Keep smooth amphibian skin. Preserve the original eye/face rendering rather than redesigning it. Do not change the expression or make the eyes larger. Keep original scene-free transparent canvas, similar margins, no text.
+
+CHANGE ONLY THESE THREE AREAS:
+1. GILLS: modestly reduce all six gill stalks to about 82-85% of their original length and spread, scaling each toward its root at the side of the face. Keep exactly three coral feathery stalks per side, their order, root positions and clear separations. Their branches should be a little more compact. Keep head and face size fixed; do not shrink the whole character to simulate smaller gills.
+2. BODY SHADING: below the collar, add more deliberate, richer rose/mauve shadow clusters under the chin/collar, along inner arms, sides of torso and behind front legs, and small controlled upper-left highlights. Match the existing characters' dimensional pixel illustration style and stepped color boundaries. Use existing pink color family, not gray or brown. Keep the cream belly light. Skin stays smooth with no fur, scales, random speckles, watercolor texture or airbrush haze. Strengthen form readability without darkening the overall pastel palette. Do not repaint the face.
+3. TAIL: replace the broad fan/shell-like tail at VIEWER LEFT with a single recognizably axolotl tail: an elongated tapered fleshy pink tail emerging continuously from behind the left hip, sweeping outward low beside the body and gently curling upward at its slender tip. Include one continuous narrow cream-pink dorsal fin edge that follows the tail's length. Make the tail substantially slimmer and more flowing, no broad scallop fan, no shell ribs, no spiral, no leaf shape, no fur. It should be one continuous anatomical tail, not a detachable appendage. Keep the tail within the existing left margin and below the collar so it does not compete with the face. Match its shading and navy pixel outline to the body.
+
+ART FINISH:
+Preserve the existing crisp navy stepped outer contour, illustrative pixel-art shading, original light direction and polished game-character finish. No uniform sticker border, no white halo, no 3D toy rendering, no extra props, no water or room, no floor shadow.
+Final output is this SAME axolotl with compact gills, clearer body volume and a slimmer tapered finned tail. Genuine alpha transparency; do not paint a checkerboard, white or black background.

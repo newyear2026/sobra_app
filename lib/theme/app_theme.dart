@@ -104,7 +104,11 @@ abstract final class AppType {
   /// draws none for Japanese, and a mechanical one clogs dense kanji. So a
   /// Japanese heading is set at regular weight on purpose, and its hierarchy
   /// comes from size alone.
-  static const fallback = <String>['SobraHangul', 'SobraJapanese'];
+  static const fallback = <String>[
+    'SobraHangul',
+    'SobraJapanese',
+    'NotoSansArabic',
+  ];
   static const minFontSize = 13.0;
   static const minBoldFontSize = 12.0;
 

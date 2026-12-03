@@ -349,7 +349,7 @@ class SobraQuickEntryReceiver : BroadcastReceiver() {
             intent.action == Intent.ACTION_BOOT_COMPLETED ||
             intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
         ) {
-            SobraQuickEntryNotification.restore(context)
+            runNotificationWork(context, intent.action, SobraQuickEntryNotification::restore)
         }
     }
 }

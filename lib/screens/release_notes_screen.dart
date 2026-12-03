@@ -8,14 +8,12 @@ import '../state/sobra_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/gamification_ui.dart';
 import '../widgets/pixel_ui.dart';
+import '../widgets/release_highlights_dialog.dart';
 import '../widgets/seasonal_costume_gift.dart';
 
 /// What changed, for whoever comes looking.
 ///
-/// Nothing pushes the user here — no dialog on the first launch after an
-/// update, no unread dot on the tab. The notes sit in Ajustes and are read by
-/// the people who want them. That is the same posture as the rest of the app,
-/// which has no notification channel at all.
+/// Available from Settings, including after the update announcement is closed.
 class ReleaseNotesScreen extends StatelessWidget {
   const ReleaseNotesScreen({super.key, this.currentVersion});
 
@@ -79,9 +77,11 @@ class _NoteCard extends StatelessWidget {
     final ink = isCurrent ? AppColors.tealInk : AppColors.ink;
     // The update card shows once, so a gift closed from it unclaimed is
     // reachable from its note too, for as long as it can still be claimed.
+    final store = SobraScope.maybeOf(context);
     final offersGift =
-        note.seasonalGift &&
-        (SobraScope.maybeOf(context)?.canClaimSeasonalCostumes ?? false);
+        note.giftCampaign != null &&
+        store?.activeCostumeCampaign == note.giftCampaign &&
+        (store?.canClaimSeasonalCostumes ?? false);
 
     return PixelCard(
       color: isCurrent ? AppColors.tealSoft : AppColors.surface,
@@ -134,6 +134,19 @@ class _NoteCard extends StatelessWidget {
                 ],
               ),
             ),
+          if (note.highlights.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            PixelButton(
+              key: ValueKey('release-notes-preview-${note.version}'),
+              label: l10n.releaseTourView,
+              variant: PixelButtonVariant.secondary,
+              onPressed: () => showDialog<void>(
+                context: context,
+                barrierColor: const Color(0x99242B4A),
+                builder: (_) => ReleaseHighlightsDialog(note: note),
+              ),
+            ),
+          ],
           if (offersGift) ...[
             const SizedBox(height: 6),
             PixelButton(

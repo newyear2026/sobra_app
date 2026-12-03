@@ -138,6 +138,18 @@ void main() {
       expect(calls, isEmpty);
     });
 
+    test('does not repeat the evening reminder permission denial', () async {
+      android(needsPermission: true, granted: false);
+      await SobraQuickEntry.applyDefaultOnce();
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setBool(
+        'sobra_daily_reminder_permission_offered',
+        true,
+      );
+      await SobraQuickEntry.offerAfterRecord();
+      expect(sets(), isEmpty);
+    });
+
     test('without an Android host it stays off quietly', () async {
       await SobraQuickEntry.applyDefaultOnce();
       await SobraQuickEntry.offerAfterRecord();

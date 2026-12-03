@@ -15,6 +15,7 @@ import '../services/rewarded_ad_service.dart';
 import '../state/sobra_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cat_sprite.dart';
+import '../widgets/character_costume_picker.dart';
 import '../widgets/seasonal_costume_gift.dart';
 import '../widgets/pack_offer_dialog.dart';
 import '../widgets/pixel_ui.dart';
@@ -33,11 +34,15 @@ class CollectionScreen extends StatefulWidget {
     this.priceSource = const PreviewCatalogPriceSource(),
     this.initialEntryId,
     this.initialKind = CatalogKind.character,
+    this.draftCostumeSelections,
   });
 
   /// The tab shown on arrival, so the decorate screen's link lands on the
   /// kind of thing the user was looking at. [initialEntryId] wins over it.
   final CatalogKind initialKind;
+
+  /// Includes staged returns to the default outfit in the room editor.
+  final Map<String, String?>? draftCostumeSelections;
 
   /// The screen directly underneath.
   ///
@@ -299,13 +304,40 @@ class _CollectionScreenState extends State<CollectionScreen> {
     );
   }
 
+  Future<void> _openOutfits(String id) async {
+    final store = SobraScope.of(context);
+    final choice = await showCharacterCostumePicker(
+      context,
+      characterId: id,
+      selectedCostumeId: widget.draftCostumeSelections?.containsKey(id) == true
+          ? widget.draftCostumeSelections![id]
+          : store.equippedCostumeFor(id),
+    );
+    if (choice == null || !mounted) return;
+    final outfit = choice.isEmpty ? null : choice;
+    if (widget.origin == CollectionOrigin.decorate) {
+      Navigator.pop(context, (characterId: id, costumeId: outfit));
+      return;
+    }
+    await guardStoreWrite(
+      ScaffoldMessenger.of(context),
+      AppLocalizations.of(context),
+      () => store.equipCharacterCostume(id, outfit, selectCharacter: true),
+    );
+  }
+
   Future<void> _openDetails(CatalogEntryState state) async {
     final inUnownedPack =
         CatalogPreviewData.packCharacterIds.contains(state.entry.id) &&
         !SobraScope.of(context).ownsPack;
-    await showDialog<void>(
+    final hasOutfits =
+        state.isOwned &&
+        state.entry.kind == CatalogKind.character &&
+        SobraScope.of(context).ownedCostumesFor(state.entry.id).isNotEmpty;
+    final chooseOutfit = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => _CatalogDetailDialog(
+        hasOutfits: hasOutfits,
         state: state,
         onPrimary: _canAct(state)
             ? () {
@@ -321,6 +353,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
             : null,
       ),
     );
+    if (chooseOutfit == true && mounted) await _openOutfits(state.entry.id);
   }
 
   /// Opens the pack, and buys it only on a yes there.
@@ -626,7 +659,9 @@ class _XpLine extends StatelessWidget {
         Text(
           isMaxLevel
               ? AppLocalizations.of(context).xpMaxLevel
-              : '$current / $target XP',
+              : AppLocalizations.of(
+                  context,
+                ).displayDigits('$current / $target XP'),
           textAlign: TextAlign.end,
           style: pixelText(size: 12, bold: true, color: AppColors.muted),
         ),
@@ -933,6 +968,7 @@ class _CatalogPreview extends StatelessWidget {
       CatalogVisual.raccoon => Icons.pets,
       CatalogVisual.maltese => Icons.pets,
       CatalogVisual.penguin => Icons.pets,
+      CatalogVisual.axolotl => Icons.pets,
     };
     final tint = entry.kind == CatalogKind.character
         ? AppColors.violetSoft
@@ -1039,6 +1075,7 @@ class _CatalogDetailDialog extends StatelessWidget {
   const _CatalogDetailDialog({
     required this.state,
     required this.onPrimary,
+    required this.hasOutfits,
     this.onSeePack,
   });
 
@@ -1048,6 +1085,7 @@ class _CatalogDetailDialog extends StatelessWidget {
   /// Set for a friend that also comes in Los amigos de Michi, while the pack
   /// is still to buy.
   final VoidCallback? onSeePack;
+  final bool hasOutfits;
 
   @override
   Widget build(BuildContext context) {
@@ -1129,8 +1167,13 @@ class _CatalogDetailDialog extends StatelessWidget {
           child: Text(l10n.cancel),
         ),
         FilledButton(
-          onPressed: onPrimary,
-          child: Text(_dialogActionLabel(l10n, state)),
+          key: hasOutfits ? const ValueKey('collection-choose-outfit') : null,
+          onPressed: hasOutfits
+              ? () => Navigator.pop(context, true)
+              : onPrimary,
+          child: Text(
+            hasOutfits ? l10n.costumeChange : _dialogActionLabel(l10n, state),
+          ),
         ),
       ],
     );

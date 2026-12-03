@@ -1,3 +1,4 @@
+import 'gulf_numbers.dart';
 import '../models/cash_reconciliation.dart';
 import '../models/currency.dart';
 import '../models/daily_mission.dart';
@@ -9,6 +10,7 @@ import '../models/pay_schedule.dart';
 import '../models/recurring_expense.dart';
 import '../models/store_failure.dart';
 import '../services/purchase_service.dart';
+import '../state/sobra_store.dart';
 import '../models/xp_event.dart';
 import '../widgets/cat_sprite.dart';
 import 'generated/app_localizations.dart';
@@ -72,6 +74,50 @@ extension PayCycleTypeL10n on PayCycleType {
     PayCycleType.irregular => l10n.payCycleIrregular,
   };
 }
+
+/// What Inicio calls the money left in the current cycle.
+///
+/// Named after the schedule — "this month", "this quincena" — because a
+/// Play review read "the cycle" as nothing in particular and went looking
+/// for a monthly figure. A cycle with no fixed payday, or a short first
+/// cycle after a schedule change, is named by its last day instead: calling
+/// a single leftover Thursday "this week" would be false.
+String cycleLeftLabel(
+  AppLocalizations l10n,
+  PayCycleType type,
+  DateTime end, {
+  bool short = false,
+  bool partial = false,
+}) {
+  if (partial || type == PayCycleType.irregular) {
+    final date = shortCycleDate(l10n, end);
+    return short ? l10n.homeLeftShortUntil(date) : l10n.homeLeftUntil(date);
+  }
+  return switch (type) {
+    PayCycleType.monthly =>
+      short ? l10n.homeLeftShortMonthly : l10n.homeLeftMonthly,
+    PayCycleType.semiMonthly =>
+      short ? l10n.homeLeftShortSemiMonthly : l10n.homeLeftSemiMonthly,
+    PayCycleType.biweekly =>
+      short ? l10n.homeLeftShortBiweekly : l10n.homeLeftBiweekly,
+    PayCycleType.weekly =>
+      short ? l10n.homeLeftShortWeekly : l10n.homeLeftWeekly,
+    PayCycleType.irregular => throw StateError('handled above'),
+  };
+}
+
+/// [cycleLeftLabel] for the store's current cycle.
+String storeCycleLeftLabel(
+  AppLocalizations l10n,
+  SobraStore store, {
+  bool short = false,
+}) => cycleLeftLabel(
+  l10n,
+  store.paySchedule.type,
+  store.cycleEnd,
+  short: short,
+  partial: store.isShortCycle,
+);
 
 extension CashResolutionL10n on CashResolution {
   String label(AppLocalizations l10n) => switch (this) {
@@ -319,16 +365,18 @@ String monthAbbreviation(AppLocalizations l10n, int month) => switch (month) {
 /// Spelling the month out is what keeps it unambiguous — "15 sep" cannot be
 /// misread the way "09/15" and "15/09" can. The order is the locale's, from
 /// the ARB: "15 sep" in Spanish, "9월 15일" in Korean, "9月15日" in Japanese.
-String shortCycleDate(AppLocalizations l10n, DateTime date) =>
-    l10n.dateShort('${date.day}', monthAbbreviation(l10n, date.month));
+String shortCycleDate(AppLocalizations l10n, DateTime date) => l10n.dateShort(
+  l10n.displayDigits('${date.day}'),
+  monthAbbreviation(l10n, date.month),
+);
 
 String cycleDateRange(AppLocalizations l10n, DateTime start, DateTime end) =>
     '${shortCycleDate(l10n, start)}–${shortCycleDate(l10n, end)}';
 
 String fullDate(AppLocalizations l10n, DateTime date) => l10n.dateFull(
-  '${date.day}',
+  l10n.displayDigits('${date.day}'),
   monthAbbreviation(l10n, date.month),
-  '${date.year}',
+  l10n.displayDigits('${date.year}'),
 );
 
 extension CatMotionL10n on CatMotion {
@@ -384,6 +432,7 @@ extension SobraLanguageL10n on SobraLanguage {
     SobraLanguage.automatic => l10n.languageAutomatic,
     SobraLanguage.spanish => 'Español',
     SobraLanguage.english => 'English',
+    SobraLanguage.arabic => 'العربية',
     SobraLanguage.portuguese => 'Português',
     SobraLanguage.german => 'Deutsch',
     SobraLanguage.french => 'Français',
@@ -395,6 +444,7 @@ extension SobraLanguageL10n on SobraLanguage {
 extension CurrencyRegionL10n on CurrencyRegion {
   String label(AppLocalizations l10n) => switch (this) {
     CurrencyRegion.americas => l10n.currencyRegionAmericas,
+    CurrencyRegion.middleEast => l10n.currencyRegionMiddleEast,
     CurrencyRegion.europe => l10n.currencyRegionEurope,
     CurrencyRegion.asiaPacific => l10n.currencyRegionAsiaPacific,
   };

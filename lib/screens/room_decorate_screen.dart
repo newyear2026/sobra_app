@@ -151,12 +151,13 @@ class _RoomDecorateScreenState extends State<RoomDecorateScreen>
     });
   }
 
-  void _selectChoice(_RoomChoice choice) {
+  Future<void> _selectChoice(_RoomChoice choice) async {
     if (choice.isLink) {
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
+      final outfit = await Navigator.of(context).push(
+        MaterialPageRoute<({String characterId, String? costumeId})>(
           builder: (_) => CollectionScreen(
             origin: CollectionOrigin.decorate,
+            draftCostumeSelections: _draftCostumes,
             initialKind: switch (_category) {
               RoomDecorCategory.rooms => CatalogKind.room,
               RoomDecorCategory.characters => CatalogKind.character,
@@ -165,6 +166,14 @@ class _RoomDecorateScreenState extends State<RoomDecorateScreen>
           ),
         ),
       );
+      if (outfit != null && mounted) {
+        setState(() {
+          _pushHistory();
+          _draftCharacterId = outfit.characterId;
+          _draftCostumes[outfit.characterId] = outfit.costumeId;
+          _category = RoomDecorCategory.characters;
+        });
+      }
       return;
     }
     final roomId = choice.roomId;

@@ -1,0 +1,100 @@
+{
+  "generatedOn": "2026-11-23",
+  "tool": "built-in image_gen",
+  "mode": "identity-preserve edit; one call per character",
+  "status": "preview concepts only",
+  "promptFile": "generation-prompts.json",
+  "outputs": [
+    {
+      "index": 1,
+      "id": "michi",
+      "label": "미치 · 산타",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-88d110a0-76b0-4a79-a7c5-2c88b4d4f389.png",
+      "file": "01-michi.png"
+    },
+    {
+      "index": 2,
+      "id": "poodle",
+      "label": "미루 · 진저브레드 베이커",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-78b586bb-7297-4b17-b0fa-1638d3b85f59.png",
+      "file": "02-poodle.png"
+    },
+    {
+      "index": 3,
+      "id": "schnauzer",
+      "label": "요시 · 호두까기 병정",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-19aae8bf-4f40-4ce4-b4cf-c13c74f6e970.png",
+      "file": "03-schnauzer.png"
+    },
+    {
+      "index": 4,
+      "id": "guinea-pig",
+      "label": "쿠키 · 크리스마스 선물",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-f62a1f22-7fd7-48bf-b693-a2c2b8f68f8d.png",
+      "file": "04-guinea-pig.png"
+    },
+    {
+      "index": 5,
+      "id": "capybara",
+      "label": "트란키 · 루돌프",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-4f3e6ad3-77ea-4411-a344-bc11aa0f6600.png",
+      "file": "05-capybara.png"
+    },
+    {
+      "index": 6,
+      "id": "alpaca",
+      "label": "라나 · 크리스마스 트리",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-cb0231d9-e02d-405e-82e2-38a33511b707.png",
+      "file": "06-alpaca.png"
+    },
+    {
+      "index": 7,
+      "id": "raccoon",
+      "label": "반디 · 선물 엘프",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-3ccd51bd-6692-445d-9c8a-307e9e943d37.png",
+      "file": "07-raccoon.png"
+    },
+    {
+      "index": 8,
+      "id": "platypus",
+      "label": "피코 · 크리스마스 우체부",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-634a1172-368d-4b44-9553-6594f173c78a.png",
+      "file": "08-platypus.png"
+    },
+    {
+      "index": 9,
+      "id": "rabbit",
+      "label": "버니 · 눈꽃 요정",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-e101da66-2037-4130-af3d-39b0be99a1a4.png",
+      "file": "09-rabbit.png"
+    },
+    {
+      "index": 10,
+      "id": "penguin",
+      "label": "펭귄 · 캐럴 합창단",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-cd228483-ae22-47db-a6ba-09cc870bd2e8.png",
+      "file": "10-penguin.png"
+    },
+    {
+      "index": 11,
+      "id": "quokka",
+      "label": "쿼카 · 코코아 니트",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-ddea6e47-afbc-4d5f-9dde-da9d2c469a10.png",
+      "file": "11-quokka.png"
+    },
+    {
+      "index": 12,
+      "id": "maltese",
+      "label": "해피 · 꼬마 눈사람",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-b8b6835d-50fc-42bb-8e36-a386bc797945.png",
+      "file": "12-maltese.png"
+    },
+    {
+      "index": 13,
+      "id": "axolotl",
+      "label": "아홀로틀 · 크리스마스 별빛",
+      "source": "/Users/jaewook/.codex/generated_images/01a1ea49-e783-7283-bea9-9b2578653bef/exec-c93495af-cb57-4da8-826b-286f18046d58.png",
+      "file": "13-axolotl.png"
+    }
+  ]
+}

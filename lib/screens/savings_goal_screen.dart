@@ -12,6 +12,7 @@ import '../widgets/pixel_ui.dart';
 import 'completed_savings_goals_screen.dart';
 import 'goal_product_browser_screen.dart';
 import 'goal_purchase_screen.dart';
+import 'goal_item_editor.dart';
 import 'register_screen.dart';
 
 typedef GoalProductLoader =
@@ -61,6 +62,9 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
   String? _importCurrency;
   DateTime? _targetDate;
   SavingsGoalKind? _kind;
+  bool _itemMode = false;
+  List<SavingsGoalItem> _draftItems = [];
+  String? _itemsError;
   bool _initialized = false;
   bool _showDetails = false;
   bool _saving = false;
@@ -73,17 +77,21 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
     _initialized = true;
     final store = SobraScope.of(context);
     final goal = widget.existing;
-    _starting.text = amountFieldText(
+    _starting.text = AppLocalizations.of(context).amountText(
       store.currency,
       goal?.startingCentavos ?? widget.initialStartingCentavos ?? 0,
     );
     if (goal == null) return;
     _kind = goal.kind;
+    _itemMode = goal.items.isNotEmpty;
+    _draftItems = goal.items.toList();
     _showDetails = true;
     _link.text = goal.productUrl ?? '';
     _sourceUrl = goal.productUrl;
     _name.text = goal.name;
-    _target.text = amountFieldText(store.currency, goal.targetCentavos);
+    _target.text = AppLocalizations.of(
+      context,
+    ).amountText(store.currency, goal.targetCentavos);
     if (goal.productUrl != null) {
       _sourceName = _name.text;
       _sourceAmount = _target.text;
@@ -123,6 +131,7 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
   void _chooseKind(SavingsGoalKind kind) {
     setState(() {
       _kind = kind;
+      _itemMode = false;
       _showDetails =
           kind == SavingsGoalKind.amount ||
           _showDetails ||
@@ -190,7 +199,7 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
         // Never relabel a price from another currency as the user's money.
         _target.text =
             result.priceCentavos != null && result.currencyCode == currency.code
-            ? amountFieldText(currency, result.priceCentavos!)
+            ? l10n.amountText(currency, result.priceCentavos!)
             : '';
         _sourceName = _name.text;
         _sourceAmount = _target.text;
@@ -205,6 +214,41 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
     } finally {
       if (mounted) setState(() => _importing = false);
     }
+  }
+
+  Future<void> _editDraft([SavingsGoalItem? item]) async {
+    final l10n = AppLocalizations.of(context);
+    if (item == null && _draftItems.length >= 100) {
+      setState(() => _itemsError = l10n.goalItemsLimit);
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+    final result = await showGoalItemEditor(
+      context,
+      item: item,
+      goalTotalCentavos: _draftItems.fold<int>(
+        0,
+        (sum, value) => sum + value.effectiveTargetCentavos,
+      ),
+      importProduct: widget.importProduct,
+    );
+    if (!mounted) return;
+    // Android can restore the parent field's focus as the sheet closes.
+    // Clear it after that route transition has laid out its first frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _nameFocus.unfocus();
+      FocusManager.instance.primaryFocus?.unfocus();
+    });
+    if (result == null) return;
+    setState(() {
+      _itemsError = null;
+      if (item == null) {
+        _draftItems.add(result);
+      } else {
+        _draftItems[_draftItems.indexOf(item)] = result;
+      }
+    });
   }
 
   Future<void> _pickDate() async {
@@ -223,6 +267,10 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
   Future<void> _save() async {
     if (_saving || _kind == null || !_form.currentState!.validate()) return;
     final l10n = AppLocalizations.of(context);
+    if (_itemMode && _draftItems.isEmpty) {
+      setState(() => _itemsError = l10n.goalItemsAddRequired);
+      return;
+    }
     final rawUrl = _kind == SavingsGoalKind.product ? _link.text.trim() : '';
     final uri = safeGoalUrl(rawUrl);
     if (rawUrl.isNotEmpty && uri == null) {
@@ -230,8 +278,16 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
       return;
     }
     final store = SobraScope.of(context);
-    final amount = parseAmount(store.currency, _target.text)!;
-    final starting = parseNonNegativeAmount(store.currency, _starting.text)!;
+    final amount = _itemMode
+        ? _draftItems.fold<int>(
+            0,
+            (sum, item) => sum + item.effectiveTargetCentavos,
+          )
+        : l10n.readAmount(store.currency, _target.text)!;
+    final starting = l10n.readNonNegativeAmount(
+      store.currency,
+      _starting.text,
+    )!;
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _saving = true);
     final saved = await guardStoreWrite(messenger, l10n, () async {
@@ -239,6 +295,7 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
         id: widget.existing?.id,
         replacingCompletedGoalId: widget.replacingCompletedGoalId,
         kind: _kind!,
+        items: _itemMode && widget.existing == null ? _draftItems : null,
         name: _name.text.trim(),
         targetCentavos: amount,
         startingCentavos: starting,
@@ -379,12 +436,21 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
     required String title,
     required String description,
     required IconData icon,
+    bool multiple = false,
   }) => Semantics(
     button: true,
     child: PixelCard(
-      key: ValueKey('goal-type-${kind.name}'),
+      key: ValueKey(multiple ? 'goal-type-items' : 'goal-type-${kind.name}'),
       elevation: PixelElevation.none,
-      onTap: () => _chooseKind(kind),
+      onTap: () {
+        _chooseKind(kind);
+        if (multiple) {
+          setState(() {
+            _itemMode = true;
+            _showDetails = true;
+          });
+        }
+      },
       child: Row(
         children: [
           Icon(icon, color: AppColors.tealInk, size: 28),
@@ -439,6 +505,8 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
                   PixelTopBar(
                     title: existing != null
                         ? l10n.goalEdit
+                        : _itemMode && _kind != null
+                        ? l10n.goalItemsType
                         : switch (_kind) {
                             SavingsGoalKind.amount => l10n.goalAmountType,
                             SavingsGoalKind.product => l10n.goalProductType,
@@ -491,7 +559,7 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            formatMoney(currency, progress),
+                            l10n.money(currency, progress),
                             style: pixelText(size: 20, bold: true),
                           ),
                           const SizedBox(height: 6),
@@ -503,7 +571,7 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    _purchaseButton(l10n),
+                    if (!_itemMode) _purchaseButton(l10n),
                     const SizedBox(height: 12),
                     PixelButton(
                       key: const ValueKey('goal-new'),
@@ -528,30 +596,41 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
                       description: l10n.goalProductTypeDescription,
                       icon: Icons.shopping_bag_outlined,
                     ),
-                  ] else ...[
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        key: const ValueKey('goal-change-type'),
-                        onPressed: _saving || _importing
-                            ? null
-                            : () {
-                                FocusScope.of(context).unfocus();
-                                setState(() => _kind = null);
-                              },
-                        child: Text(l10n.goalChangeType),
-                      ),
+                    const SizedBox(height: 12),
+                    _typeChoice(
+                      kind: SavingsGoalKind.amount,
+                      multiple: true,
+                      title: l10n.goalItemsType,
+                      description: l10n.goalItemsDescription,
+                      icon: Icons.playlist_add_check,
                     ),
+                  ] else ...[
+                    if (!_itemMode || widget.existing == null)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          key: const ValueKey('goal-change-type'),
+                          onPressed: _saving || _importing
+                              ? null
+                              : () {
+                                  FocusScope.of(context).unfocus();
+                                  setState(() => _kind = null);
+                                },
+                          child: Text(l10n.goalChangeType),
+                        ),
+                      ),
                     if (_kind == SavingsGoalKind.amount)
                       Text(
-                        l10n.goalAmountIntro,
+                        _itemMode
+                            ? l10n.goalItemsDescription
+                            : l10n.goalAmountIntro,
                         style: pixelText(
                           size: 13,
                           color: AppColors.muted,
                           height: 1.45,
                         ),
                       ),
-                    if (_kind == SavingsGoalKind.product) ...[
+                    if (_kind == SavingsGoalKind.product && !_itemMode) ...[
                       _label(l10n.goalProductLink),
                       TextField(
                         key: const ValueKey('goal-link'),
@@ -657,27 +736,86 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
                             ? l10n.goalNameRequired
                             : null,
                       ),
-                      _label(l10n.goalTargetAmount),
-                      TextFormField(
-                        key: const ValueKey('goal-target'),
-                        controller: _target,
-                        enabled: !_saving,
-                        keyboardType: amountKeyboardType(currency),
-                        inputFormatters: amountInputFormattersFor(currency),
-                        decoration: InputDecoration(
-                          prefixText: '${currency.symbol} ',
-                          suffixText: currency.code,
+                      if (_itemMode) ...[
+                        _label(l10n.goalItemsTitle),
+                        for (final item in _draftItems)
+                          ListTile(
+                            title: Text(
+                              item.name,
+                              style: pixelText(size: 14, bold: true),
+                            ),
+                            subtitle: Text(
+                              l10n.money(
+                                currency,
+                                item.effectiveTargetCentavos,
+                              ),
+                            ),
+                            onTap: widget.existing == null
+                                ? () => _editDraft(item)
+                                : null,
+                            trailing: widget.existing == null
+                                ? IconButton(
+                                    tooltip: l10n.delete,
+                                    icon: const Icon(Icons.close),
+                                    onPressed: () => setState(
+                                      () => _draftItems.remove(item),
+                                    ),
+                                  )
+                                : null,
+                          ),
+                        if (widget.existing == null)
+                          PixelButton(
+                            key: const ValueKey('goal-draft-add'),
+                            label: l10n.goalItemAdd,
+                            icon: Icons.add,
+                            variant: PixelButtonVariant.secondary,
+                            onPressed: () => _editDraft(),
+                          ),
+                        if (_itemsError != null)
+                          Text(
+                            _itemsError!,
+                            style: pixelText(
+                              size: 13,
+                              color: AppColors.dangerInk,
+                            ),
+                          ),
+                        const SizedBox(height: 12),
+                        Text(
+                          l10n.goalItemsTotal(
+                            l10n.money(
+                              currency,
+                              _draftItems.fold<int>(
+                                0,
+                                (sum, item) =>
+                                    sum + item.effectiveTargetCentavos,
+                              ),
+                            ),
+                          ),
+                          style: pixelText(size: 16, bold: true),
                         ),
-                        style: pixelText(
-                          size: 26,
-                          bold: true,
-                          color: AppColors.tealInk,
+                      ] else ...[
+                        _label(l10n.goalTargetAmount),
+                        TextFormField(
+                          key: const ValueKey('goal-target'),
+                          controller: _target,
+                          enabled: !_saving,
+                          keyboardType: amountKeyboardType(currency),
+                          inputFormatters: l10n.amountFormatters(currency),
+                          decoration: InputDecoration(
+                            prefixText: '${currency.symbol} ',
+                            suffixText: l10n.currencyUnit(currency),
+                          ),
+                          style: pixelText(
+                            size: 26,
+                            bold: true,
+                            color: AppColors.tealInk,
+                          ),
+                          validator: (value) =>
+                              l10n.readAmount(currency, value ?? '') == null
+                              ? l10n.goalTargetAmountInvalid
+                              : null,
                         ),
-                        validator: (value) =>
-                            parseAmount(currency, value ?? '') == null
-                            ? l10n.goalTargetAmountInvalid
-                            : null,
-                      ),
+                      ],
                       const SizedBox(height: 20),
                       const Divider(),
                       _label(l10n.goalOptionalPlan),
@@ -687,19 +825,53 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
                         controller: _starting,
                         enabled: !_saving,
                         keyboardType: amountKeyboardType(currency),
-                        inputFormatters: amountInputFormattersFor(currency),
+                        inputFormatters: l10n.amountFormatters(currency),
                         decoration: InputDecoration(
                           prefixText: '${currency.symbol} ',
-                          suffixText: currency.code,
+                          suffixText: l10n.currencyUnit(currency),
                           helperText: l10n.goalStartingHint,
                           helperMaxLines: 3,
                         ),
                         validator: (value) =>
-                            parseNonNegativeAmount(currency, value ?? '') ==
+                            l10n.readNonNegativeAmount(currency, value ?? '') ==
                                 null
                             ? l10n.goalStartingAmountInvalid
                             : null,
                       ),
+                      // A new goal counts savings from the day it is made, so
+                      // money put aside earlier this cycle would silently miss
+                      // it. Offer it, once, rather than add it unasked.
+                      if (existing == null &&
+                          store.savedThisCycleBeforeTodayCentavos > 0 &&
+                          l10n.readNonNegativeAmount(
+                                currency,
+                                _starting.text,
+                              ) !=
+                              store.savedThisCycleBeforeTodayCentavos)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton.icon(
+                            key: const ValueKey('goal-starting-suggest'),
+                            onPressed: _saving
+                                ? null
+                                : () => setState(
+                                    () => _starting.text = l10n.amountText(
+                                      currency,
+                                      store.savedThisCycleBeforeTodayCentavos,
+                                    ),
+                                  ),
+                            icon: const Icon(Icons.savings_outlined),
+                            label: Text(
+                              l10n.goalStartingSuggest(
+                                l10n.money(
+                                  currency,
+                                  store.savedThisCycleBeforeTodayCentavos,
+                                  showCode: false,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       _label(l10n.goalTargetDate),
                       Row(
                         children: [
@@ -738,7 +910,7 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
                       if (hasProgress) ...[
                         const SizedBox(height: 18),
                         Text(
-                          '${formatMoney(currency, progress)} / ${formatMoney(currency, existing.targetCentavos)}',
+                          '${l10n.money(currency, progress)} / ${l10n.money(currency, existing.targetCentavos)}',
                           style: pixelText(size: 16, bold: true),
                         ),
                         const SizedBox(height: 6),
@@ -746,7 +918,7 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
                           progress >= existing.targetCentavos
                               ? l10n.goalReached
                               : l10n.goalRemaining(
-                                  formatMoney(
+                                  l10n.money(
                                     currency,
                                     existing.targetCentavos - progress,
                                   ),
@@ -761,7 +933,10 @@ class _SavingsGoalScreenState extends State<SavingsGoalScreen> {
                         onPressed: _saving || _importing ? null : _save,
                       ),
                       if (existing != null) ...[
-                        if (hasProgress && !completed && progress > 0) ...[
+                        if (!_itemMode &&
+                            hasProgress &&
+                            !completed &&
+                            progress > 0) ...[
                           const SizedBox(height: 14),
                           _purchaseButton(l10n),
                         ],

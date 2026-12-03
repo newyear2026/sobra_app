@@ -78,7 +78,7 @@ void main() {
         merchantName: ' Walmart México ',
       );
       final backup = store.exportJson();
-      expect(jsonDecode(backup)['schemaVersion'], 12);
+      expect(jsonDecode(backup)['schemaVersion'], 13);
       final reloaded = await SobraStore.load(now: () => now);
       expect(reloaded.activeSavingsGoal!.toJson(), goal.toJson());
       expect(reloaded.activeSavingsGoal!.name, 'AirPods 4');
@@ -166,7 +166,7 @@ void main() {
         store.activeSavingsGoal!.kind,
         product ? SavingsGoalKind.product : SavingsGoalKind.amount,
       );
-      expect(jsonDecode(store.exportJson())['schemaVersion'], 12);
+      expect(jsonDecode(store.exportJson())['schemaVersion'], 13);
     }
   });
 

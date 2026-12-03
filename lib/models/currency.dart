@@ -38,7 +38,10 @@ enum Currency {
   gbp('GBP', '£', CurrencyRegion.europe),
   jpy('JPY', '¥', CurrencyRegion.asiaPacific, decimalDigits: 0),
   krw('KRW', '₩', CurrencyRegion.asiaPacific, decimalDigits: 0),
-  aud('AUD', r'$', CurrencyRegion.asiaPacific);
+  aud('AUD', r'$', CurrencyRegion.asiaPacific),
+  // The ISO suffix identifies these currencies without a second prefix.
+  aed('AED', '', CurrencyRegion.middleEast),
+  sar('SAR', '', CurrencyRegion.middleEast);
 
   const Currency(
     this.code,
@@ -139,6 +142,7 @@ enum Currency {
     Currency.jpy => 50000,
     Currency.krw => 450000,
     Currency.aud => 500,
+    Currency.aed || Currency.sar => 1100,
   };
 
   static const _byCountry = <String, Currency>{
@@ -167,6 +171,8 @@ enum Currency {
     'JP': Currency.jpy,
     'KR': Currency.krw,
     'AU': Currency.aud,
+    'AE': Currency.aed,
+    'SA': Currency.sar,
   };
 }
 
@@ -177,4 +183,4 @@ enum Currency {
 /// knows which to look in. Nothing is stored by region — it decides where a
 /// row is drawn and nothing else — so a currency can be moved between them
 /// without touching a single saved figure.
-enum CurrencyRegion { americas, europe, asiaPacific }
+enum CurrencyRegion { americas, europe, asiaPacific, middleEast }

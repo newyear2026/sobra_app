@@ -7,6 +7,8 @@ import 'package:sobra_app/l10n/generated/app_localizations.dart';
 import 'package:sobra_app/l10n/labels.dart';
 import 'package:sobra_app/main.dart';
 import 'package:sobra_app/models/language.dart';
+import 'package:sobra_app/models/currency.dart';
+import 'package:sobra_app/widgets/pixel_ui.dart';
 import 'package:sobra_app/models/pay_schedule.dart';
 import 'package:sobra_app/state/sobra_store.dart';
 
@@ -106,6 +108,7 @@ void main() {
         expect(SobraLanguage.german.label(l10n), 'Deutsch');
         expect(SobraLanguage.french.label(l10n), 'Français');
         expect(SobraLanguage.japanese.label(l10n), '日本語');
+        expect(SobraLanguage.arabic.label(l10n), 'العربية');
       }
       expect(
         SobraLanguage.automatic.label(
@@ -199,6 +202,8 @@ void main() {
       (Locale('fr', 'FR'), 'Accueil'),
       (Locale('fr', 'CA'), 'Accueil'),
       (Locale('ja', 'JP'), 'ホーム'),
+      (Locale('ar', 'AE'), 'الرئيسية'),
+      (Locale('ar', 'SA'), 'الرئيسية'),
     ]) {
       testWidgets('follows a $phone phone', (tester) async {
         tester.platformDispatcher
@@ -245,6 +250,52 @@ void main() {
 
     // The MaterialApp sits above the scope that would notify it, so this is
     // the wiring that could silently stop working.
+    testWidgets(
+      'Arabic follows a region change without relabelling the ledger',
+      (tester) async {
+        void region(String country) {
+          final locale = Locale('en', country);
+          tester.platformDispatcher.localeTestValue = locale;
+          tester.platformDispatcher.localesTestValue = [locale];
+        }
+
+        region('AE');
+        addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+        addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+        final store = await _onboardedStore();
+        await store.setCurrency(Currency.aed);
+        await store.setLanguageCode('ar');
+        await tester.pumpWidget(SobraApp(store: store));
+        await tester.pump();
+        AppLocalizations current() =>
+            AppLocalizations.of(tester.element(find.byType(Navigator).first));
+        expect(current().localeName, 'ar_AE');
+        expect(current().money(store.currency, 123450), contains('1,234.50'));
+        region('SA');
+        await tester.pump();
+        expect(current().localeName, 'ar_SA');
+        expect(current().money(store.currency, 123450), contains('١٬٢٣٤٫٥٠'));
+        expect(current().currencyUnit(store.currency), 'د.إ.');
+        expect(current().readAmount(Currency.eur, '١٬٢٣٤٫٥٠'), 123450);
+        expect(
+          await SobraStore.load().then((reopened) => reopened.currency),
+          Currency.aed,
+        );
+        expect(
+          SobraLanguage.resolveLocales([
+            const Locale('ar', 'SA'),
+          ], SobraLanguage.supportedLocales),
+          const Locale('ar', 'SA'),
+        );
+        expect(
+          SobraLanguage.resolveLocales([
+            const Locale('it', 'AE'),
+          ], SobraLanguage.supportedLocales),
+          const Locale('en'),
+        );
+      },
+    );
+
     testWidgets('switches language without a restart', (tester) async {
       useSpanishDevice(tester);
       final store = await _onboardedStore();

@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.19+32
+version: 1.0.21+34
 
 environment:
   sdk: ^3.11.1
@@ -61,10 +61,10 @@ dependencies:
   in_app_purchase_android: ^0.5.0
 
   # AdMob rewarded and native ads. Debug/profile use Google's sample units;
-  # release builds show no ads unless they explicitly enable live ads.
+  # Release uses live units unless SOBRA_DISABLE_LIVE_ADS is explicitly set.
   google_mobile_ads: ^9.1.0
   # AdMob mediation adapters. Both bundle their network SDK and need no
-  # Android code; consent reaches them through the UMP/TCF signals.
+  # extra SDK initialization; UMP/TCF and the native privacy bridge sync consent.
   # Unity serves rewarded only here (its Flutter adapter has no native).
   gma_mediation_liftoffmonetize: ^1.5.7
   gma_mediation_unity: ^1.12.0
@@ -101,18 +101,16 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
   # Generates the launcher icons from design/icon. Regenerate the two masters
-  # with `python3 design/icon/build_icons.py` first if the art changes.
+  # with `python3 design/icon/christmas-2026/build_icons.py` for this seasonal icon.
   flutter_launcher_icons: ^0.14.4
 
-# Launcher icons. The adaptive background is an image rather than a colour
-# because the field carries the pixel grid. That is safe to crop where a
-# drawn edge would not be: the pattern is uniform, so whatever mask a launcher
-# applies, what it cuts away looks like what it keeps.
+# Christmas 2026: approved gift-box cat. Regenerate with
+# python3 design/icon/christmas-2026/build_icons.py, then dart run flutter_launcher_icons.
 flutter_launcher_icons:
-  image_path: "design/icon/sobra-icon-grid-master-1024.png"
+  image_path: "design/icon/christmas-2026/master-1024.png"
   android: "ic_launcher"
-  adaptive_icon_background: "design/icon/sobra-icon-grid-background-1024.png"
-  adaptive_icon_foreground: "design/icon/sobra-icon-grid-foreground-1024.png"
+  adaptive_icon_background: "design/icon/christmas-2026/adaptive-background-1024.png"
+  adaptive_icon_foreground: "design/icon/christmas-2026/adaptive-foreground-1024.png"
   min_sdk_android: 21
   ios: true
   remove_alpha_ios: true
@@ -146,6 +144,21 @@ flutter:
     - assets/characters/raccoon/
     - assets/characters/maltese/
     - assets/characters/penguin/
+    - assets/characters/axolotl/
+    - assets/costumes/christmas_2026/
+    - assets/costumes/christmas_2026/michi/
+    - assets/costumes/christmas_2026/poodle/
+    - assets/costumes/christmas_2026/schnauzer/
+    - assets/costumes/christmas_2026/guinea-pig/
+    - assets/costumes/christmas_2026/capybara/
+    - assets/costumes/christmas_2026/alpaca/
+    - assets/costumes/christmas_2026/raccoon/
+    - assets/costumes/christmas_2026/platypus/
+    - assets/costumes/christmas_2026/rabbit/
+    - assets/costumes/christmas_2026/penguin/
+    - assets/costumes/christmas_2026/quokka/
+    - assets/costumes/christmas_2026/maltese/
+    - assets/costumes/christmas_2026/axolotl/
     - assets/costumes/autumn_2026/motion_v2/
     - assets/costumes/autumn_2026/motion_v2/michi/
     - assets/costumes/autumn_2026/motion_v2/poodle/
@@ -185,6 +198,9 @@ flutter:
     - family: SobraJapanese
       fonts:
         - asset: assets/fonts/SobraJapanese.ttf
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -35,6 +35,7 @@ enum CatalogVisual {
   raccoon,
   maltese,
   penguin,
+  axolotl,
   characterPlaceholder,
   lamp,
   savings,

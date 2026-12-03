@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크리스마스 친구들의 움직임 · Sobrita</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f3eb;color:#243e33;margin:0;font:16px/1.5 -apple-system,"Apple SD Gothic Neo",sans-serif}main{max-width:1320px;padding:clamp(18px,4vw,52px);margin:auto}h1{font-size:clamp(22px,4vw,36px);margin:0 0 18px;letter-spacing:-.04em}button,select{font:inherit;color:inherit;cursor:pointer}button{border:1px solid #bac8bd;border-radius:8px;background:white;padding:6px 12px}button[aria-pressed=true]{background:#245843;color:white;border-color:#245843}nav,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.tools{font-size:14px}.tools label{display:flex;align-items:center;gap:8px}.tools select{padding:5px;background:#fff;border:1px solid #bac8bd;border-radius:5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:14px}.grid.single{grid-template-columns:minmax(240px,420px)}figure{margin:0;background:#fffcf7;border:1px solid #dedacf;border-radius:14px;padding:12px;text-align:center}canvas{display:block;width:100%;height:auto;image-rendering:pixelated}figcaption{line-height:1.4}figcaption span{display:block;color:#64726a;font-size:13px}#notice{color:#843b32}@media(max-width:500px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:14px}button{padding:5px 8px}}
+</style>
+<main>
+<h1>크리스마스 친구들의 움직임</h1>
+<nav id="motions" aria-label="동작 선택"></nav>
+<div class="tools"><label>캐릭터 <select id="friend"><option value="">전체 13종</option></select></label><button id="play" type="button"></button><button id="restart" type="button">처음부터</button></div>
+<p id="notice" role="status" hidden></p>
+<section class="grid" id="cards" aria-label="선택한 동작 미리보기"></section>
+</main>
+<script src="layout.js"></script>
+<script>
+'use strict';
+const labels = {idle:'대기',activity:'걷기',processing:'계산',positive:'저축',success:'축하',warning:'걱정'};
+const cards = document.querySelector('#cards'), selector = document.querySelector('#friend');
+const cache = new Map();
+let selectedRole = 'idle', playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let started = performance.now(), pausedAt = 0, sprites = [], revision = 0;
+function loadImage(file) {
+  if (!cache.has(file)) cache.set(file,new Promise((resolve,reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => { cache.delete(file); reject(new Error(file)); };
+    image.src = file;
+  }));
+  return cache.get(file);
+}
+function restart() { started=performance.now(); pausedAt=0; for(const sprite of sprites) sprite.last=-1; }
+function playText() { document.querySelector('#play').textContent=playing?'일시정지':'재생'; }
+function paint(now) {
+  const time=playing?now-started:pausedAt;
+  for(const sprite of sprites) {
+    const m=sprite.motion;
+    const t=m.loop?time%m.durationMs:Math.min(time,m.durationMs);
+    const frame=Math.min(m.frameCount-1,Math.floor(t/m.durationMs*m.frameCount));
+    if(sprite.last===frame)continue;
+    sprite.last=frame;
+    const ctx=sprite.context;
+    ctx.clearRect(0,0,320,360);
+    ctx.drawImage(sprite.image,frame%4*320,Math.floor(frame/4)*360,320,360,0,0,320,360);
+  }
+  requestAnimationFrame(paint);
+}
+async function refresh() {
+  const version=++revision;
+  const choices=motionPack.characters.filter(c=>!selector.value||c.id===selector.value);
+  const role=selectedRole;
+  const notice=document.querySelector('#notice');
+  notice.hidden=true;
+  for(const button of document.querySelectorAll('#motions button')) button.setAttribute('aria-pressed',String(button.value===role));
+  try {
+    const loaded=await Promise.all(choices.map(async c=>({entry:c,motion:c.roles[role],image:await loadImage(c.roles[role].file)})));
+    if(version!==revision)return;
+    cards.replaceChildren();
+    cards.classList.toggle('single',Boolean(selector.value));
+    sprites=loaded.map(s=>{
+      const fig=document.createElement('figure'), cap=document.createElement('figcaption'), canvas=document.createElement('canvas');
+      const [name,costume]=s.entry.label.split(' · ');
+      const details=document.createElement('span'); details.textContent=costume;
+      cap.append(name,details);
+      canvas.width=320; canvas.height=360; canvas.setAttribute('aria-label',name+' '+labels[role]);
+      fig.append(canvas,cap);cards.append(fig);
+      return {...s,last:-1,context:canvas.getContext('2d')};
+    });
+    restart();
+  } catch(e) {
+    if(version===revision){notice.textContent='동작 파일을 열 수 없습니다. '+e.message;notice.hidden=false;}
+  }
+}
+for(const [role,title] of Object.entries(labels)) {
+  const b=document.createElement('button');b.type='button';b.textContent=title;b.value=role;
+  b.onclick=()=>{selectedRole=role;refresh()};document.querySelector('#motions').append(b);
+}
+for(const c of motionPack.characters){const opt=new Option(c.label,c.id);selector.add(opt);}
+selector.onchange=refresh;
+document.querySelector('#play').onclick=()=>{
+  const now=performance.now();
+  if(playing)pausedAt=now-started;else started=now-pausedAt;
+  playing=!playing;playText();
+};
+document.querySelector('#restart').onclick=()=>{restart();playing=true;playText();};
+playText();refresh();requestAnimationFrame(paint);
+</script>
+</html>

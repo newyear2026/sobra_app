@@ -174,7 +174,7 @@ class _BackupImportScreenState extends State<BackupImportScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            '${l10n.budgetTotal}: ${summary.budgetCentavos == null ? '—' : formatMoney(summary.currency, summary.budgetCentavos!)}',
+                            '${l10n.budgetTotal}: ${summary.budgetCentavos == null ? '—' : l10n.money(summary.currency, summary.budgetCentavos!)}',
                           ),
                         ],
                       ),

@@ -307,6 +307,7 @@ abstract final class RoomDecorAssets {
   static const trailingPlantId = 'decor-trailing-plant';
   static const terracottaPoufId = 'decor-terracotta-pouf';
   static const blueCreamRugId = 'decor-blue-cream-rug';
+  static const cloudRugId = 'decor-cloud-rug';
   static const launchSofaId = 'launch-sofa';
   static const launchTvId = 'launch-tv';
   static const ivorySofaId = 'decor-ivory-sofa';
@@ -338,6 +339,7 @@ abstract final class RoomDecorAssets {
   static const terracottaPouf =
       'assets/rooms/shared_items/terracotta_pouf.webp';
   static const blueCreamRug = 'assets/rooms/shared_items/blue_cream_rug.webp';
+  static const cloudRug = 'assets/rooms/shared_items/cloud_rug.webp';
   static const launchSofa = 'assets/rooms/shared_items/launch_sofa.webp';
   static const ivorySofa = 'assets/rooms/shared_items/ivory_sofa.webp';
   static const bronzeLanternLamp =
@@ -385,6 +387,7 @@ abstract final class RoomDecorAssets {
     trailingPlantId => trailingPlant,
     terracottaPoufId => terracottaPouf,
     blueCreamRugId => blueCreamRug,
+    cloudRugId => cloudRug,
     launchSofaId => launchSofa,
     launchTvId => launchTv,
     ivorySofaId => ivorySofa,
@@ -418,7 +421,7 @@ abstract final class RoomDecorAssets {
     shelfBooksId ||
     trailingPlantId => const [RoomSurface.tabletop],
     wallShelfId => const [RoomSurface.wall],
-    blueCreamRugId => const [RoomSurface.rug],
+    blueCreamRugId || cloudRugId => const [RoomSurface.rug],
     'item-01' => const [RoomSurface.tabletop],
     'item-05' => const [RoomSurface.wall],
     _ => const [],
@@ -475,7 +478,7 @@ abstract final class RoomDecorAssets {
     ],
     wallShelfId => const [RoomSlot.wallLeft, RoomSlot.wallCenter],
     terracottaPoufId => const [RoomSlot.floorRight],
-    blueCreamRugId => const [RoomSlot.rug],
+    blueCreamRugId || cloudRugId => const [RoomSlot.rug],
     _ => null,
   };
 
@@ -531,7 +534,9 @@ abstract final class RoomDecorAssets {
     ivorySofaId ||
     bronzeLanternLampId => RoomDecorCategory.furniture,
     savingsJarId || shelfBooksId || trailingPlantId => RoomDecorCategory.props,
-    wallShelfId || blueCreamRugId => RoomDecorCategory.wallAndFloor,
+    wallShelfId ||
+    blueCreamRugId ||
+    cloudRugId => RoomDecorCategory.wallAndFloor,
     _ => RoomDecorCategory.props,
   };
 

@@ -10,7 +10,7 @@
 > - `{{POSTAL_ADDRESS}}`: 법적 통지를 받을 수 있는 실제 주소
 > - `{{PRIVACY_EMAIL}}`: 개인정보 문의를 받을 이메일
 >
-> 기준 문서: 이 Markdown 파일이 정책 원본입니다. `privacy-policy.html`은 스토어에 제출할 공개 웹페이지입니다.
+> **2026-11-17 관리 안내:** 이 파일과 `privacy-policy.html`은 이전 다국어 초안입니다. 현재 공개 영문본은 [Google Docs 개인정보처리방침](https://docs.google.com/document/d/e/2PACX-1vSecp4tYl5uwHTjbniW9nx_el_RmuX1tOoBcGps4m2jpmGOm1OpHQtrnsClYzgc7sshYyW1oSY39zXb/pub)이며, 수정본 사본은 [privacy-policy-published-en.md](privacy-policy-published-en.md)에 보관합니다. 이전 초안을 그대로 다시 게시하지 마세요.
 
 - 시행일 / Fecha de entrada en vigor / Effective date: 2026-09-15
 - 최종 업데이트 / Última actualización / Last updated: 2026-10-16

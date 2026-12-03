@@ -83,7 +83,7 @@ void main() {
     () async {
       final store = await _started(() => DateTime(2026, 10, 24));
       await store.claimSeasonalCostumes();
-      final costume = CharacterCostumes.forCharacter('capybara').single.id;
+      final costume = 'autumn-2026-capybara';
       expect(store.ownedCostumeIds, contains(costume));
       await expectLater(
         store.equipCharacterCostume('capybara', costume),
@@ -101,7 +101,7 @@ void main() {
     'a costume cannot be borrowed from another character or an unowned set',
     () async {
       final store = await _started(() => DateTime(2026, 10, 24));
-      final dracula = CharacterCostumes.forCharacter('michi').single.id;
+      final dracula = 'autumn-2026-michi';
       await expectLater(
         store.equipCharacterCostume('michi', dracula),
         throwsArgumentError,
@@ -161,7 +161,7 @@ void main() {
       final target = await _started(() => DateTime(2026, 12, 1));
       await target.importBackup(backup);
       expect(target.ownedCostumeIds, hasLength(12));
-      expect(target.hasClaimedSeasonalCostumes, isTrue);
+      expect(target.hasClaimedCostumes(CostumeCampaign.autumn), isTrue);
       expect(target.ownsCharacter('capybara'), isFalse);
       expect(target.equippedCostumeFor('capybara'), isNull);
       await target.grantCatalogEntry('capybara');
@@ -181,7 +181,7 @@ void main() {
       await store.claimSeasonalCostumes();
       await store.importBackup(jsonEncode(older));
       expect(store.ownedCostumeIds, hasLength(12));
-      expect(store.hasClaimedSeasonalCostumes, isTrue);
+      expect(store.hasClaimedCostumes(CostumeCampaign.autumn), isTrue);
     },
   );
 

@@ -101,10 +101,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.activeSavingsGoal!.id, goal.id);
     expect(store.completedSavingsGoals, isEmpty);
-    expect(
-      find.byKey(const ValueKey('savings-goal-complete-icon')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey('goal-completed-status')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

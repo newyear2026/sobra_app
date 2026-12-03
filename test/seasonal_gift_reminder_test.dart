@@ -31,10 +31,23 @@ void main() {
     final plan = planSeasonalGiftReminder(store: store, l10n: l10n)!;
 
     expect(plan.at, DateTime(2026, 11, 3, 10));
-    expect(plan.at.day, CharacterCostumes.lastClaimDay.day);
+    expect(plan.at.day, CostumeCampaign.autumn.lastClaimDay.day);
     expect(plan.title, 'Hoy es el último día del regalo');
     expect(plan.body, contains('12 disfraces'));
   });
+
+  test(
+    'the Christmas reminder uses its own deadline, artwork and claim',
+    () async {
+      final store = await _store(DateTime(2026, 12, 1));
+      final plan = planSeasonalGiftReminder(store: store, l10n: l10n)!;
+      expect(plan.at, DateTime(2026, 12, 31, 10));
+      expect(plan.iconAsset, contains('christmas_2026/'));
+      expect(plan.body, contains('13 disfraces'));
+      await store.claimSeasonalCostumes();
+      expect(planSeasonalGiftReminder(store: store, l10n: l10n), isNull);
+    },
+  );
 
   test('claiming the gift takes the reminder back', () async {
     final store = await _store(DateTime(2026, 10, 28, 9));

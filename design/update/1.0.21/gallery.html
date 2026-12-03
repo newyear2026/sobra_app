@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobrita 1.0.21 크리스마스 업데이트 안내</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #202848; color: #fffdf7; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 960px; margin: auto; padding: 24px 16px; }
+    h1 { margin: 0 0 12px; font-size: 24px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { padding: 8px 14px; border: 1px solid #9cc7c1; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+    button[aria-pressed="true"] { background: #d8edea; color: #124c46; }
+    img { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sobrita 1.0.21 크리스마스 업데이트 안내</h1>
+    <nav aria-label="미리보기 언어">
+      <button lang="ko" aria-pressed="true">한국어</button>
+      <button lang="es" aria-pressed="false">Español</button>
+      <button lang="en" aria-pressed="false">English</button>
+      <button lang="pt" aria-pressed="false">Português</button>
+      <button lang="ja" aria-pressed="false">日本語</button>
+      <button lang="de" aria-pressed="false">Deutsch</button>
+      <button lang="fr" aria-pressed="false">Français</button>
+    </nav>
+    <a id="original" href="preview-ko.png">
+      <img id="preview" src="preview-ko.png" alt="한국어 · 크리스마스 의상 선물과 미루 의상 착용 안내">
+    </a>
+  </main>
+  <script>
+    const preview = document.getElementById('preview');
+    const original = document.getElementById('original');
+    const buttons = document.querySelectorAll('nav button');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const option of buttons) {
+          option.setAttribute('aria-pressed', String(option === button));
+        }
+        const source = 'preview-' + button.lang + '.png';
+        preview.src = source;
+        preview.alt = button.textContent + ' · 크리스마스 의상 선물과 미루 의상 착용 안내';
+        original.href = source;
+      });
+    }
+  </script>
+</body>
+</html>

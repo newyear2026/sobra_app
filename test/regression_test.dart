@@ -64,8 +64,8 @@ void main() {
     await tester.pumpWidget(SobraApp(store: store));
     await tester.pump();
 
-    expect(find.text('Hoy te queda'), findsOneWidget);
-    expect(find.text('Saldo del ciclo'), findsNothing);
+    expect(find.text('Te queda esta quincena'), findsOneWidget);
+    expect(find.textContaining('Te pasaste'), findsNothing);
 
     await store.addExpense(
       amountCentavos: 800000,
@@ -76,12 +76,23 @@ void main() {
     );
     await tester.pump();
 
-    // 8,000 out of a 6,000 budget: the headline is the cycle's −2,000, under
-    // a label that says so, rather than the day's slice minus the whole
-    // expense.
-    expect(find.text('Saldo del ciclo'), findsOneWidget);
-    expect(find.text('Hoy te queda'), findsNothing);
+    // 8,000 out of a 6,000 budget: the headline is the cycle's −2,000, with
+    // the line under it saying the budget was passed, rather than the day's
+    // slice minus the whole expense.
+    expect(find.text('Te queda esta quincena'), findsOneWidget);
+    expect(
+      find.text('Te pasaste del presupuesto de \$6,000 de este ciclo'),
+      findsOneWidget,
+    );
     expect(find.text('$minusSign\$2,000 MXN'), findsOneWidget);
+    // The day itself has nothing left, not the cycle's deficit again.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('home-today-tile')),
+        matching: find.text('\$0'),
+      ),
+      findsOneWidget,
+    );
     final cat = tester.widget<CatSprite>(find.byType(CatSprite));
     expect(cat.motion, CatMotion.concern);
     expect(cat.loop, isFalse);

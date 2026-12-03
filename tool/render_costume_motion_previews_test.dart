@@ -76,7 +76,7 @@ void main() {
     () async {
       await Directory('$root/gallery-frames').create(recursive: true);
       final idleTextures = <String, ui.Image>{};
-      for (final costume in CharacterCostumes.all) {
+      for (final costume in CostumeCampaign.autumn.costumes) {
         final id = costume.characterId;
         final atlases = costumeMotionAtlases[id]!;
         final images = <String, ui.Image>{};
@@ -146,8 +146,14 @@ void main() {
           const ui.Offset(12, 8),
           size: 18,
         );
-        for (var slot = 0; slot < CharacterCostumes.all.length; slot++) {
-          final id = CharacterCostumes.all[slot].characterId;
+        for (
+          var slot = 0;
+          slot < CostumeCampaign.autumn.costumes.length;
+          slot++
+        ) {
+          final id = CostumeCampaign.autumn.costumes
+              .elementAt(slot)
+              .characterId;
           final atlas = costumeMotionAtlases[id]!['idle']!;
           final frame =
               ((tick * 100 % atlas.durationMs) /

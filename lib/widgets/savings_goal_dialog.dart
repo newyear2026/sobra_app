@@ -70,7 +70,7 @@ Future<bool> showCycleGoalAllocation(
             SnackBar(
               content: Text(
                 l10n.goalAllocationSaved(
-                  formatMoney(
+                  l10n.money(
                     store.currency,
                     store.goalAllocationForCycle(cycleStart),
                     showCode: false,
@@ -133,7 +133,7 @@ Future<void> showSavingsGoalCompletion(BuildContext context) async {
         ),
         const SizedBox(height: 12),
         Text(
-          formatMoney(
+          l10n.money(
             store.currency,
             store.savingsGoalProgressCentavos,
             showCode: false,
@@ -203,7 +203,9 @@ class _GoalAllocationDialogState extends State<_GoalAllocationDialog> {
     _initialAmount = existing > 0
         ? existing
         : store.availableGoalAllocationForCycle(widget.cycleStart);
-    _amount.text = amountFieldText(store.currency, _initialAmount);
+    _amount.text = AppLocalizations.of(
+      context,
+    ).amountText(store.currency, _initialAmount);
   }
 
   @override
@@ -218,13 +220,13 @@ class _GoalAllocationDialogState extends State<_GoalAllocationDialog> {
     final l10n = AppLocalizations.of(context);
     final maximum = store.availableGoalAllocationForCycle(widget.cycleStart);
     final amount = _editing
-        ? parseAmount(store.currency, _amount.text)
+        ? l10n.readAmount(store.currency, _amount.text)
         : _initialAmount;
     if (amount == null || amount <= 0 || amount > maximum) {
       setState(() {
         _editing = true;
         _error = l10n.goalAllocationInvalid(
-          formatMoney(store.currency, maximum, showCode: false),
+          l10n.money(store.currency, maximum, showCode: false),
         );
       });
       return;
@@ -258,11 +260,11 @@ class _GoalAllocationDialogState extends State<_GoalAllocationDialog> {
     final completed = store.isSavingsGoalComplete;
     final needsGoal = goal == null || (completed && existing == 0);
     final chosen = _editing
-        ? parseAmount(store.currency, _amount.text) ?? 0
+        ? l10n.readAmount(store.currency, _amount.text) ?? 0
         : _initialAmount;
     final preview = store.savingsGoalProgressCentavos - existing + chosen;
     String money(int value) =>
-        formatMoney(store.currency, value, showCode: false);
+        l10n.money(store.currency, value, showCode: false);
     void close() => Navigator.pop(context);
 
     return PopScope(
@@ -322,11 +324,11 @@ class _GoalAllocationDialogState extends State<_GoalAllocationDialog> {
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                inputFormatters: [AmountInputFormatter(store.currency)],
+                inputFormatters: l10n.amountFormatters(store.currency),
                 decoration: InputDecoration(
                   labelText: l10n.goalAllocationAmount,
                   prefixText: store.currency.symbol,
-                  suffixText: store.currency.code,
+                  suffixText: l10n.currencyUnit(store.currency),
                   helperText: l10n.goalAllocationMaximum(money(maximum)),
                   helperMaxLines: 3,
                 ),

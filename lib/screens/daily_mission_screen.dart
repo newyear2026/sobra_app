@@ -76,7 +76,7 @@ class _MissionTile extends StatelessWidget {
       progress: mission.isDone ? 1 : 0,
       leadingLabel: doneAt == null
           ? mission.kind.hint(l10n)
-          : l10n.dailyMissionReadyAt(_clock(doneAt)),
+          : l10n.dailyMissionReadyAt(l10n.displayDigits(_clock(doneAt))),
       trailingLabel: mission.isDone
           ? l10n.dailyMissionDone
           : l10n.dailyMissionPending,

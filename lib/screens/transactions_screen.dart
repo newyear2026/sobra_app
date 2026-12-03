@@ -22,7 +22,14 @@ import 'cash_count_screen.dart';
 enum _LedgerKind { expense, income }
 
 class TransactionsScreen extends StatefulWidget {
-  const TransactionsScreen({super.key});
+  const TransactionsScreen({
+    super.key,
+    this.goalId,
+    this.showBackButton = false,
+  });
+
+  final String? goalId;
+  final bool showBackButton;
 
   @override
   State<TransactionsScreen> createState() => _TransactionsScreenState();
@@ -205,7 +212,14 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   Widget build(BuildContext context) {
     final store = SobraScope.of(context);
     final l10n = AppLocalizations.of(context);
-    final entries = store.movements.where(_matches).toList();
+    final entries = store.movements
+        .where(_matches)
+        .where(
+          (entry) =>
+              widget.goalId == null ||
+              entry.expense?.savingsGoalId == widget.goalId,
+        )
+        .toList();
     final grouped = <String, List<MoneyMovement>>{};
     for (final entry in entries) {
       final label = _groupLabel(l10n, entry.occurredAt, store.today);
@@ -259,27 +273,38 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
         children: [
           PixelTopBar(
             title: l10n.transactionsTitle,
+            onBack: widget.showBackButton ? () => Navigator.pop(context) : null,
             trailing: const LedgerExportButton(),
           ),
           const SizedBox(height: 16),
-          _CashLine(store: store),
+          if (widget.goalId == null)
+            _CashLine(store: store)
+          else ...[
+            Text(
+              '${storeCycleLeftLabel(l10n, store)}  ${l10n.money(store.currency, store.remainingBudgetCentavos)}',
+              style: pixelText(size: 17, bold: true, color: AppColors.tealInk),
+            ),
+            const SizedBox(height: 12),
+            PixelHint(text: l10n.goalItemsLedgerHint),
+          ],
           const SizedBox(height: 16),
-          PixelSegmented<_LedgerKind>(
-            segments: [
-              PixelSegment(
-                value: _LedgerKind.expense,
-                label: l10n.registerExpense,
-              ),
-              PixelSegment(
-                value: _LedgerKind.income,
-                label: l10n.registerIncome,
-              ),
-            ],
-            selected: _kind,
-            onChanged: (value) => setState(() => _kind = value),
-          ),
+          if (widget.goalId == null)
+            PixelSegmented<_LedgerKind>(
+              segments: [
+                PixelSegment(
+                  value: _LedgerKind.expense,
+                  label: l10n.registerExpense,
+                ),
+                PixelSegment(
+                  value: _LedgerKind.income,
+                  label: l10n.registerIncome,
+                ),
+              ],
+              selected: _kind,
+              onChanged: (value) => setState(() => _kind = value),
+            ),
           const SizedBox(height: 18),
-          _DailyChartCard(store: store, kind: _kind),
+          if (widget.goalId == null) _DailyChartCard(store: store, kind: _kind),
           const SizedBox(height: 20),
           if (entries.isEmpty)
             PixelEmptyState(
@@ -308,8 +333,6 @@ class _EditExpenseSheet extends StatefulWidget {
   });
   final ExpenseEntry entry;
 
-  /// Handed in rather than read from the scope: the figure the sheet opens on
-  /// is spelled in [initState], out of reach of an inherited widget.
   final Currency currency;
 
   /// Deletes the entry, reporting whether it went.
@@ -325,12 +348,18 @@ class _EditExpenseSheetState extends State<_EditExpenseSheet> {
   late String? _receiptFileName;
   late DateTime _occurredAt;
 
+  bool _initialized = false;
+
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
     _occurredAt = widget.entry.occurredAt;
     _amountController = TextEditingController(
-      text: amountFieldText(widget.currency, widget.entry.amountCentavos),
+      text: AppLocalizations.of(
+        context,
+      ).amountText(widget.currency, widget.entry.amountCentavos),
     );
     _noteController = TextEditingController(
       text: widget.entry.isPendingCashAdjustment ? '' : widget.entry.note,
@@ -347,11 +376,11 @@ class _EditExpenseSheetState extends State<_EditExpenseSheet> {
   }
 
   Future<void> _save() async {
-    final amount = parseAmount(widget.currency, _amountController.text);
+    final l10n = AppLocalizations.of(context);
+    final amount = l10n.readAmount(widget.currency, _amountController.text);
     if (amount == null && !widget.entry.isLinkedToCashCount) return;
     final store = SobraScope.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final l10n = AppLocalizations.of(context);
     // The sheet stays open on a failure, with the user's edit still in it, so
     // there is something to retry rather than a change that looked saved.
     final saved = await guardStoreWrite(messenger, l10n, () {
@@ -400,10 +429,10 @@ class _EditExpenseSheetState extends State<_EditExpenseSheet> {
           controller: _amountController,
           enabled: !widget.entry.isLinkedToCashCount,
           keyboardType: amountKeyboardType(widget.currency),
-          inputFormatters: amountInputFormattersFor(widget.currency),
+          inputFormatters: l10n.amountFormatters(widget.currency),
           decoration: InputDecoration(
             labelText: l10n.amount,
-            suffixText: widget.currency.code,
+            suffixText: l10n.currencyUnit(widget.currency),
           ),
         ),
         if (widget.entry.isLinkedToCashCount) ...[
@@ -412,6 +441,7 @@ class _EditExpenseSheetState extends State<_EditExpenseSheet> {
         ],
         const SizedBox(height: 12),
         DropdownButtonFormField<ExpenseCategory>(
+          isExpanded: true,
           initialValue: _category,
           decoration: InputDecoration(labelText: l10n.category),
           items: ExpenseCategory.values
@@ -526,12 +556,18 @@ class _EditIncomeSheetState extends State<_EditIncomeSheet> {
   late PaymentMethod _destination;
   late DateTime _occurredAt;
 
+  bool _initialized = false;
+
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
     final entry = widget.entry;
     _amountController = TextEditingController(
-      text: amountFieldText(widget.currency, entry.amountCentavos),
+      text: AppLocalizations.of(
+        context,
+      ).amountText(widget.currency, entry.amountCentavos),
     );
     _noteController = TextEditingController(text: entry.note);
     _kind = entry.kind;
@@ -548,11 +584,11 @@ class _EditIncomeSheetState extends State<_EditIncomeSheet> {
   }
 
   Future<void> _save() async {
-    final amount = parseAmount(widget.currency, _amountController.text);
+    final l10n = AppLocalizations.of(context);
+    final amount = l10n.readAmount(widget.currency, _amountController.text);
     if (amount == null) return;
     final store = SobraScope.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final l10n = AppLocalizations.of(context);
     final entry = widget.entry;
     final saved = await guardStoreWrite(
       messenger,
@@ -588,10 +624,10 @@ class _EditIncomeSheetState extends State<_EditIncomeSheet> {
         TextField(
           controller: _amountController,
           keyboardType: amountKeyboardType(widget.currency),
-          inputFormatters: amountInputFormattersFor(widget.currency),
+          inputFormatters: l10n.amountFormatters(widget.currency),
           decoration: InputDecoration(
             labelText: l10n.amount,
-            suffixText: widget.currency.code,
+            suffixText: l10n.currencyUnit(widget.currency),
           ),
         ),
         // Only the two kinds the register screen offers can be swapped. A
@@ -843,20 +879,30 @@ class _DailyChartCard extends StatelessWidget {
           );
     final caption = showingIncome
         ? l10n.dailyIncomeCycleTotal(
-            formatMoney(store.currency, cycleIncome, showCode: false),
+            l10n.money(store.currency, cycleIncome, showCode: false),
           )
         : store.hasBudget
         ? l10n.dailySpendLimit(
-            formatMoney(store.currency, perDay, showCode: false),
+            l10n.money(store.currency, perDay, showCode: false),
           )
         // No limit to name, so the caption reports what did happen instead.
         : l10n.dailySpendCycleTotal(
-            formatMoney(
+            l10n.money(
               store.currency,
               store.totalSpentCentavos,
               showCode: false,
             ),
           );
+
+    Widget edgeDate(DateTime date, {bool atEnd = false}) {
+      final label = Text(
+        shortCycleDate(l10n, date),
+        textAlign: atEnd ? TextAlign.end : TextAlign.start,
+        style: pixelText(size: 12, color: AppColors.muted),
+      );
+      // Arabic month names can wrap on narrow screens.
+      return l10n.localeName.startsWith('ar') ? Expanded(child: label) : label;
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -878,24 +924,16 @@ class _DailyChartCard extends StatelessWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  Text(
-                    shortCycleDate(l10n, bounds.start),
-                    style: pixelText(size: 12, color: AppColors.muted),
-                  ),
-                  // The middle takes what the two dates leave and wraps
-                  // inside it, so a long limit on a narrow phone breaks
-                  // onto a second line instead of pushing a date off.
+                  edgeDate(bounds.start),
                   Expanded(
+                    flex: 2,
                     child: Text(
                       caption,
                       textAlign: TextAlign.center,
                       style: pixelText(size: 12, color: AppColors.muted),
                     ),
                   ),
-                  Text(
-                    shortCycleDate(l10n, bounds.end),
-                    style: pixelText(size: 12, color: AppColors.muted),
-                  ),
+                  edgeDate(bounds.end, atEnd: true),
                 ],
               ),
             ],
@@ -958,7 +996,7 @@ class _CashLine extends StatelessWidget {
                 if (store.hasCashBaseline)
                   Text(
                     // Without the code, like every figure in the ledger.
-                    formatMoney(
+                    l10n.money(
                       store.currency,
                       store.expectedCashCentavos,
                       showCode: false,

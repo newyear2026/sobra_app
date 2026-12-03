@@ -49,6 +49,7 @@ void main() {
       for (final name in [
         'com.sobra.app/widgets',
         'com.sobra.app/quick_entry',
+        'com.sobra.app/daily_reminder',
         'plugins.flutter.io/path_provider',
       ]) {
         final channel = MethodChannel(name);

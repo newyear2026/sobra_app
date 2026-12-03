@@ -78,7 +78,8 @@ class RewardedAds extends ChangeNotifier {
   RewardedAds({
     required RewardedAdPort port,
     required SobraStore store,
-    this.loadTimeout = const Duration(seconds: 45),
+    // Leave room for the AdMob port's 60-second mediation deadline.
+    this.loadTimeout = const Duration(seconds: 75),
     this.showTimeout = const Duration(minutes: 6),
   }) : _port = port,
        _store = store;

@@ -51,7 +51,11 @@ class CompletedSavingsGoalsScreen extends StatelessWidget {
                     goal: record.goal,
                     progressCentavos: record.progressCentavos,
                     completedAt: record.completedAt,
-                    purchaseCentavos: record.purchaseCentavos,
+                    purchaseCentavos:
+                        record.purchaseCentavos ??
+                        (record.goal.purchasedCentavos > 0
+                            ? record.goal.purchasedCentavos
+                            : null),
                   ),
               ],
             ),
@@ -106,15 +110,15 @@ class _CompletedGoalRow extends StatelessWidget {
                   Text(goal.name, style: pixelText(size: 17, bold: true)),
                   const SizedBox(height: 8),
                   Text(
-                    '${formatMoney(store.currency, progressCentavos, showCode: false)} / '
-                    '${formatMoney(store.currency, goal.targetCentavos)}',
+                    '${l10n.money(store.currency, progressCentavos, showCode: false)} / '
+                    '${l10n.money(store.currency, goal.targetCentavos)}',
                     style: pixelText(size: 14, bold: true),
                   ),
                   if (purchaseCentavos case final paid?) ...[
                     const SizedBox(height: 6),
                     Text(
                       l10n.goalCompletedPurchased(
-                        formatMoney(store.currency, paid, showCode: false),
+                        l10n.money(store.currency, paid, showCode: false),
                       ),
                       style: pixelText(size: 14, bold: true),
                     ),

@@ -7,7 +7,7 @@ import '../state/sobra_store.dart';
 import '../l10n/labels.dart';
 import '../models/character_costume.dart';
 import '../models/costume_motion.dart';
-import '../data/costume_motion_atlases.dart';
+import '../data/seasonal_motion.dart';
 import 'costume_motion_painter.dart';
 
 /// Stable, character-independent roles used by every Sobra character pack.
@@ -958,6 +958,73 @@ abstract final class CharacterCatalog {
     },
   );
 
+  static const axolotl = CharacterDefinition(
+    id: 'axolotl',
+    displayName: 'Axolotl',
+    motions: {
+      CharacterMotionRole.idle: CharacterMotionSpec(
+        assetFileName: 'idle-8.webp',
+        frameCount: 8,
+        duration: Duration(milliseconds: 2800),
+        defaultLoop: true,
+        playbackSpec: CharacterPlaybackSpec(
+          playRange: CharacterFrameRange(0, 7),
+          posterFrame: 0,
+        ),
+      ),
+      CharacterMotionRole.activity: CharacterMotionSpec(
+        assetFileName: 'activity-12.webp',
+        frameCount: 12,
+        duration: Duration(milliseconds: 1800),
+        defaultLoop: true,
+        playbackSpec: CharacterPlaybackSpec(
+          playRange: CharacterFrameRange(0, 11),
+          posterFrame: 0,
+        ),
+      ),
+      CharacterMotionRole.processing: CharacterMotionSpec(
+        assetFileName: 'processing-12.webp',
+        frameCount: 12,
+        duration: Duration(milliseconds: 3600),
+        defaultLoop: true,
+        playbackSpec: CharacterPlaybackSpec(
+          playRange: CharacterFrameRange(0, 11),
+          posterFrame: 2,
+        ),
+      ),
+      CharacterMotionRole.positive: CharacterMotionSpec(
+        assetFileName: 'positive-12.webp',
+        frameCount: 12,
+        duration: Duration(milliseconds: 4000),
+        defaultLoop: true,
+        playbackSpec: CharacterPlaybackSpec(
+          playRange: CharacterFrameRange(0, 11),
+          posterFrame: 5,
+        ),
+      ),
+      CharacterMotionRole.success: CharacterMotionSpec(
+        assetFileName: 'success-12.webp',
+        frameCount: 12,
+        duration: Duration(milliseconds: 2200),
+        defaultLoop: false,
+        playbackSpec: CharacterPlaybackSpec(
+          playRange: CharacterFrameRange(0, 11),
+          posterFrame: 5,
+        ),
+      ),
+      CharacterMotionRole.warning: CharacterMotionSpec(
+        assetFileName: 'warning-8.webp',
+        frameCount: 8,
+        duration: Duration(milliseconds: 1600),
+        defaultLoop: false,
+        playbackSpec: CharacterPlaybackSpec(
+          playRange: CharacterFrameRange(0, 7),
+          posterFrame: 7,
+        ),
+      ),
+    },
+  );
+
   static const Map<String, CharacterDefinition> all = {
     'michi': michi,
     'poodle': poodle,
@@ -971,6 +1038,7 @@ abstract final class CharacterCatalog {
     'quokka': quokka,
     'maltese': maltese,
     'penguin': penguin,
+    'axolotl': axolotl,
   };
 
   /// The pack for [characterId], or Michi when there is no such pack.
@@ -1029,7 +1097,7 @@ class CharacterSprite extends StatefulWidget {
 
   CostumeMotionAtlas? get costumeMotion {
     if (costume == null) return null;
-    final atlas = costumeMotionAtlases[characterId]?[role.name];
+    final atlas = costumeAtlas(costume!, role.name);
     if (atlas == null) {
       throw FlutterError('$costumeId is missing the ${role.name} animation.');
     }
@@ -1106,14 +1174,18 @@ class _CharacterSpriteState extends State<CharacterSprite>
     }
   }
 
+  ImageProvider _texture(String asset) => ResizeImage.resizeIfNeeded(
+    widget.costume?.campaign == CostumeCampaign.autumn ? 1024 : null,
+    null,
+    AssetImage(asset),
+  );
+
   void _loadImage() {
     _removeImageListener();
     _image = null;
     _landingImage = null;
     final requestedAsset = widget.asset;
-    final ImageProvider provider = widget.costume == null
-        ? AssetImage(requestedAsset)
-        : ResizeImage(AssetImage(requestedAsset), width: 1024);
+    final provider = _texture(requestedAsset);
     final stream = provider.resolve(createLocalImageConfiguration(context));
     final listener = ImageStreamListener((info, _) {
       if (!mounted || widget.asset != requestedAsset) return;
@@ -1148,10 +1220,9 @@ class _CharacterSpriteState extends State<CharacterSprite>
     _listener = listener;
     stream.addListener(listener);
     if (widget.costumeMotion?.landingFrameStart != null) {
-      final idle = costumeMotionAtlases[widget.characterId]!['idle']!;
-      final landingStream = ResizeImage(
-        AssetImage(idle.asset),
-        width: 1024,
+      final idle = costumeAtlas(widget.costume!, 'idle')!;
+      final landingStream = _texture(
+        idle.asset,
       ).resolve(createLocalImageConfiguration(context));
       final landingListener = ImageStreamListener((info, _) {
         if (!mounted || widget.asset != requestedAsset) return;
@@ -1225,15 +1296,15 @@ class _CharacterSpriteState extends State<CharacterSprite>
                   !widget.effectiveLoop &&
                   _controller.status == AnimationStatus.completed,
             );
-            final costumeAtlas = widget.costumeMotion;
-            if (costumeAtlas != null) {
+            final activeAtlas = widget.costumeMotion;
+            if (activeAtlas != null) {
               return CustomPaint(
                 painter: CostumeMotionPainter(
                   image: _image,
-                  atlas: costumeAtlas,
+                  atlas: activeAtlas,
                   frame: frame,
                   landingImage: _landingImage,
-                  idleAtlas: costumeMotionAtlases[widget.characterId]!['idle']!,
+                  idleAtlas: costumeAtlas(widget.costume!, 'idle')!,
                 ),
               );
             }

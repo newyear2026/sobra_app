@@ -46,7 +46,8 @@ enum RewardedAdFailure {
 final class AdMobRewardedAdPort implements RewardedAdPort {
   AdMobRewardedAdPort({
     required bool Function() canRequestAds,
-    this.loadTimeout = const Duration(seconds: 30),
+    // Mediation bidding + the network load can exceed 30 seconds on a cold SDK.
+    this.loadTimeout = const Duration(seconds: 60),
     this.showTimeout = const Duration(minutes: 5),
     DateTime Function() now = DateTime.now,
   }) : _canRequestAds = canRequestAds,
@@ -73,6 +74,15 @@ final class AdMobRewardedAdPort implements RewardedAdPort {
   final PreloadedAd<RewardedAd> _ad;
   Completer<void>? _loading;
   Timer? _loadTimer;
+
+  /// A privacy choice change invalidates both cached and in-flight creatives.
+  void invalidateForConsentChange() {
+    _ad.clear();
+    final loading = _loading;
+    if (loading != null) {
+      _failLoad(loading, RewardedAdFailure.consentUnavailable);
+    }
+  }
 
   @override
   bool get isReady => _canRequestAds() && _ad.fresh != null;
@@ -332,6 +342,12 @@ final class PreloadedAd<T extends Object> {
   void hold(T ad) {
     _ad = ad;
     _loadedAt = _now();
+  }
+
+  void clear() {
+    final ad = _ad;
+    _clear();
+    if (ad != null) _dispose(ad);
   }
 
   /// The fresh ad, handed over once.

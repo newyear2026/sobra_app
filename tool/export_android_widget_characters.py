@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "android/app/src/main/res/drawable-nodpi"
-CHARACTERS = ("michi", "poodle", "schnauzer", "guinea-pig")
+CHARACTERS = ("michi", "poodle", "schnauzer", "guinea-pig", "axolotl")
 FRAME_INDICES = (0, 2, 4, 6)
 FRAME_WIDTH = 320
 FRAME_HEIGHT = 360

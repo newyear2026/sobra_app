@@ -86,6 +86,20 @@ Michi v2는 선택한 정교화 시안(`design/characters/michi/base-v2.png`)을
 후자는 역할별 실제 재생 길이와 축하·걱정 마지막 자세 유지를 반영한 4.2초 비교 영상이다.
 `docs/motion-previews/*.gif`는 속도·위치 보정 이전 자료이므로 최신 동작 승인 자료로 사용하지 않는다.
 
+## 아홀로틀 v5 모션
+
+2026-11-17에 사용자가 승인한 `design/characters/axolotl/base-v5.png`로 여섯 역할을 제작했다.
+8·12프레임과 역할별 길이는 위 Michi 표를 따른다. 걷기는 짧은 두 뒷발로 이동하고,
+계산은 계산기 버튼을 누르며, 저축은 동전을 계속 든 채 저금통을 보여준다.
+축하 마지막 프레임은 대기 첫 프레임과 같고, 축하·걱정은 1회 후 마지막 자세를 유지한다.
+
+원본·프롬프트는 `design/characters/axolotl/generated-v5/`, 미리보기는 같은 캐릭터 폴더의
+`motion-preview.gif` 및 `previews-v5/`에 있다. `tool/build_axolotl_motion.py`로 기존 Michi
+파이프라인을 사용해 정렬하고 `tool/package_app_art.py characters/axolotl`로 WebP를 만든다.
+CharacterCatalog와 asset bundle, 컬렉션 카탈로그에 등록되어 있다. 사용자가 선택한 획득 방식은
+보상형 광고 2회 후 영구 획득이다. 획득 후 내 방의 꾸미기 → 캐릭터 목록에서 선택·저장하며,
+Android 홈 위젯에도 같은 원화의 대기 프레임을 사용한다.
+
 ## 2026 가을 코스튬 연속 프레임
 
 코스튬도 팔다리·눈·귀·소품을 프레임마다 그린 여섯 역할의 시퀀스를 사용한다.

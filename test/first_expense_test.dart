@@ -11,6 +11,7 @@ import 'package:sobra_app/state/sobra_store.dart';
 import 'package:sobra_app/theme/app_theme.dart';
 
 import 'support/localizations.dart';
+import 'support/home_scroll.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -280,6 +281,7 @@ void main() {
         'result': 'skipped',
       });
       // Whoever said "not yet" finds the same question waiting on Inicio.
+      await scrollHomeTo(tester, find.text('Un gasto, y empezamos.'));
       expect(find.text('Un gasto, y empezamos.'), findsOneWidget);
     });
 
@@ -288,9 +290,15 @@ void main() {
       await store.takeFirstExpenseGuide();
 
       await pumpShell(tester, store);
+      await scrollHomeTo(tester, find.text('Un gasto, y empezamos.'));
       expect(find.text('Un gasto, y empezamos.'), findsOneWidget);
 
-      await tester.ensureVisible(find.text('Ahora no'));
+      // The December gift banner can put this button below the bottom bar.
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Ahora no')),
+        alignment: .5,
+      );
+      await tester.pump();
       await tester.tap(find.text('Ahora no'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));

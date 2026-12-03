@@ -314,7 +314,7 @@ void main() {
       await settle(tester);
       expect(find.text('Editar ingreso'), findsOneWidget);
 
-      await tester.tap(find.text('Guardarlo'));
+      await tester.tap(find.text('A ahorros'));
       await tester.pump();
       await tester.ensureVisible(find.text('Guardar cambios'));
       await tester.tap(find.text('Guardar cambios'));

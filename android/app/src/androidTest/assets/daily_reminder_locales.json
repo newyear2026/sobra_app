@@ -1,0 +1,66 @@
+[
+  {
+    "locale": "en",
+    "title": "How was your day?",
+    "body": "Shall we log what you spent?",
+    "encouragement": "One small entry is enough.",
+    "record": "Log today",
+    "later": "Later"
+  },
+  {
+    "locale": "es",
+    "title": "¿Cómo estuvo tu día?",
+    "body": "¿Anotamos lo que gastaste hoy?",
+    "encouragement": "Un pequeño registro basta.",
+    "record": "Registrar hoy",
+    "later": "Más tarde"
+  },
+  {
+    "locale": "ko",
+    "title": "오늘 하루는 어땠어?",
+    "body": "쓴 돈을 같이 정리해 볼까?",
+    "encouragement": "작은 기록 하나면 충분해",
+    "record": "오늘 기록하기",
+    "later": "나중에"
+  },
+  {
+    "locale": "pt",
+    "title": "Como foi o seu dia?",
+    "body": "Vamos anotar o que você gastou?",
+    "encouragement": "Um pequeno registro basta.",
+    "record": "Registrar hoje",
+    "later": "Mais tarde"
+  },
+  {
+    "locale": "de",
+    "title": "Wie war dein Tag?",
+    "body": "Halten wir deine Ausgaben fest?",
+    "encouragement": "Ein kleiner Eintrag genügt.",
+    "record": "Heute eintragen",
+    "later": "Später"
+  },
+  {
+    "locale": "fr",
+    "title": "Comment était ta journée ?",
+    "body": "On note tes dépenses du jour ?",
+    "encouragement": "Une petite note suffit.",
+    "record": "Noter ma journée",
+    "later": "Plus tard"
+  },
+  {
+    "locale": "ja",
+    "title": "今日はどんな一日だった？",
+    "body": "使ったお金を一緒に記録しようか？",
+    "encouragement": "ひとつ記録するだけで十分だよ",
+    "record": "今日の記録をつける",
+    "later": "あとで"
+  },
+  {
+    "locale": "ar",
+    "title": "كيف كان يومك؟",
+    "body": "هل نسجّل ما أنفقته؟",
+    "encouragement": "يكفي أن تسجّل مصروفًا واحدًا.",
+    "record": "تسجيل اليوم",
+    "later": "لاحقًا"
+  }
+]

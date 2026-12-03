@@ -31,8 +31,8 @@
             android:contentDescription="@string/quick_entry_income"
             android:gravity="center"
             android:orientation="horizontal"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
             android:paddingBottom="3dp">
 
             <ImageView
@@ -45,7 +45,7 @@
                 android:id="@+id/quick_entry_income_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="7dp"
+                android:layout_marginStart="7dp"
                 android:importantForAccessibility="no"
                 android:scaleType="center" />
         </LinearLayout>
@@ -55,13 +55,13 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="8dp"
+            android:layout_marginStart="8dp"
             android:background="@drawable/quick_entry_button_expense"
             android:contentDescription="@string/quick_entry_expense"
             android:gravity="center"
             android:orientation="horizontal"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
             android:paddingBottom="3dp">
 
             <ImageView
@@ -74,7 +74,7 @@
                 android:id="@+id/quick_entry_expense_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="7dp"
+                android:layout_marginStart="7dp"
                 android:importantForAccessibility="no"
                 android:scaleType="center" />
         </LinearLayout>

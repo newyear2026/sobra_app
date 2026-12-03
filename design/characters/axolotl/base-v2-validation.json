@@ -1,0 +1,25 @@
+{
+  "file": "design/characters/axolotl/base-v2.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "visible_bounds_alpha_gt_16": [
+    66,
+    123,
+    1082,
+    1174
+  ],
+  "fully_transparent_fraction": 0.579,
+  "sha256": "d56e06f19b14c5f3bcc7a6761c35b34514d2dde6d7083ae6993735c14c0e8ccf",
+  "checks_passed": [
+    "RGBA",
+    "transparent_background",
+    "visible_content_within_canvas"
+  ],
+  "generation": "built-in image_gen",
+  "version": "v2",
+  "previous_version": "base-v1.png",
+  "runtime_integrated": false
+}

@@ -193,3 +193,43 @@ This section evaluates the approved savings-goal popups only. Earlier exit-ad QA
 ### Follow-up polish
 
 - P3: optional celebratory sparkle motion can be added later. The current implementation favors existing app assets and reduced-motion consistency.
+
+## Multiple items in one savings goal — 2026-11-16
+
+final result: passed
+
+### Implementation and visual evidence
+
+- Implemented the approved flow in the existing Flutter app: ordered goal items, actual purchase confirmation, remaining goal funds, and linked expense history.
+- Reference and actual renders are in `output/goal-items-implemented-20261116/gallery.html`. The four captures show the goal before purchase, purchase confirmation, the goal after purchase, and its expense ledger. They use the app's real fonts and widgets at 390×844 logical pixels, rendered at 2×.
+- Retained the cream background, navy borders, teal progress/actions, and existing navigation/components. Product pictures use imported image URLs; entries without a picture use the app's icons. The captures intentionally contain no fabricated merchant images.
+- After purchase, the view returns to the top to show the remaining funds. Purchased items collapse below pending items. The linked ledger also shows today's remaining living budget.
+- Checked narrow screens (320×640) with 1.3× text across all seven supported languages; adjusted the item header to wrap. Long goal pages scroll, keeping all actions accessible.
+
+### Financial and regression checks
+
+- All 165 related tests passed, covering purchases, duplicate confirmation, insufficient funds, cash/card handling, editing/deleting/undoing linked expenses, persistence failures, backup migration/import, goal allocation, completion, and navigation.
+- Static analysis passed for `lib` and the new/updated goal tests with no issues; `git diff --check` passed.
+- The sample purchase changes available goal funds from $4,200 to $3,050 and records one $1,150 expense. Daily and cycle living budgets stay unchanged. The item's actual price also changes the total target from $9,500 to $9,450.
+- Goal purchases remain identifiable in general history and exports. Purchase records and goal items are validated together when restoring a backup.
+- Merchant purchases are recorded when the user confirms “구매했어요”; external checkout is not detected automatically. This QA used Flutter widget rendering and tests, not an installed-device session or live merchant checkout.
+
+## Pixel 3 native goal purchase verification — 2026-11-16
+
+final result: passed
+
+- Follow-up installed-device check on the Pixel_3 Android 16 / API 36 emulator, 1080×2160 at 440 dpi. Evidence: `output/goal-items-pixel3-20261116/gallery.html`, `README.md`, and `validation.json`.
+- Exercised real Android input for multiple-item creation, card/cash purchase, linked-expense editing/deletion/undo, item ordering, persistence after force-stop, and native back/exit cancellation. Nine financial checkpoints preserve the $428.57 daily allowance and $3,000 cycle budget. Card purchase changes goal funds from $4,200 to $3,050; cash purchase also updates expected cash under the existing cash-baseline rule.
+- Fixed the multiple-item editor's incorrect single-amount title/intro. Fixed Android restoring the parent input focus after closing the item sheet, and verified the keyboard stays closed. Added the focus/keyboard assertion to the existing creation regression test.
+- Rechecked actual on-screen keyboard and system font scale 1.3; no captured Flutter layout errors. All 41 related regression tests and targeted static analysis passed.
+- Compared the original ledger before/after isolated QA, then restored the latest normal-entry-point APK and original display/input settings. The normal app launched with no fatal runtime log. No live merchant checkout or price import was exercised.
+
+## Pixel 3 live merchant price import — 2026-11-17
+
+final result: three sampled product imports passed
+
+- Used the app's real Android WebView and item editor on Pixel_3, Android 16 / API 36, WebView 157.0.8103.50. Compared visible current prices with imported values: Amazon MX$1,349, Mercado Libre MX$16,254.54, Walmart MX$3,399. Installment and alternate-colour prices were not selected.
+- Saved all three products in one goal, total MX$21,002.54. Product links, names, image URLs, merchants and amounts survived a force-stop/restart. Importing created no expenses and did not change living budgets.
+- All eight production preference values remained unchanged under isolated QA. Restored the original installed APK and keyboard settings. A first-install debug startup ANR recovered; no new ANR occurred on the QA restart.
+- Hardened the Android QA input tool against truncated long-URL input. No production price-extraction changes were needed. Existing import/item regression tests: 28 passed; targeted QA-entry static analysis: no issues.
+- Evidence and scope: `output/goal-import-pixel3-20261117/README.md`, `gallery.html`, `validation.json`, `restoration.json`. Actual checkout, all merchant products, physical-device performance and CAPTCHA completion remain outside this check.

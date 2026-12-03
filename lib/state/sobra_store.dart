@@ -268,12 +268,16 @@ class SobraStore extends ChangeNotifier {
   Set<String> get ownedCostumeIds => Set.unmodifiable(_ownedCostumeIds);
   Map<String, String> get costumeSelections =>
       Map.unmodifiable(_costumeSelections);
-  bool get hasClaimedSeasonalCostumes =>
-      _claimedCostumeCampaignIds.contains(CharacterCostumes.campaignId);
-  bool get canClaimSeasonalCostumes =>
-      hasCompletedOnboarding &&
-      !hasClaimedSeasonalCostumes &&
-      CharacterCostumes.canClaimOn(currentMoment);
+  CostumeCampaign? get activeCostumeCampaign =>
+      CostumeCampaign.activeOn(currentMoment);
+  bool hasClaimedCostumes(CostumeCampaign campaign) =>
+      _claimedCostumeCampaignIds.contains(campaign.id);
+  bool get canClaimSeasonalCostumes {
+    final campaign = activeCostumeCampaign;
+    return hasCompletedOnboarding &&
+        campaign != null &&
+        !hasClaimedCostumes(campaign);
+  }
 
   bool ownsCharacter(String id) {
     final entry = CatalogPreviewData.characters
@@ -299,15 +303,22 @@ class SobraStore extends ChangeNotifier {
         id,
       ).where((costume) => _ownedCostumeIds.contains(costume.id));
 
-  Future<bool> claimSeasonalCostumes() => _write(() async {
-    // Rechecked inside the serialized write, including the date boundary.
-    if (!canClaimSeasonalCostumes) return false;
-    _ownedCostumeIds.addAll(CharacterCostumes.all.map((costume) => costume.id));
-    _claimedCostumeCampaignIds.add(CharacterCostumes.campaignId);
-    await _save();
-    notifyListeners();
-    return true;
-  });
+  Future<bool> claimSeasonalCostumes({CostumeCampaign? expectedCampaign}) =>
+      _write(() async {
+        // Rechecked inside the serialized write, including the date boundary.
+        final campaign = activeCostumeCampaign;
+        if (!hasCompletedOnboarding ||
+            campaign == null ||
+            hasClaimedCostumes(campaign) ||
+            (expectedCampaign != null && campaign != expectedCampaign)) {
+          return false;
+        }
+        _ownedCostumeIds.addAll(campaign.costumes.map((costume) => costume.id));
+        _claimedCostumeCampaignIds.add(campaign.id);
+        await _save();
+        notifyListeners();
+        return true;
+      });
 
   void _validateCostumeSelection(String id, String? costumeId) {
     if (!ownsCharacter(id)) {
@@ -328,14 +339,21 @@ class SobraStore extends ChangeNotifier {
     }
   }
 
-  Future<void> equipCharacterCostume(String id, String? costumeId) =>
-      _write(() async {
-        _validateCostumeSelection(id, costumeId);
-        if (_costumeSelections[id] == costumeId) return;
-        _applyCostumeSelection(id, costumeId);
-        await _save();
-        notifyListeners();
-      });
+  Future<void> equipCharacterCostume(
+    String id,
+    String? costumeId, {
+    bool selectCharacter = false,
+  }) => _write(() async {
+    _validateCostumeSelection(id, costumeId);
+    if (_costumeSelections[id] == costumeId &&
+        (!selectCharacter || characterId == id)) {
+      return;
+    }
+    if (selectCharacter) characterId = id;
+    _applyCostumeSelection(id, costumeId);
+    await _save();
+    notifyListeners();
+  });
 
   /// The room item the user is showing, or null while the room is bare.
   ///
@@ -579,6 +597,9 @@ class SobraStore extends ChangeNotifier {
 
   CycleBounds get cycleBounds => boundsFor(today);
 
+  /// Whether the current cycle is the short one a schedule change leaves.
+  bool get isShortCycle => _shortCycleShare(cycleBounds) != null;
+
   DateTime get cycleStart => cycleBounds.start;
   DateTime get cycleEnd => cycleBounds.end;
   bool get hasCashBaseline => lastCashCountAt != null;
@@ -795,6 +816,65 @@ class SobraStore extends ChangeNotifier {
     return remaining < 0 ? 0 : remaining;
   }
 
+  /// Tomorrow's allowance if nothing more is spent today, or null on the
+  /// cycle's last day, when there is no tomorrow inside it.
+  ///
+  /// A zero day reads as "the money is gone" unless it says when it comes
+  /// back; this is that figure, shown beside an exhausted day on Inicio.
+  int? get tomorrowAllowanceCentavos {
+    if (!_hasBudget || daysRemaining <= 1) return null;
+    final left = remainingBudgetCentavos;
+    return left <= 0 ? 0 : left ~/ (daysRemaining - 1);
+  }
+
+  /// Fixed-expense payments made in the current cycle.
+  ///
+  /// They stay out of every budget figure (see [_spending]); this is the one
+  /// place they add up, so Inicio can say where that money went instead of
+  /// leaving a recorded rent payment looking like it did nothing.
+  int get cycleFixedPaidCentavos => _transactions
+      .where(
+        (entry) =>
+            entry.isFixedPayment && cycleBounds.contains(entry.occurredAt),
+      )
+      .fold(0, (total, entry) => total + entry.amountCentavos);
+
+  /// The day of the cycle, counted from one, on which the projection starts
+  /// to mean something: a quarter of the way in, and never before day 3.
+  ///
+  /// Two days of a month stretched over twenty-nine more turned one lunch
+  /// into "you'll be $550 short", which a Play review read as the app being
+  /// broken. A quarter scales with the schedule — day 8 of a month, day 4 of
+  /// a quincena or a fortnight — and the floor keeps a week from projecting
+  /// off a single day.
+  int get projectionReadyDay {
+    final length = cycleBounds.lengthInDays;
+    final quarter = (length + 3) ~/ 4;
+    final ready = quarter < 3 ? 3 : quarter;
+    return ready > length ? length : ready;
+  }
+
+  bool get isProjectionReady => elapsedDays >= projectionReadyDay;
+
+  DateTime get projectionReadyDate =>
+      addDays(cycleStart, projectionReadyDay - 1);
+
+  /// The cycle that closed just before this one, on this cycle's first day.
+  ///
+  /// The headline refills when a cycle turns over, and a figure that jumps
+  /// back to the whole budget overnight reads as spending that never came
+  /// off. Saying how the last one ended, that one day, explains the jump.
+  CycleRecord? get justClosedCycle {
+    if (!_hasBudget || today != cycleStart) return null;
+    final previousEnd = addDays(cycleStart, -1);
+    for (final record in cycleRecords) {
+      if (record.end == previousEnd && record.budgetCentavos > 0) {
+        return record;
+      }
+    }
+    return null;
+  }
+
   double get budgetProgress => !_hasBudget || totalBudgetCentavos == 0
       ? 0
       : totalSpentCentavos / totalBudgetCentavos;
@@ -821,6 +901,17 @@ class SobraStore extends ChangeNotifier {
         (entry) =>
             entry.allocation == IncomeAllocation.savings &&
             cycleBounds.contains(entry.occurredAt),
+      )
+      .fold(0, (total, entry) => total + entry.amountCentavos);
+
+  /// Savings recorded this cycle before today: what a goal created today
+  /// leaves out, since its progress starts on the day it is made.
+  int get savedThisCycleBeforeTodayCentavos => _incomes
+      .where(
+        (entry) =>
+            entry.allocation == IncomeAllocation.savings &&
+            cycleBounds.contains(entry.occurredAt) &&
+            dateOnly(entry.occurredAt).isBefore(today),
       )
       .fold(0, (total, entry) => total + entry.amountCentavos);
 
@@ -869,9 +960,41 @@ class SobraStore extends ChangeNotifier {
         );
   }
 
+  /// The active goal's progress in whole percent, capped at 100, with
+  /// [extraCentavos] more saved; null without a goal.
+  int? savingsGoalPercentWith(int extraCentavos) {
+    final goal = _activeSavingsGoal;
+    if (goal == null || goal.targetCentavos <= 0) return null;
+    final share =
+        (savingsGoalProgressCentavos + extraCentavos) / goal.targetCentavos;
+    return (share.clamp(0.0, 1.0) * 100).floor();
+  }
+
   bool get isSavingsGoalComplete =>
       _activeSavingsGoal != null &&
       savingsGoalProgressCentavos >= _activeSavingsGoal!.targetCentavos;
+
+  int get savingsGoalPurchasedCentavos =>
+      _activeSavingsGoal?.purchasedCentavos ?? 0;
+
+  /// Purchases consume the shared fund once; they never become new savings.
+  int get savingsGoalAvailableCentavos =>
+      (savingsGoalProgressCentavos - savingsGoalPurchasedCentavos).clamp(
+        0,
+        9007199254740991,
+      );
+
+  int savingsGoalItemAllocatedCentavos(String itemId) {
+    var left = savingsGoalAvailableCentavos;
+    for (final item
+        in _activeSavingsGoal?.editableItems ?? <SavingsGoalItem>[]) {
+      if (item.isPurchased) continue;
+      final assigned = left.clamp(0, item.targetCentavos);
+      if (item.id == itemId) return assigned;
+      left -= assigned;
+    }
+    return 0;
+  }
 
   List<CompletedSavingsGoal> get completedSavingsGoals =>
       List.unmodifiable(_completedSavingsGoals.reversed);
@@ -1057,6 +1180,7 @@ class SobraStore extends ChangeNotifier {
     String? productUrl,
     String? imageUrl,
     String? merchantName,
+    List<SavingsGoalItem>? items,
   }) => _write(() async {
     var previous = _activeSavingsGoal;
     if (replacingCompletedGoalId != null) {
@@ -1086,6 +1210,13 @@ class SobraStore extends ChangeNotifier {
           merchantName: merchantName,
         );
     final isProduct = selectedKind == SavingsGoalKind.product;
+    if (items != null &&
+        (previous != null || items.any((item) => item.isPurchased))) {
+      throw ArgumentError('Edit existing items through the item operations');
+    }
+    if (items != null && items.any((item) => _isIdTaken(item.id))) {
+      throw ArgumentError('Goal item identity is already in use');
+    }
     final goal = SavingsGoal(
       id: previous?.id ?? _newId('goal'),
       kind: selectedKind,
@@ -1097,6 +1228,7 @@ class SobraStore extends ChangeNotifier {
       productUrl: isProduct ? productUrl : null,
       imageUrl: isProduct ? imageUrl : null,
       merchantName: isProduct ? merchantName : null,
+      items: previous?.items ?? items ?? const [],
       excludedIncomeIds:
           previous?.excludedIncomeIds ??
           _incomes.map((entry) => entry.id).toSet(),
@@ -1106,6 +1238,182 @@ class SobraStore extends ChangeNotifier {
     notifyListeners();
     return goal;
   });
+
+  Future<void> saveSavingsGoalItem({
+    required String goalId,
+    required SavingsGoalItem item,
+    bool adding = false,
+  }) => _write(() async {
+    final goal = _activeSavingsGoal;
+    if (goal == null || goal.id != goalId) {
+      throw StateError('The active goal changed');
+    }
+    final items = goal.editableItems.toList();
+    final index = items.indexWhere((value) => value.id == item.id);
+    if (item.isPurchased ||
+        (!adding && (index < 0 || items[index].isPurchased))) {
+      throw StateError('Edit purchased amounts in the ledger');
+    }
+    if (adding) {
+      items.add(
+        SavingsGoalItem(
+          id: _newId('goal-item'),
+          name: item.name,
+          targetCentavos: item.targetCentavos,
+          productUrl: item.productUrl,
+          imageUrl: item.imageUrl,
+          merchantName: item.merchantName,
+        ),
+      );
+    } else {
+      items[index] = item;
+    }
+    _activeSavingsGoal = goal.withItems(items);
+    await _save();
+    notifyListeners();
+  });
+
+  Future<void> removeSavingsGoalItem(String goalId, String itemId) =>
+      _write(() async {
+        final goal = _activeSavingsGoal;
+        if (goal == null || goal.id != goalId) {
+          throw StateError('The active goal changed');
+        }
+        final items = goal.items.toList();
+        final item = items.where((item) => item.id == itemId).firstOrNull;
+        if (item == null || item.isPurchased || items.length <= 1) {
+          throw StateError('Cannot remove this goal item');
+        }
+        _activeSavingsGoal = goal.withItems(items..remove(item));
+        await _save();
+        notifyListeners();
+      });
+
+  Future<void> reorderSavingsGoalItems(String goalId, List<String> order) =>
+      _write(() async {
+        final goal = _activeSavingsGoal;
+        if (goal == null || goal.id != goalId) {
+          throw StateError('The active goal changed');
+        }
+        final byId = {for (final item in goal.items) item.id: item};
+        if (order.length != byId.length ||
+            order.toSet().length != byId.length ||
+            order.any((id) => !byId.containsKey(id))) {
+          throw ArgumentError('Invalid item order');
+        }
+        _activeSavingsGoal = goal.withItems([
+          for (final id in order) byId[id]!,
+        ]);
+        await _save();
+        notifyListeners();
+      });
+
+  Future<ExpenseEntry> recordSavingsGoalItemPurchase({
+    required String goalId,
+    required String itemId,
+    required int amountCentavos,
+    required PaymentMethod paymentMethod,
+  }) => _write(() async {
+    final goal = _activeSavingsGoal;
+    if (goal == null || goal.id != goalId) {
+      throw StateError('The active goal changed');
+    }
+    final item = goal.editableItems
+        .where((item) => item.id == itemId)
+        .firstOrNull;
+    if (item == null || item.isPurchased) {
+      throw StateError('Item already purchased or removed');
+    }
+    if (amountCentavos <= 0 || amountCentavos > savingsGoalAvailableCentavos) {
+      throw ArgumentError.value(amountCentavos, 'amountCentavos');
+    }
+    final moment = currentMoment;
+    _validateMovement(amountCentavos, moment);
+    // Opt a legacy goal into item purchases without changing its funding baseline.
+    _activeSavingsGoal = goal.withItems(goal.editableItems);
+    final entry = ExpenseEntry(
+      id: _newId('expense'),
+      amountCentavos: amountCentavos,
+      category: ExpenseCategory.shopping,
+      note: item.name,
+      occurredAt: moment,
+      paymentMethod: paymentMethod,
+      savingsGoalId: goal.id,
+      savingsGoalItemId: item.id,
+    );
+    _syncGoalItemPurchase(entry);
+    _transactions.add(entry);
+    if (_affectsCurrentCash(entry)) expectedCashCentavos -= amountCentavos;
+    _noteRecordedDay(moment);
+    await _save();
+    notifyListeners();
+    return entry;
+  });
+
+  /// Keep item state and its single ledger entry in the same durable write.
+  void _syncGoalItemPurchase(ExpenseEntry expense, {bool remove = false}) {
+    if (expense.savingsGoalItemId == null) return;
+    final active = _activeSavingsGoal?.id == expense.savingsGoalId;
+    final historyIndex = _completedSavingsGoals.indexWhere(
+      (record) => record.goal.id == expense.savingsGoalId,
+    );
+    final history = historyIndex < 0
+        ? null
+        : _completedSavingsGoals[historyIndex];
+    final goal = active ? _activeSavingsGoal : history?.goal;
+    if (goal == null) {
+      return; // Deleted goals leave their real expenses in the ledger.
+    }
+    final items = goal.items.toList();
+    final index = items.indexWhere(
+      (item) => item.id == expense.savingsGoalItemId,
+    );
+    if (index < 0) throw StateError('The goal item was removed');
+    final item = items[index];
+    if (item.purchaseExpenseId != null &&
+        item.purchaseExpenseId != expense.id) {
+      throw StateError('The item already has a purchase');
+    }
+    final funded = active
+        ? savingsGoalProgressCentavos
+        : history!.progressCentavos;
+    // A completed goal may already have passed its remainder to a new goal.
+    // Raising an archived purchase must not spend that money a second time.
+    if (!active &&
+        !remove &&
+        item.purchaseCentavos != null &&
+        expense.amountCentavos > item.purchaseCentavos!) {
+      throw ArgumentError('Cannot increase an archived item purchase');
+    }
+    final spent =
+        goal.purchasedCentavos -
+        (item.purchaseCentavos ?? 0) +
+        expense.amountCentavos;
+    if (!remove &&
+        spent > funded &&
+        expense.amountCentavos > (item.purchaseCentavos ?? 0)) {
+      throw ArgumentError('Purchase exceeds the remaining goal funds');
+    }
+    items[index] = remove
+        ? item.withPurchase()
+        : item.withPurchase(
+            expenseId: expense.id,
+            amount: expense.amountCentavos,
+            at: expense.occurredAt,
+          );
+    final updated = goal.withItems(items);
+    if (active) {
+      _activeSavingsGoal = updated;
+    } else {
+      _completedSavingsGoals[historyIndex] = CompletedSavingsGoal(
+        goal: updated,
+        progressCentavos: history!.progressCentavos,
+        completedAt: history.completedAt,
+        purchaseCentavos: history.purchaseCentavos,
+        purchaseExpenseId: history.purchaseExpenseId,
+      );
+    }
+  }
 
   /// Records buying the thing the active goal saved for, and closes the goal.
   ///
@@ -1126,6 +1434,7 @@ class SobraStore extends ChangeNotifier {
     if (goal == null || goal.id != goalId) {
       throw StateError('The active savings goal changed');
     }
+    if (goal.items.isNotEmpty) throw StateError('Choose an item to purchase');
     final progress = savingsGoalProgressCentavos;
     if (amountCentavos <= 0 || amountCentavos > progress) {
       throw ArgumentError.value(amountCentavos, 'amountCentavos');
@@ -1721,11 +2030,16 @@ class SobraStore extends ChangeNotifier {
     final index = _transactions.indexWhere((entry) => entry.id == updated.id);
     if (index == -1) return;
     final previous = _transactions[index];
-    if (updated.savingsGoalId != previous.savingsGoalId) {
+    if (updated.savingsGoalId != previous.savingsGoalId ||
+        updated.savingsGoalItemId != previous.savingsGoalItemId) {
       throw ArgumentError('A goal purchase stays linked to its goal');
     }
     if (previous.isGoalPurchase) {
-      _repriceGoalPurchase(previous.id, updated.amountCentavos);
+      if (previous.savingsGoalItemId != null) {
+        _syncGoalItemPurchase(updated);
+      } else {
+        _repriceGoalPurchase(previous.id, updated.amountCentavos);
+      }
     }
 
     // An expense that came out of a cash count carries a measured amount and
@@ -1795,6 +2109,7 @@ class SobraStore extends ChangeNotifier {
     final index = _transactions.indexWhere((entry) => entry.id == id);
     if (index == -1) return false;
     if (_transactions[index].isLinkedToCashCount) return false;
+    _syncGoalItemPurchase(_transactions[index], remove: true);
     final removed = _transactions.removeAt(index);
     if (_affectsCurrentCash(removed)) {
       expectedCashCentavos += removed.amountCentavos;
@@ -1806,6 +2121,7 @@ class SobraStore extends ChangeNotifier {
 
   Future<void> restoreExpense(ExpenseEntry entry) => _write(() async {
     if (_transactions.any((existing) => existing.id == entry.id)) return;
+    _syncGoalItemPurchase(entry);
     _transactions.add(entry);
     if (_affectsCurrentCash(entry)) {
       expectedCashCentavos -= entry.amountCentavos;
@@ -2435,7 +2751,7 @@ class SobraStore extends ChangeNotifier {
     if (version != null && (version is! int || version < 1)) {
       throw const FormatException('Invalid backup version');
     }
-    if (version is int && version > 12) {
+    if (version is int && version > 13) {
       throw UnsupportedError('Backup requires a newer app');
     }
     try {
@@ -2629,6 +2945,51 @@ class SobraStore extends ChangeNotifier {
       ..._xpEvents.map((entry) => entry.id),
       ..._recurringExpenses.map((entry) => entry.id),
     };
+    final goals = {
+      for (final record in _completedSavingsGoals) record.goal.id: record.goal,
+    };
+    if (_activeSavingsGoal case final goal?) {
+      goals[goal.id] = goal;
+    }
+    final expensesById = {for (final entry in _transactions) entry.id: entry};
+    final itemIds = <String>{};
+    for (final goal in goals.values) {
+      for (final item in goal.items) {
+        require(
+          itemIds.add(item.id) &&
+              !ledgerIds.contains(item.id) &&
+              !ids.contains(item.id),
+        );
+        if (!item.isPurchased) continue;
+        final expense = expensesById[item.purchaseExpenseId];
+        require(
+          expense != null &&
+              expense.savingsGoalId == goal.id &&
+              expense.savingsGoalItemId == item.id &&
+              expense.amountCentavos == item.purchaseCentavos &&
+              expense.occurredAt == item.purchasedAt,
+        );
+      }
+    }
+    for (final expense in _transactions) {
+      final itemId = expense.savingsGoalItemId;
+      if (itemId == null) continue;
+      require(
+        expense.savingsGoalId != null &&
+            itemId.isNotEmpty &&
+            itemId.length <= 256 &&
+            expense.recurringId == null &&
+            expense.cashReconciliationId == null,
+      );
+      final goal = goals[expense.savingsGoalId];
+      if (goal != null) {
+        require(
+          goal.items.any(
+            (item) => item.id == itemId && item.purchaseExpenseId == expense.id,
+          ),
+        );
+      }
+    }
     require(!ids.any(ledgerIds.contains));
     ids.addAll(ledgerIds);
     final cycleStarts = _cycleRecords.map((entry) => entry.start).toSet();
@@ -4156,7 +4517,7 @@ class SobraStore extends ChangeNotifier {
   }
 
   Map<String, Object?> _toJson() => {
-    'schemaVersion': 12,
+    'schemaVersion': 13,
     'activeSavingsGoal': _activeSavingsGoal?.toJson(),
     'goalCycleIncomeBaselines': [
       for (final start in (_goalCycleIncomeBaselines.keys.toList()..sort()))
@@ -4349,6 +4710,10 @@ class SobraStore extends ChangeNotifier {
 
   bool _isIdTaken(String id) =>
       _activeSavingsGoal?.id == id ||
+      (_activeSavingsGoal?.items.any((item) => item.id == id) ?? false) ||
+      _completedSavingsGoals.any(
+        (entry) => entry.goal.items.any((item) => item.id == id),
+      ) ||
       _completedSavingsGoals.any((entry) => entry.goal.id == id) ||
       _goalCycleAllocations.any((entry) => entry.goalId == id) ||
       _goalCompletionDates.containsKey(id) ||

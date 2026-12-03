@@ -68,7 +68,7 @@ class LevelStrip extends StatelessWidget {
                 border: Border.all(color: foreground, width: 2.5),
               ),
               child: Text(
-                '$level',
+                AppLocalizations.of(context).displayDigits('$level'),
                 style: pixelText(
                   size: 18,
                   bold: true,
@@ -271,7 +271,7 @@ class MissionCard extends StatelessWidget {
               child: Text(title, style: pixelText(size: 14, bold: true)),
             ),
             Text(
-              '+$xp',
+              AppLocalizations.of(context).displayDigits('+$xp'),
               style: pixelText(size: 14, bold: true, color: AppColors.tealInk),
             ),
           ],
@@ -338,7 +338,7 @@ class XpRewardRow extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(child: Text(label, style: pixelText(size: 14, bold: true))),
         Text(
-          '+$xp',
+          AppLocalizations.of(context).displayDigits('+$xp'),
           style: pixelText(size: 15, bold: true, color: AppColors.tealInk),
         ),
       ],

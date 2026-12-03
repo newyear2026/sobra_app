@@ -34,8 +34,9 @@ class _CashCountScreenState extends State<CashCountScreen> {
     super.dispose();
   }
 
-  int? _actualIn(Currency currency) =>
-      parseNonNegativeAmount(currency, _controller.text);
+  int? _actualIn(Currency currency) => AppLocalizations.of(
+    context,
+  ).readNonNegativeAmount(currency, _controller.text);
 
   Future<void> _confirm(SobraStore store) async {
     final actual = _actualIn(store.currency);
@@ -136,13 +137,13 @@ class _CashCountScreenState extends State<CashCountScreen> {
                   controller: _controller,
                   onChanged: (_) => setState(() => _resolution = null),
                   keyboardType: amountKeyboardType(currency),
-                  inputFormatters: amountInputFormattersFor(currency),
+                  inputFormatters: l10n.amountFormatters(currency),
                   textAlign: TextAlign.center,
                   style: pixelText(size: 38, bold: true, color: AppColors.teal),
                   decoration: InputDecoration(
                     prefixText: currency.symbol,
                     hintText: '—',
-                    suffixText: currency.code,
+                    suffixText: l10n.currencyUnit(currency),
                   ),
                 ),
                 const SizedBox(height: 18),
@@ -214,10 +215,10 @@ class _CashCountScreenState extends State<CashCountScreen> {
                           ? l10n.cashCountBalanced
                           : isMissing
                           ? l10n.cashCountShort(
-                              formatMoney(currency, difference.abs()),
+                              l10n.money(currency, difference.abs()),
                             )
                           : l10n.cashCountExtra(
-                              formatMoney(currency, difference!.abs()),
+                              l10n.money(currency, difference!.abs()),
                             ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
@@ -375,10 +376,10 @@ class _AmountCard extends StatelessWidget {
           Text(label, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 4),
           FittedBox(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             fit: BoxFit.scaleDown,
             child: Text(
-              formatMoney(currency, value),
+              AppLocalizations.of(context).money(currency, value),
               style: pixelText(size: 19, bold: true),
             ),
           ),

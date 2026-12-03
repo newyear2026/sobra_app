@@ -35,6 +35,21 @@ String _pasting(String text, [Currency currency = Currency.mxn]) =>
 
 void main() {
   group('amount field', () {
+    test(
+      'Gulf currencies accept Arabic and Latin digits down to one hundredth',
+      () {
+        for (final currency in [Currency.aed, Currency.sar]) {
+          expect(_typing('١٢٫٥٠', currency).text, '12.50');
+          expect(_typing('١٬٢٣٤٫٥٦', currency).text, '1,234.56');
+          expect(_pasting('۱٬۲۳۴٫۵۶', currency), '1,234.56');
+          for (final input in ['١٬٢٣٤٫٥٦', '۱٬۲۳۴٫۵۶', '1,234.56']) {
+            expect(parseAmount(currency, input), 123456);
+          }
+          expect(formatMoney(currency, 123456), '1,234.56 ${currency.code}');
+        }
+      },
+    );
+
     test('a separator typed over and over stays one decimal point', () {
       // 9,,,, used to reach the store as nine pesos with nobody the wiser.
       expect(_typing('9,,,,').text, '9.');

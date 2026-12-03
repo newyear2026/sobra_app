@@ -1,0 +1,26 @@
+{
+  "file": "design/characters/axolotl/base-v3.png",
+  "version": "v3",
+  "size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "visible_bounds_alpha_gt_16": [
+    61,
+    116,
+    1087,
+    1176
+  ],
+  "fully_transparent_fraction": 0.5567,
+  "sha256": "f8434c84fbac70813bdf285b94d02100a7e9ed717b5c175b95f18054ffe99540",
+  "checks_passed": [
+    "RGBA",
+    "transparent_background",
+    "visible_content_within_canvas"
+  ],
+  "generation": "built-in image_gen",
+  "edit_target": "base-v2.png",
+  "style_reference": "design/characters/michi/base-v2.png",
+  "runtime_integrated": false
+}

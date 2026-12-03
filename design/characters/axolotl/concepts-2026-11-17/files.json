@@ -1,0 +1,44 @@
+[
+  {
+    "file": "01-soft-original.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "visible_bounds_alpha_gt_16": [
+      85,
+      97,
+      1090,
+      1174
+    ]
+  },
+  {
+    "file": "02-balanced-pixel.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "visible_bounds_alpha_gt_16": [
+      78,
+      88,
+      1099,
+      1184
+    ]
+  },
+  {
+    "file": "03-compact-companion.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "visible_bounds_alpha_gt_16": [
+      226,
+      141,
+      1073,
+      1124
+    ]
+  }
+]

@@ -161,6 +161,14 @@ void main() {
         final store = await seeded();
         await mount(tester, store, locale, const HomeScreen());
         expect(tester.takeException(), isNull);
+        // The cycle's headline, its tiles and the line under them come first
+        // now, so on this phone the projection sits below the fold.
+        await tester.scrollUntilVisible(
+          find.byIcon(Icons.savings_outlined),
+          120,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(tester.takeException(), isNull);
         expect(find.byIcon(Icons.savings_outlined), findsOneWidget);
       });
 

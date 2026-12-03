@@ -80,6 +80,46 @@ Future<void> _tapTile(WidgetTester tester, String label) async {
 void main() {
   group('saved rooms', () {
     test(
+      'cloud rug fits every room and keeps each room arrangement after reload',
+      () async {
+        final store = await _store();
+        for (final room in RoomThemes.all) {
+          expect(room.slotsForItem(RoomDecorAssets.cloudRugId), [RoomSlot.rug]);
+          await store.saveRoomSelection(
+            roomId: room.id,
+            placementsByRoom: {
+              room.id: {RoomSlot.rug: RoomDecorAssets.cloudRugId},
+            },
+          );
+        }
+        final reloaded = await SobraStore.load(now: _now);
+        for (final room in RoomThemes.all) {
+          expect(
+            reloaded.roomDecorationsFor(room.id)[RoomSlot.rug],
+            RoomDecorAssets.cloudRugId,
+          );
+        }
+        await reloaded.saveRoomSelection(
+          roomId: RoomThemes.casaClaraId,
+          placementsByRoom: {
+            RoomThemes.casaClaraId: {
+              RoomSlot.rug: RoomDecorAssets.defaultRugId,
+            },
+          },
+        );
+        final changed = await SobraStore.load(now: _now);
+        expect(
+          changed.roomDecorationsFor(RoomThemes.casaClaraId)[RoomSlot.rug],
+          RoomDecorAssets.defaultRugId,
+        );
+        expect(
+          changed.roomDecorationsFor(RoomThemes.casaJardinId)[RoomSlot.rug],
+          RoomDecorAssets.cloudRugId,
+        );
+      },
+    );
+
+    test(
       'ivory sofa and bronze lamp stay placed after reload in all rooms',
       () async {
         final store = await _store();

@@ -783,6 +783,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get roomBlueCreamRug => 'Tapis bleu et crème';
 
   @override
+  String get roomCloudRug => 'Tapis nuage';
+
+  @override
   String get roomLaunchSofa => 'Canapé en velours';
 
   @override
@@ -1076,6 +1079,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get currencyRegionEurope => 'Europe';
+
+  @override
+  String get currencyRegionMiddleEast => 'Moyen-Orient';
+
+  @override
+  String get currencyAed => 'Dirham des Émirats';
+
+  @override
+  String get currencySar => 'Riyal saoudien';
 
   @override
   String get currencyRegionAsiaPacific => 'Asie et Océanie';
@@ -1398,11 +1410,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String homeOverBudget(String budget) {
     return 'Tu as dépassé le budget de $budget de ce cycle';
-  }
-
-  @override
-  String homeDailyLimit(String limit, String remaining) {
-    return 'Limite du jour $limit · $remaining restants dans le cycle';
   }
 
   @override
@@ -1802,10 +1809,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get registerWhatToDo => 'Que veux-tu faire ?';
 
   @override
-  String get registerThisCycle => 'Ce cycle';
+  String get registerThisCycle => 'Au budget';
 
   @override
-  String get registerSaveIt => 'L’épargner';
+  String get registerSaveIt => 'En épargne';
 
   @override
   String get registerReceivedIn => 'Reçu en';
@@ -2305,22 +2312,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get releaseNote1015Penguin =>
-      'Penguin arrive dans la collection. Un seul achat, et il reste.';
-
-  @override
-  String get releaseNote1015Ads =>
-      'Le chargement des publicités avec récompense est plus fiable.';
-
-  @override
-  String get releaseNote1016Costumes =>
-      '12 tenues de saison sont arrivées pour tes amis. Elles sont gratuites jusqu\'au 3 novembre.';
-
-  @override
-  String get releaseNote1016Keeps =>
-      'Une fois reçues, ces tenues sont à toi pour toujours.';
-
-  @override
   String get releaseNote1017Delete =>
       'Tu peux maintenant supprimer une dépense depuis son écran de modification.';
 
@@ -2526,11 +2517,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String fixedLastTime(String amount) {
     return 'La dernière fois : $amount';
-  }
-
-  @override
-  String fixedTodayUnchanged(String amount) {
-    return 'Ton budget du jour reste à $amount.';
   }
 
   @override
@@ -2816,6 +2802,72 @@ class AppLocalizationsFr extends AppLocalizations {
   String costumeDescription(String character, String costume) {
     return '$character, $costume';
   }
+
+  @override
+  String get releaseTourChristmasOffer =>
+      'Du 30 novembre au 31 décembre 2026, reçois les 13 tenues de Noël en une fois, gratuitement et sans regarder de publicité.';
+
+  @override
+  String get releaseTourChristmasHomeTitle => 'Une tenue de Noël pour Miru';
+
+  @override
+  String releaseTourChristmasChoose(String action) {
+    return 'Dans la collection, choisis un ami que tu as déjà et touche « $action ».';
+  }
+
+  @override
+  String releaseTourChristmasWear(String action) {
+    return 'Choisis une tenue, puis touche « $action ».';
+  }
+
+  @override
+  String get releaseTourChristmasHome =>
+      'Sur l’écran d’accueil, ton ami bouge dans sa nouvelle tenue.';
+
+  @override
+  String get christmasGiftTitle => 'Un cadeau de Noël';
+
+  @override
+  String get christmasGiftClaim => 'Recevoir les tenues de Noël gratuites';
+
+  @override
+  String get costumeSanta => 'Père Noël';
+
+  @override
+  String get costumeHollyBeret => 'Couronne de houx et béret';
+
+  @override
+  String get costumeNutcracker => 'Casse-noisette';
+
+  @override
+  String get costumeChristmasPresent => 'Cadeau de Noël';
+
+  @override
+  String get costumeReindeer => 'Renne au nez rouge';
+
+  @override
+  String get costumeChristmasTree => 'Sapin de Noël';
+
+  @override
+  String get costumeGiftElf => 'Lutin des cadeaux';
+
+  @override
+  String get costumeChristmasPost => 'Facteur de Noël';
+
+  @override
+  String get costumeSnowFairy => 'Fée des neiges';
+
+  @override
+  String get costumeCaroler => 'Choriste de Noël';
+
+  @override
+  String get costumeCocoaSweater => 'Pull couleur cacao';
+
+  @override
+  String get costumeSnowman => 'Petit bonhomme de neige';
+
+  @override
+  String get costumeStarlight => 'Étoile de Noël';
 
   @override
   String get seasonalGiftTitle => 'Un cadeau de saison';
@@ -3299,4 +3351,362 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goalCycleDetails => 'Voir le bilan du cycle';
+
+  @override
+  String get goalItemsType => 'Plusieurs achats';
+
+  @override
+  String get goalItemsDescription =>
+      'Épargnez pour plusieurs achats dans un seul objectif.';
+
+  @override
+  String get goalItemsTitle => 'Achats prévus';
+
+  @override
+  String get goalItemAdd => 'Ajouter un achat';
+
+  @override
+  String get goalItemName => 'Nom';
+
+  @override
+  String get goalItemPrice => 'Prix prévu';
+
+  @override
+  String get goalItemsOrder => 'Changer l’ordre';
+
+  @override
+  String get goalItemsOrderHint =>
+      'L’épargne remplit les achats de haut en bas.';
+
+  @override
+  String get goalItemReady => 'Prêt à acheter';
+
+  @override
+  String get goalItemWaiting => 'En attente';
+
+  @override
+  String get goalItemPurchased => 'Acheté';
+
+  @override
+  String get goalItemView => 'Voir le produit';
+
+  @override
+  String get goalItemRecord => 'Je l’ai acheté';
+
+  @override
+  String get goalItemsRemainingFunds => 'Fonds restants';
+
+  @override
+  String get goalItemsSpent => 'Déjà dépensé';
+
+  @override
+  String get goalItemsProgressHint =>
+      'La progression inclut les achats effectués.';
+
+  @override
+  String get goalItemsLedgerHint =>
+      'Enregistré comme dépense de l’objectif. Le budget du jour et du cycle ne change pas. Inutile de le saisir à nouveau.';
+
+  @override
+  String get goalItemsViewLedger => 'Voir les opérations';
+
+  @override
+  String get goalItemsManual => 'Montant manuel';
+
+  @override
+  String get goalItemRemoveTitle => 'Retirer cet achat ?';
+
+  @override
+  String get goalItemRemoveBody =>
+      'Le total change. L’épargne reste dans l’objectif.';
+
+  @override
+  String goalItemsCount(int count) {
+    return '$count achats';
+  }
+
+  @override
+  String goalItemsPurchasedCount(int count) {
+    return '$count achetés';
+  }
+
+  @override
+  String goalItemShort(String amount) {
+    return 'Encore $amount';
+  }
+
+  @override
+  String goalItemsTotal(String amount) {
+    return 'Total : $amount';
+  }
+
+  @override
+  String get goalItemsAddRequired => 'Ajoutez au moins un achat.';
+
+  @override
+  String goalItemsPurchaseSaved(String name) {
+    return 'Achat enregistré : $name';
+  }
+
+  @override
+  String goalItemsOriginalPrice(String amount) {
+    return 'Prix prévu : $amount';
+  }
+
+  @override
+  String get goalItemsPurchaseConfirm => 'Enregistrer l’achat';
+
+  @override
+  String get goalItemsLimit => '100 achats maximum par objectif.';
+
+  @override
+  String get goalItemMoveUp => 'Monter';
+
+  @override
+  String get goalItemMoveDown => 'Descendre';
+
+  @override
+  String get releaseNote1020Goals =>
+      'Ajoute plusieurs articles à un seul objectif, choisis leur ordre et suis tes achats et le montant restant.';
+
+  @override
+  String get releaseNote1020Companion =>
+      'Découvre Axolotl et le Tapis nuage. Regarde 2 publicités par article pour les débloquer définitivement.';
+
+  @override
+  String get releaseTourGoalsTitle => 'Toutes tes envies,\nun seul objectif';
+
+  @override
+  String get releaseTourGoalsOrder =>
+      'Ajoute des articles et choisis leur ordre';
+
+  @override
+  String get releaseTourGoalsTrack => 'Suis tes achats et le montant restant';
+
+  @override
+  String get releaseTourGoalsHint => 'Ajoute un article dans Mon objectif';
+
+  @override
+  String get releaseTourCompanionTitle =>
+      'Un nouvel ami,\nune chambre douillette';
+
+  @override
+  String get releaseTourAxolotl => 'Axolotl · Nouveau personnage';
+
+  @override
+  String get releaseTourCloudRug => 'Tapis nuage · Nouvelle décoration';
+
+  @override
+  String get releaseTourUnlockHint =>
+      '2 publicités chacun pour les garder pour toujours';
+
+  @override
+  String get releaseTourHeadphones => 'Casque';
+
+  @override
+  String get releaseTourBook => 'Livre';
+
+  @override
+  String get releaseTourBag => 'Sac à dos';
+
+  @override
+  String get releaseTourNext => 'Suivant';
+
+  @override
+  String get releaseTourView => 'Voir les nouveautés en images';
+
+  @override
+  String releaseTourPage(int page, int total) {
+    return 'Page $page sur $total';
+  }
+
+  @override
+  String get dailyReminderTitle => 'Comment était ta journée ?';
+
+  @override
+  String get dailyReminderBody => 'On note tes dépenses du jour ?';
+
+  @override
+  String get dailyReminderEncouragement => 'Une petite note suffit.';
+
+  @override
+  String get dailyReminderRecord => 'Noter ma journée';
+
+  @override
+  String get dailyReminderLater => 'Plus tard';
+
+  @override
+  String get settingsDailyReminder => 'Rappel du soir';
+
+  @override
+  String get settingsDailyReminderHint =>
+      'À 20 h 30, heure locale. Aucun rappel si tu as déjà noté quelque chose ce jour-là.';
+
+  @override
+  String get dailyReminderDenied =>
+      'Autorise les notifications Sobrita dans les réglages du téléphone.';
+
+  @override
+  String get homeLeftMonthly => 'Il te reste ce mois-ci';
+
+  @override
+  String get homeLeftSemiMonthly => 'Il te reste cette quinzaine';
+
+  @override
+  String get homeLeftBiweekly => 'Il te reste ces deux semaines';
+
+  @override
+  String get homeLeftWeekly => 'Il te reste cette semaine';
+
+  @override
+  String homeLeftUntil(String date) {
+    return 'Il te reste jusqu’au $date';
+  }
+
+  @override
+  String get homeLeftShortMonthly => 'Ce mois-ci';
+
+  @override
+  String get homeLeftShortSemiMonthly => 'Quinzaine';
+
+  @override
+  String get homeLeftShortBiweekly => 'Deux semaines';
+
+  @override
+  String get homeLeftShortWeekly => 'Cette semaine';
+
+  @override
+  String homeLeftShortUntil(String date) {
+    return 'Au $date';
+  }
+
+  @override
+  String homeBudgetSpent(String spent, String budget) {
+    return '$spent dépensés sur $budget';
+  }
+
+  @override
+  String homeCycleEnds(String date, String days) {
+    return 'Jusqu’au $date · $days';
+  }
+
+  @override
+  String get homeTodayTile => 'Tu peux dépenser aujourd’hui';
+
+  @override
+  String homeTodayLimitSpent(String limit, String spent) {
+    return 'Limite du jour $limit · $spent dépensés';
+  }
+
+  @override
+  String homeTodayLimitOnly(String limit) {
+    return 'Limite du jour $limit';
+  }
+
+  @override
+  String homeTodayRefill(String amount) {
+    return 'Demain, ça repasse à $amount';
+  }
+
+  @override
+  String get homeTodayLastDay => 'Le cycle se termine aujourd’hui';
+
+  @override
+  String get homeSavedTile => 'Épargne du cycle';
+
+  @override
+  String homeSavedGoal(String percent) {
+    return '$percent % de ton objectif';
+  }
+
+  @override
+  String get homeSavedHint => 'Revenus mis de côté';
+
+  @override
+  String homeProjectionPending(String date) {
+    return 'Ton estimation de fin de cycle arrive le $date';
+  }
+
+  @override
+  String get homeProjectionPendingWhy =>
+      'Quelques jours de plus la rendent fiable.';
+
+  @override
+  String homeFixedPaid(String amount) {
+    return 'Dépenses fixes payées ce cycle : $amount';
+  }
+
+  @override
+  String get homeNewCycleTitle => 'Un nouveau cycle commence';
+
+  @override
+  String homeNewCycleLeft(String amount) {
+    return 'Le précédent s’est terminé avec $amount de reste.';
+  }
+
+  @override
+  String homeNewCycleOver(String amount) {
+    return 'Le précédent s’est terminé $amount au-dessus du budget.';
+  }
+
+  @override
+  String savedExpenseToast(String amount) {
+    return 'Dépense de $amount enregistrée';
+  }
+
+  @override
+  String savedLeftChange(String label, String from, String to) {
+    return '$label : de $from à $to';
+  }
+
+  @override
+  String savedFixedSame(String amount) {
+    return 'C’est une dépense fixe : ce qu’il te reste ($amount) ne change pas';
+  }
+
+  @override
+  String savedIncomeBudgetToast(String amount) {
+    return '$amount ajoutés à ton budget';
+  }
+
+  @override
+  String savedIncomeSavingsToast(String amount) {
+    return '$amount mis en épargne';
+  }
+
+  @override
+  String budgetChange(String from, String to) {
+    return 'Budget : de $from à $to';
+  }
+
+  @override
+  String savingsChange(String from, String to) {
+    return 'Épargne du cycle : de $from à $to';
+  }
+
+  @override
+  String goalPercentChange(String from, String to) {
+    return 'Objectif : de $from % à $to %';
+  }
+
+  @override
+  String get registerAddToBudget => 'Ajouter à mon budget';
+
+  @override
+  String get registerAddToBudgetHint => 'Plus à dépenser ce cycle';
+
+  @override
+  String get registerPutInSavings => 'Le mettre en épargne';
+
+  @override
+  String get registerPutInSavingsHint =>
+      'Ton budget ne change pas ; ça va à l’épargne';
+
+  @override
+  String get registerSaveIncome => 'Ajouter le revenu';
+
+  @override
+  String goalStartingSuggest(String amount) {
+    return 'Ajouter ce que tu as déjà épargné ce cycle ($amount)';
+  }
 }

@@ -60,6 +60,7 @@ class _SobraNativeAdState extends State<SobraNativeAd> {
 
   void _load() {
     if (!AdMobConfig.isSupported || !widget.controller.canOffer) return;
+    final visitId = widget.controller.visitId;
     late final NativeAd ad;
     ad = NativeAd(
       adUnitId: switch (widget.controller.placement) {
@@ -70,7 +71,9 @@ class _SobraNativeAdState extends State<SobraNativeAd> {
       request: const AdRequest(),
       listener: NativeAdListener(
         onAdLoaded: (_) {
-          if (!mounted || !widget.controller.shouldPlace) {
+          if (!mounted ||
+              !widget.controller.shouldPlace ||
+              widget.controller.visitId != visitId) {
             ad.dispose();
             return;
           }

@@ -30,4 +30,7 @@
         <item quantity="one">%d Tag</item>
         <item quantity="other">%d Tage</item>
     </plurals>
+    <string name="widget_axolotl_description">Sobrita-Axolotl</string>
+    <string name="daily_reminder_channel_name">Abendlicher Eintrag</string>
+    <string name="daily_reminder_channel_description">Dein Begleiter erinnert dich um 20:30 Uhr ans Eintragen.</string>
 </resources>

@@ -30,4 +30,7 @@
         <item quantity="one">%d dia</item>
         <item quantity="other">%d dias</item>
     </plurals>
+    <string name="widget_axolotl_description">Axolote do Sobrita</string>
+    <string name="daily_reminder_channel_name">Registro da noite</string>
+    <string name="daily_reminder_channel_description">Seu companheiro lembra você de registrar às 20h30.</string>
 </resources>

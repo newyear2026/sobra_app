@@ -31,7 +31,7 @@ Map<String, String> _messages(String locale) {
 void main() {
   // Spanish is the template `l10n.yaml` names, so it defines the set.
   const template = 'es';
-  const translations = ['en', 'ko', 'pt', 'de', 'fr', 'ja'];
+  const translations = ['en', 'ko', 'pt', 'de', 'fr', 'ja', 'ar'];
 
   test('every locale defines the same keys as the template', () {
     final expected = _messages(template).keys.toSet();

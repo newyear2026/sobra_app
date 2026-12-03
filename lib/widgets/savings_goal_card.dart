@@ -5,6 +5,7 @@ import '../l10n/labels.dart';
 import '../models/pay_schedule.dart';
 import '../models/savings_goal.dart';
 import '../screens/savings_goal_screen.dart';
+import '../screens/savings_goal_details_screen.dart';
 import '../state/sobra_store.dart';
 import '../theme/app_theme.dart';
 import 'goal_product_thumbnail.dart';
@@ -20,7 +21,11 @@ class SavingsGoalCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final goal = store.activeSavingsGoal;
     void open() => Navigator.of(context).push<void>(
-      MaterialPageRoute(builder: (_) => SavingsGoalScreen(existing: goal)),
+      MaterialPageRoute(
+        builder: (_) => goal == null
+            ? const SavingsGoalScreen()
+            : SavingsGoalDetailsScreen(goalId: goal.id),
+      ),
     );
     if (goal == null) {
       return Semantics(
@@ -74,10 +79,10 @@ class SavingsGoalCard extends StatelessWidget {
     final completed = store.isSavingsGoalComplete;
     final title = completed ? l10n.goalCompleted : l10n.goalTitle;
     final progress = (amount / goal.targetCentavos).clamp(0.0, 1.0);
-    final percent = (progress * 100).floor();
+    final percent = l10n.displayDigits('${(progress * 100).floor()}%');
     final figures =
-        '${formatMoney(store.currency, amount, showCode: false)} / '
-        '${formatMoney(store.currency, goal.targetCentavos)}';
+        '${l10n.money(store.currency, amount, showCode: false)} / '
+        '${l10n.money(store.currency, goal.targetCentavos)}';
     final deadline = completed
         ? null
         : _Deadline.of(
@@ -89,7 +94,7 @@ class SavingsGoalCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: [
-        '$title. ${goal.name}. $figures. $percent%',
+        '$title. ${goal.name}. $figures. $percent',
         if (deadline != null) deadline.semantics,
       ].join('. '),
       child: PixelCard(
@@ -112,7 +117,14 @@ class SavingsGoalCard extends StatelessWidget {
                 ),
               )
             else
-              GoalProductThumbnail(url: goal.imageUrl),
+              GoalProductThumbnail(
+                url:
+                    goal.items
+                        .where((item) => !item.isPurchased)
+                        .firstOrNull
+                        ?.imageUrl ??
+                    goal.imageUrl,
+              ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -141,7 +153,7 @@ class SavingsGoalCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        '$percent%',
+                        percent,
                         style: pixelText(
                           size: 12,
                           bold: true,
@@ -157,6 +169,20 @@ class SavingsGoalCard extends StatelessWidget {
                     color: AppColors.teal,
                     backgroundColor: AppColors.line,
                   ),
+                  if (goal.items.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      '${l10n.goalItemsCount(goal.items.length)} · ${l10n.goalItemsRemainingFunds} '
+                      '${l10n.money(store.currency, store.savingsGoalAvailableCentavos, showCode: false)}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: pixelText(
+                        size: 12,
+                        bold: true,
+                        color: AppColors.tealInk,
+                      ),
+                    ),
+                  ],
                   if (deadline != null) ...[
                     const SizedBox(height: 6),
                     _DeadlineLine(deadline: deadline),
@@ -201,7 +227,7 @@ class _Deadline {
   ) {
     if (missingCentavos <= 0) return null;
     String money(int centavos) =>
-        formatMoney(store.currency, centavos, showCode: false);
+        l10n.money(store.currency, centavos, showCode: false);
     final missing = money(missingCentavos);
     if (targetDate == null) {
       return _Deadline(text: l10n.goalRemaining(missing));

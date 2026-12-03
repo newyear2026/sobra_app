@@ -1,0 +1,69 @@
+schemaVersion: 3
+character:
+  id: axolotl
+  displayName: Axolotl
+  artVersion: 5
+  source: design/characters/axolotl/base-v5.png
+
+sprite:
+  frameWidth: 320
+  frameHeight: 360
+  sheetHeight: 360
+  layout: horizontal
+  format: webp-rgba
+  interpolation: nearest-neighbor
+  fit: contain-safe-area
+  anchor:
+    x: 160
+    baselineY: 344
+  safeMargin: 16
+
+roles:
+  idle:
+    asset: idle-8.webp
+    frameCount: 8
+    sheetWidth: 2560
+    durationMs: 2800
+    playback: loop
+    playRange: [0, 7]
+    posterFrame: 0
+  activity:
+    asset: activity-12.webp
+    frameCount: 12
+    sheetWidth: 3840
+    durationMs: 1800
+    playback: loop
+    playRange: [0, 11]
+    posterFrame: 0
+  processing:
+    asset: processing-12.webp
+    frameCount: 12
+    sheetWidth: 3840
+    durationMs: 3600
+    playback: loop
+    playRange: [0, 11]
+    posterFrame: 2
+  positive:
+    asset: positive-12.webp
+    frameCount: 12
+    sheetWidth: 3840
+    durationMs: 4000
+    playback: loop
+    playRange: [0, 11]
+    posterFrame: 5
+  success:
+    asset: success-12.webp
+    frameCount: 12
+    sheetWidth: 3840
+    durationMs: 2200
+    playback: once-hold
+    playRange: [0, 11]
+    posterFrame: 5
+  warning:
+    asset: warning-8.webp
+    frameCount: 8
+    sheetWidth: 2560
+    durationMs: 1600
+    playback: once-hold
+    playRange: [0, 7]
+    posterFrame: 7

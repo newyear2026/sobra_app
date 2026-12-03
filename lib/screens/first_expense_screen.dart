@@ -87,10 +87,9 @@ class _FirstExpenseScreenState extends State<FirstExpenseScreen> {
   }
 
   void _onAmountChanged() {
-    final amount = parseAmount(
-      SobraScope.of(context).currency,
-      _amountController.text,
-    );
+    final amount = AppLocalizations.of(
+      context,
+    ).readAmount(SobraScope.of(context).currency, _amountController.text);
     if (amount != _amountCentavos) setState(() => _amountCentavos = amount);
   }
 
@@ -268,18 +267,18 @@ class _AmountStep extends StatelessWidget {
             controller: controller,
             focusNode: focusNode,
             keyboardType: amountKeyboardType(store.currency),
-            inputFormatters: amountInputFormattersFor(store.currency),
+            inputFormatters: l10n.amountFormatters(store.currency),
             textInputAction: TextInputAction.next,
             onSubmitted: (_) => onContinue(),
             style: pixelText(size: 34, bold: true),
             decoration: InputDecoration(
-              hintText: '${store.currency.symbol}0',
+              hintText: l10n.displayDigits('${store.currency.symbol}0'),
               hintStyle: pixelText(
                 size: 34,
                 bold: true,
                 color: AppColors.muted,
               ),
-              suffixText: store.currency.code,
+              suffixText: l10n.currencyUnit(store.currency),
             ),
           ),
           const SizedBox(height: 8),
@@ -337,10 +336,10 @@ class _DetailsStep extends StatelessWidget {
               children: [
                 Expanded(
                   child: FittedBox(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      formatMoney(store.currency, amountCentavos),
+                      l10n.money(store.currency, amountCentavos),
                       style: pixelText(
                         size: 26,
                         bold: true,
@@ -471,7 +470,7 @@ class _DoneStep extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    formatMoney(
+                    l10n.money(
                       store.currency,
                       saved.amountCentavos,
                       showCode: false,
@@ -490,15 +489,17 @@ class _DoneStep extends StatelessWidget {
           // Inicio's own card already asks for one.
           if (store.hasBudget) ...[
             const SizedBox(height: 18),
+            // The figure Inicio leads with, so the first thing the guide
+            // shows the record doing is what the home screen will show.
             Text(
-              l10n.homeTodayLeft,
+              storeCycleLeftLabel(l10n, store),
               textAlign: TextAlign.center,
               style: pixelText(size: 14, bold: true),
             ),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                formatMoney(store.currency, store.todayRemainingCentavos),
+                l10n.money(store.currency, store.remainingBudgetCentavos),
                 style: const TextStyle(
                   color: AppColors.teal,
                   fontSize: 40,
@@ -678,7 +679,7 @@ class _StepHeader extends StatelessWidget {
         children: [
           if (onBack != null)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: IconButton(
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: onBack,

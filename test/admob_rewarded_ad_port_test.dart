@@ -6,9 +6,12 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 // The plugin's own tests use this manager to drive the real Dart adapter
 // through its platform channel without requesting live ads.
 import 'package:google_mobile_ads/src/ad_instance_manager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sobra_app/data/catalog_preview_data.dart';
 import 'package:sobra_app/services/admob_rewarded_ad_port.dart';
 import 'package:sobra_app/services/app_telemetry.dart';
 import 'package:sobra_app/services/rewarded_ad_service.dart';
+import 'package:sobra_app/state/sobra_store.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +66,65 @@ void main() {
     return ad;
   }
 
+  testWidgets('slow mediated loads still earn and persist both unlock rewards', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final store = await SobraStore.load();
+    final ads = RewardedAds(port: port, store: store);
+    final entry = CatalogPreviewData.characters.firstWhere(
+      (entry) => entry.id == 'axolotl',
+    );
+    for (final delay in [31, 55]) {
+      final watching = ads.watch(entry);
+      await tester.pump();
+      await tester.pump(Duration(seconds: delay));
+      expect(ads.isBusy, isTrue);
+      expect(stage('loadFailed'), isEmpty);
+      final ad = adAt(delay == 31 ? 0 : 1);
+      ad.rewardedAdLoadCallback.onAdLoaded(ad);
+      await tester.pump();
+      ad.onUserEarnedRewardCallback!(ad, RewardItem(1, 'reward'));
+      ad.fullScreenContentCallback!.onAdDismissedFullScreenContent!(ad);
+      await tester.pump();
+      expect(await watching, RewardedAdOutcome.counted);
+    }
+    expect((await SobraStore.load()).ownsCatalogEntry(entry), isTrue);
+    // The service preloads after each completed view; release the final request.
+    port.invalidateForConsentChange();
+    await tester.pump();
+    ads.dispose();
+  });
+
+  testWidgets('privacy changes dispose cached rewarded ads', (tester) async {
+    await loadAd(tester);
+    expect(port.isReady, isTrue);
+    port.invalidateForConsentChange();
+    await tester.pump();
+    expect(port.isReady, isFalse);
+    expect(sdkCalls('disposeAd'), hasLength(1));
+    expect(await port.show(), RewardedAdResult.failed);
+  });
+
+  testWidgets('old consent load cannot replace a new request', (tester) async {
+    final first = port.load();
+    await tester.pump();
+    final oldAd = adAt(0);
+    port.invalidateForConsentChange();
+    await first;
+    final second = port.load();
+    await tester.pump();
+    oldAd.rewardedAdLoadCallback.onAdLoaded(oldAd);
+    expect(port.isReady, isFalse);
+    expect(port.load(), same(second));
+    final current = adAt(1);
+    current.rewardedAdLoadCallback.onAdLoaded(current);
+    await second;
+    expect(port.isReady, isTrue);
+    port.invalidateForConsentChange();
+    await tester.pump();
+  });
+
   testWidgets('a completed load cannot clear the next request with its timer', (
     tester,
   ) async {
@@ -75,7 +137,7 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
     final second = port.load();
     await tester.pump();
-    await tester.pump(const Duration(seconds: 20));
+    await tester.pump(port.loadTimeout - const Duration(seconds: 10));
 
     expect(port.load(), same(second));
     expect(sdkCalls('loadRewardedAd'), hasLength(2));
@@ -95,7 +157,7 @@ void main() {
     final first = port.load();
     await tester.pump();
     final oldAd = adAt(0);
-    await tester.pump(const Duration(seconds: 30));
+    await tester.pump(port.loadTimeout);
     await first;
     final second = port.load();
     await tester.pump();
@@ -120,7 +182,7 @@ void main() {
     final first = port.load();
     await tester.pump();
     final oldAd = adAt(0);
-    await tester.pump(const Duration(seconds: 30));
+    await tester.pump(port.loadTimeout);
     await first;
     final retry = port.load();
     await tester.pump();
@@ -160,7 +222,7 @@ void main() {
     ]);
 
     await loadAd(tester, id: 1);
-    await tester.pump(const Duration(seconds: 30));
+    await tester.pump(port.loadTimeout);
     expect(port.isReady, isTrue);
     expect(stage('loadFailed'), hasLength(1));
   });
@@ -174,7 +236,7 @@ void main() {
     allowed = false;
     ad.rewardedAdLoadCallback.onAdLoaded(ad);
     await loading;
-    await tester.pump(const Duration(seconds: 30));
+    await tester.pump(port.loadTimeout);
 
     expect(port.isReady, isFalse);
     expect(sdkCalls('disposeAd'), hasLength(1));
@@ -281,7 +343,7 @@ void main() {
     final loading = port.load();
     await tester.pump();
     await loading;
-    await tester.pump(const Duration(seconds: 30));
+    await tester.pump(port.loadTimeout);
 
     expect(events, [
       {'stage': 'loadRequested'},

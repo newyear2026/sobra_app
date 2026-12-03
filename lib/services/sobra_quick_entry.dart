@@ -123,6 +123,14 @@ abstract final class SobraQuickEntry {
       final preferences = await SharedPreferences.getInstance();
       if (preferences.getString(_defaultKey) != 'pending') return;
       await preferences.setString(_defaultKey, 'done');
+      // The evening reminder may already have asked after onboarding. Respect
+      // that answer rather than asking the same OS permission again on save.
+      if (preferences.getBool('sobra_daily_reminder_permission_offered') ==
+              true &&
+          await _channel.invokeMethod<bool>('needsQuickEntryPermission') ==
+              true) {
+        return;
+      }
       if (!enabled.value) await setEnabled(true);
     } on Object {
       // Same as above: the shortcut is a convenience, never a failed save.

@@ -329,6 +329,16 @@ class _LoginCopy {
   final String heroLabel;
 
   static _LoginCopy forLocale(Locale locale) => switch (locale.languageCode) {
+    'ar' => const _LoginCopy(
+      title: 'سجلّاتك معك\nأينما ذهبت',
+      body: 'اربط حساب Google لتتابع استخدام Sobrita عند تغيير هاتفك.',
+      googleButton: 'المتابعة باستخدام Google',
+      connecting: 'جارٍ الاتصال بـ Google…',
+      privacyNote: 'تُحفظ بيانات تسجيل الدخول وسجلّات الإنفاق بشكل منفصل.',
+      guestButton: 'البدء دون حساب',
+      dismissButton: 'ليس الآن',
+      heroLabel: 'يحمل ميتشي سجلّاته إلى هاتف جديد',
+    ),
     'ko' => const _LoginCopy(
       title: '내 기록,\n어디서든 그대로',
       body: '구글 계정에 연결하면 휴대폰이 바뀌어도\n지금의 Sobrita를 이어갈 수 있어요.',

@@ -589,6 +589,51 @@ void main() {
     expect(find.text('¡Quokka es tuyo!'), findsOneWidget);
   });
 
+  testWidgets(
+    'Axolotl reward progress survives reopening and unlocks on two ads',
+    (tester) async {
+      final entry = entryById('axolotl');
+      final store = await loadStore();
+      await pump(
+        tester,
+        store,
+        ads: await readyAds(store),
+        initialEntryId: entry.id,
+      );
+      expect(inDialog('Axolotl'), findsOneWidget);
+      expect(inDialog('Mira anuncios de recompensa · 0/2'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is CharacterSprite && widget.characterId == 'axolotl',
+        ),
+        findsWidgets,
+      );
+      await tester.tap(inDialog('VER ANUNCIO'));
+      await tester.pumpAndSettle();
+      expect(store.ownsCatalogEntry(entry), isFalse);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      final reopened = await loadStore();
+      expect(reopened.rewardedAdProgressFor(entry.id), 1);
+      await pump(
+        tester,
+        reopened,
+        ads: await readyAds(reopened),
+        initialEntryId: entry.id,
+      );
+      expect(inDialog('Mira anuncios de recompensa · 1/2'), findsOneWidget);
+      await tester.tap(inDialog('VER ANUNCIO'));
+      await tester.pumpAndSettle();
+      expect(find.text('¡Axolotl es tuyo!'), findsOneWidget);
+      expect(reopened.ownsCatalogEntry(entry), isTrue);
+      expect((await loadStore()).ownsCatalogEntry(entry), isTrue);
+      // Acquisition follows the existing flow; choosing happens in Decorate.
+      expect(reopened.characterId, 'michi');
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('Happy unlocks in the collection after two ads', (tester) async {
     final store = await loadStore();
     final entry = entryById('maltese');
@@ -778,6 +823,52 @@ void main() {
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(inDialog('Libros'), findsOneWidget);
     expect(store.rewardedAdProgressFor('decor-shelf-books'), 0);
+  });
+
+  testWidgets('cloud rug needs two rewards and keeps progress after reload', (
+    tester,
+  ) async {
+    final entry = entryById(RoomDecorAssets.cloudRugId);
+    final store = await loadStore();
+    await pump(
+      tester,
+      store,
+      ads: await readyAds(store),
+      initialEntryId: entry.id,
+    );
+    expect(inDialog('Tapete de nube'), findsOneWidget);
+    expect(inDialog('Mira anuncios de recompensa · 0/2'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName == RoomDecorAssets.cloudRug,
+      ),
+      findsWidgets,
+    );
+    await tester.tap(inDialog('VER ANUNCIO'));
+    await tester.pumpAndSettle();
+    expect(store.ownsCatalogEntry(entry), isFalse);
+    await tester.pumpWidget(const SizedBox.shrink());
+    final reopened = await loadStore();
+    expect(reopened.rewardedAdProgressFor(entry.id), 1);
+    await pump(
+      tester,
+      reopened,
+      ads: await readyAds(reopened),
+      initialEntryId: entry.id,
+    );
+    expect(inDialog('Mira anuncios de recompensa · 1/2'), findsOneWidget);
+    await tester.tap(inDialog('VER ANUNCIO'));
+    await tester.pumpAndSettle();
+    expect(reopened.ownsCatalogEntry(entry), isTrue);
+    expect((await loadStore()).ownsCatalogEntry(entry), isTrue);
+    expect(
+      reopened.roomDecorationsFor()[RoomSlot.rug],
+      RoomDecorAssets.defaultRugId,
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('new room items appear in Items with their own art', (

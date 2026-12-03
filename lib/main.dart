@@ -8,6 +8,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'l10n/generated/app_localizations.dart';
+import 'l10n/gulf_numbers.dart';
 import 'l10n/labels.dart';
 import 'l10n/costume_labels.dart';
 import 'data/catalog_preview_data.dart';
@@ -33,6 +34,7 @@ import 'services/native_ad_service.dart';
 import 'services/rewarded_ad_service.dart';
 import 'services/receipt_store.dart';
 import 'services/fixed_reminders.dart';
+import 'services/daily_reminder.dart';
 import 'services/seasonal_gift_reminder.dart';
 import 'services/sobra_quick_entry.dart';
 import 'services/sobra_widget_sync.dart';
@@ -62,6 +64,7 @@ Future<Widget> _initializeApp(
   ));
   await SobraWidgetSync.initialize(store);
   await SobraQuickEntry.initialize();
+  await DailyReminder.initialize(store);
   SobraFixedReminders.initialize(store);
   SeasonalGiftReminder.initialize(store);
   final receipts = ReceiptStore.forPlatform();
@@ -124,14 +127,16 @@ Future<Widget> _initializeApp(
           placement: NativeAdPlacement.home,
           graceDays: AdMobConfig.nativeGraceDays,
         );
+  final rewardedPort = adConsent == null
+      ? null
+      : AdMobRewardedAdPort(canRequestAds: () => adConsent.canRequestAds);
   final ads = RewardedAds(
-    port: adConsent == null
-        ? const UnavailableRewardedAdPort()
-        : AdMobRewardedAdPort(canRequestAds: () => adConsent.canRequestAds),
+    port: rewardedPort ?? const UnavailableRewardedAdPort(),
     store: store,
   );
   if (adConsent != null) {
     adConsent.addListener(() {
+      if (!adConsent.canRequestAds) rewardedPort!.invalidateForConsentChange();
       nativeAds!.setSdkReady(adConsent.canRequestAds);
       budgetNativeAds!.setSdkReady(adConsent.canRequestAds);
       homeNativeAds!.setSdkReady(adConsent.canRequestAds);
@@ -297,9 +302,15 @@ class _SobraAppState extends State<SobraApp> with WidgetsBindingObserver {
   }
 
   @override
+  void didChangeLocales(List<Locale>? locales) {
+    if (_languageCode == 'ar') setState(() {});
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       unawaited(widget.store.refreshForCurrentDate());
+      unawaited(DailyReminder.refresh());
       unawaited(widget.purchases?.refreshOnResume());
       _scheduleMidnightRefresh();
     }
@@ -329,12 +340,14 @@ class _SobraAppState extends State<SobraApp> with WidgetsBindingObserver {
           // A null locale hands the choice back to the phone. The list comes
           // from `SobraLanguage` so the picker and the app can never disagree
           // about which languages this build has.
-          locale: debugLocale == null
-              ? (_languageCode == null ? null : Locale(_languageCode!))
-              : Locale(debugLocale),
+          locale: SobraLanguage.explicitLocale(
+            debugLocale ?? _languageCode,
+            WidgetsBinding.instance.platformDispatcher.locale,
+          ),
           supportedLocales: SobraLanguage.supportedLocales,
+          localeListResolutionCallback: SobraLanguage.resolveLocales,
           localizationsDelegates: const [
-            AppLocalizations.delegate,
+            SobraLocalizationsDelegate(),
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -416,6 +429,7 @@ class _WidgetSyncLabelsState extends State<_WidgetSyncLabels> {
     SobraWidgetSync.localize(
       (MoneyMovement movement) => movementTitle(l10n, movement),
       SobraWidgetCopy(
+        region: l10n.gulfNumbers,
         todayLeft: l10n.homeTodayLeft,
         todayLeftShort: l10n.widgetTodayLeft,
         cycleBalance: l10n.homeCycleBalance,
@@ -424,6 +438,8 @@ class _WidgetSyncLabelsState extends State<_WidgetSyncLabels> {
         openApp: l10n.widgetOpenApp,
         registerExpense: l10n.widgetRegisterExpense,
         days: l10n.daysCount,
+        cycleLeft: (store, short) =>
+            storeCycleLeftLabel(l10n, store, short: short),
         characterDescription: (id, costumeId) {
           final name =
               CatalogPreviewData.characters
@@ -441,6 +457,7 @@ class _WidgetSyncLabelsState extends State<_WidgetSyncLabels> {
       ),
     );
     SobraFixedReminders.localize(l10n);
+    DailyReminder.localize(l10n);
     SeasonalGiftReminder.localize(l10n);
     SobraQuickEntry.copy = SobraQuickEntryCopy(
       question: l10n.quickEntryQuestion,

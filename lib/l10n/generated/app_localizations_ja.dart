@@ -762,6 +762,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get roomBlueCreamRug => '青とクリームのラグ';
 
   @override
+  String get roomCloudRug => '雲のラグ';
+
+  @override
   String get roomLaunchSofa => 'ベルベットソファ';
 
   @override
@@ -1039,6 +1042,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get currencyRegionEurope => 'ヨーロッパ';
+
+  @override
+  String get currencyRegionMiddleEast => '中東';
+
+  @override
+  String get currencyAed => 'UAEディルハム';
+
+  @override
+  String get currencySar => 'サウジアラビア・リヤル';
 
   @override
   String get currencyRegionAsiaPacific => 'アジア・オセアニア';
@@ -1341,11 +1353,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String homeOverBudget(String budget) {
     return 'このサイクルの予算$budgetをオーバーしました';
-  }
-
-  @override
-  String homeDailyLimit(String limit, String remaining) {
-    return '今日の上限$limit · サイクル残り$remaining';
   }
 
   @override
@@ -1731,7 +1738,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get registerWhatToDo => 'どうしますか？';
 
   @override
-  String get registerThisCycle => '今のサイクル';
+  String get registerThisCycle => '予算に追加';
 
   @override
   String get registerSaveIt => '貯金する';
@@ -2200,18 +2207,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get releaseNote1015Penguin => 'Penguinがコレクションに登場。一度の購入で仲間になります。';
-
-  @override
-  String get releaseNote1015Ads => 'リワード広告の読み込みと安定性を改善しました。';
-
-  @override
-  String get releaseNote1016Costumes => '仲間たちの季節の衣装が12着届きました。11月3日まで無料で受け取れます。';
-
-  @override
-  String get releaseNote1016Keeps => '受け取った衣装はずっと使えます。';
-
-  @override
   String get releaseNote1017Delete => '支出の編集画面からも、そのまま削除できるようになりました。';
 
   @override
@@ -2407,11 +2402,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String fixedLastTime(String amount) {
     return '前回：$amount';
-  }
-
-  @override
-  String fixedTodayUnchanged(String amount) {
-    return '今日使えるお金は$amountのままです。';
   }
 
   @override
@@ -2685,6 +2675,71 @@ class AppLocalizationsJa extends AppLocalizations {
   String costumeDescription(String character, String costume) {
     return '$costumeの衣装の$character';
   }
+
+  @override
+  String get releaseTourChristmasOffer =>
+      '2026年11月30日から12月31日まで、クリスマス衣装13着を広告の視聴なしでまとめて無料で受け取れます。';
+
+  @override
+  String get releaseTourChristmasHomeTitle => 'ミルをクリスマスの装いに';
+
+  @override
+  String releaseTourChristmasChoose(String action) {
+    return 'コレクションで仲間にしたキャラクターを選び、「$action」をタップします。';
+  }
+
+  @override
+  String releaseTourChristmasWear(String action) {
+    return '好きな衣装を選んで「$action」をタップします。';
+  }
+
+  @override
+  String get releaseTourChristmasHome => 'ホームでも、仲間が新しい衣装で動く姿を楽しめます。';
+
+  @override
+  String get christmasGiftTitle => 'クリスマスの衣装プレゼント';
+
+  @override
+  String get christmasGiftClaim => 'クリスマス衣装を無料で受け取る';
+
+  @override
+  String get costumeSanta => 'サンタ';
+
+  @override
+  String get costumeHollyBeret => 'ヒイラギのリースとベレー帽';
+
+  @override
+  String get costumeNutcracker => 'くるみ割り人形';
+
+  @override
+  String get costumeChristmasPresent => 'クリスマスプレゼント';
+
+  @override
+  String get costumeReindeer => '赤鼻のトナカイ';
+
+  @override
+  String get costumeChristmasTree => 'クリスマスツリー';
+
+  @override
+  String get costumeGiftElf => 'プレゼントの妖精';
+
+  @override
+  String get costumeChristmasPost => 'クリスマスの郵便屋さん';
+
+  @override
+  String get costumeSnowFairy => '雪の結晶の妖精';
+
+  @override
+  String get costumeCaroler => '聖歌隊';
+
+  @override
+  String get costumeCocoaSweater => 'ココア色のセーター';
+
+  @override
+  String get costumeSnowman => '小さな雪だるま';
+
+  @override
+  String get costumeStarlight => 'クリスマスの星明かり';
 
   @override
   String get seasonalGiftTitle => '季節のプレゼント';
@@ -3143,4 +3198,351 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get goalCycleDetails => '締めの結果を詳しく見る';
+
+  @override
+  String get goalItemsType => '複数の買いたいもの';
+
+  @override
+  String get goalItemsDescription => 'ひとつの目標で複数の買い物に備えます。';
+
+  @override
+  String get goalItemsTitle => '買うもの';
+
+  @override
+  String get goalItemAdd => '追加';
+
+  @override
+  String get goalItemName => '名前';
+
+  @override
+  String get goalItemPrice => '予定金額';
+
+  @override
+  String get goalItemsOrder => '順番を変更';
+
+  @override
+  String get goalItemsOrderHint => '上のものから順番に貯めます。';
+
+  @override
+  String get goalItemReady => '購入可能';
+
+  @override
+  String get goalItemWaiting => '待機中';
+
+  @override
+  String get goalItemPurchased => '購入済み';
+
+  @override
+  String get goalItemView => '商品を見る';
+
+  @override
+  String get goalItemRecord => '購入を記録';
+
+  @override
+  String get goalItemsRemainingFunds => '残りの目標資金';
+
+  @override
+  String get goalItemsSpent => '購入した金額';
+
+  @override
+  String get goalItemsProgressHint => '進捗には購入済みの金額も含まれます。';
+
+  @override
+  String get goalItemsLedgerHint =>
+      '目標の支出として記録します。今日の生活費と今期の予算は変わりません。再入力は不要です。';
+
+  @override
+  String get goalItemsViewLedger => '取引を見る';
+
+  @override
+  String get goalItemsManual => '金額を直接入力';
+
+  @override
+  String get goalItemRemoveTitle => 'この項目を削除しますか？';
+
+  @override
+  String get goalItemRemoveBody => '目標額が変わります。貯めたお金は目標に残ります。';
+
+  @override
+  String goalItemsCount(int count) {
+    return '$count個';
+  }
+
+  @override
+  String goalItemsPurchasedCount(int count) {
+    return '$count個購入済み';
+  }
+
+  @override
+  String goalItemShort(String amount) {
+    return 'あと$amount';
+  }
+
+  @override
+  String goalItemsTotal(String amount) {
+    return '目標合計: $amount';
+  }
+
+  @override
+  String get goalItemsAddRequired => 'ひとつ以上追加してください。';
+
+  @override
+  String goalItemsPurchaseSaved(String name) {
+    return '購入を記録しました: $name';
+  }
+
+  @override
+  String goalItemsOriginalPrice(String amount) {
+    return '予定金額: $amount';
+  }
+
+  @override
+  String get goalItemsPurchaseConfirm => '購入を記録する';
+
+  @override
+  String get goalItemsLimit => '目標ごとに100個までです。';
+
+  @override
+  String get goalItemMoveUp => '上へ';
+
+  @override
+  String get goalItemMoveDown => '下へ';
+
+  @override
+  String get releaseNote1020Goals =>
+      'ひとつの目標に複数のアイテムを追加して、順番や購入履歴、残りの金額を確認できるようになりました。';
+
+  @override
+  String get releaseNote1020Companion =>
+      'ウーパールーパーと雲のラグが登場。それぞれ広告を2回見ると、ずっと使えます。';
+
+  @override
+  String get releaseTourGoalsTitle => 'ほしいものを\nひとつの目標に';
+
+  @override
+  String get releaseTourGoalsOrder => 'アイテムを追加して順番を決めよう';
+
+  @override
+  String get releaseTourGoalsTrack => '購入履歴と残りの金額を確認しよう';
+
+  @override
+  String get releaseTourGoalsHint => 'マイ目標からアイテムを追加してみよう';
+
+  @override
+  String get releaseTourCompanionTitle => '新しい仲間と\nお部屋を飾ろう';
+
+  @override
+  String get releaseTourAxolotl => 'ウーパールーパー · 新しいキャラクター';
+
+  @override
+  String get releaseTourCloudRug => '雲のラグ · 新しいインテリア';
+
+  @override
+  String get releaseTourUnlockHint => 'それぞれ広告を2回見ると、ずっと使えます';
+
+  @override
+  String get releaseTourHeadphones => 'ヘッドホン';
+
+  @override
+  String get releaseTourBook => '本';
+
+  @override
+  String get releaseTourBag => 'リュック';
+
+  @override
+  String get releaseTourNext => '次へ';
+
+  @override
+  String get releaseTourView => '画像で見る';
+
+  @override
+  String releaseTourPage(int page, int total) {
+    return '$totalページ中$pageページ';
+  }
+
+  @override
+  String get dailyReminderTitle => '今日はどんな一日だった？';
+
+  @override
+  String get dailyReminderBody => '使ったお金を一緒に記録しようか？';
+
+  @override
+  String get dailyReminderEncouragement => 'ひとつ記録するだけで十分だよ';
+
+  @override
+  String get dailyReminderRecord => '今日の記録をつける';
+
+  @override
+  String get dailyReminderLater => 'あとで';
+
+  @override
+  String get settingsDailyReminder => '夜の記録リマインダー';
+
+  @override
+  String get settingsDailyReminderHint => '端末の時刻で毎日20:30。すでに記録した日は通知しません。';
+
+  @override
+  String get dailyReminderDenied => '端末の設定でSobritaの通知を許可してください。';
+
+  @override
+  String get homeLeftMonthly => '今月の残り';
+
+  @override
+  String get homeLeftSemiMonthly => 'この半月の残り';
+
+  @override
+  String get homeLeftBiweekly => 'この2週間の残り';
+
+  @override
+  String get homeLeftWeekly => '今週の残り';
+
+  @override
+  String homeLeftUntil(String date) {
+    return '$dateまでの残り';
+  }
+
+  @override
+  String get homeLeftShortMonthly => '今月';
+
+  @override
+  String get homeLeftShortSemiMonthly => 'この半月';
+
+  @override
+  String get homeLeftShortBiweekly => 'この2週間';
+
+  @override
+  String get homeLeftShortWeekly => '今週';
+
+  @override
+  String homeLeftShortUntil(String date) {
+    return '$dateまで';
+  }
+
+  @override
+  String homeBudgetSpent(String spent, String budget) {
+    return '予算$budgetのうち$spent使用';
+  }
+
+  @override
+  String homeCycleEnds(String date, String days) {
+    return '$dateまで・$days';
+  }
+
+  @override
+  String get homeTodayTile => '今日使えるお金';
+
+  @override
+  String homeTodayLimitSpent(String limit, String spent) {
+    return '今日の上限$limit・$spent使用';
+  }
+
+  @override
+  String homeTodayLimitOnly(String limit) {
+    return '今日の上限$limit';
+  }
+
+  @override
+  String homeTodayRefill(String amount) {
+    return '明日は$amountに戻ります';
+  }
+
+  @override
+  String get homeTodayLastDay => '今日がサイクル最終日です';
+
+  @override
+  String get homeSavedTile => '今回の貯金';
+
+  @override
+  String homeSavedGoal(String percent) {
+    return '目標の$percent%';
+  }
+
+  @override
+  String get homeSavedHint => '貯金に回した収入';
+
+  @override
+  String homeProjectionPending(String date) {
+    return '締めの見込みは$dateから表示します';
+  }
+
+  @override
+  String get homeProjectionPendingWhy => 'もう少し記録がたまると正確になります。';
+
+  @override
+  String homeFixedPaid(String amount) {
+    return '今回払った固定費 $amount';
+  }
+
+  @override
+  String get homeNewCycleTitle => '新しいサイクルが始まりました';
+
+  @override
+  String homeNewCycleLeft(String amount) {
+    return '前回は$amount残して締めました。';
+  }
+
+  @override
+  String homeNewCycleOver(String amount) {
+    return '前回は予算を$amount超えて締めました。';
+  }
+
+  @override
+  String savedExpenseToast(String amount) {
+    return '支出$amountを記録しました';
+  }
+
+  @override
+  String savedLeftChange(String label, String from, String to) {
+    return '$label $fromから$toに';
+  }
+
+  @override
+  String savedFixedSame(String amount) {
+    return '固定費なので残り($amount)は変わりません';
+  }
+
+  @override
+  String savedIncomeBudgetToast(String amount) {
+    return '予算に$amountを追加しました';
+  }
+
+  @override
+  String savedIncomeSavingsToast(String amount) {
+    return '$amountを貯金しました';
+  }
+
+  @override
+  String budgetChange(String from, String to) {
+    return '予算 $fromから$toに';
+  }
+
+  @override
+  String savingsChange(String from, String to) {
+    return '今回の貯金 $fromから$toに';
+  }
+
+  @override
+  String goalPercentChange(String from, String to) {
+    return '目標 $from%から$to%に';
+  }
+
+  @override
+  String get registerAddToBudget => '予算に追加';
+
+  @override
+  String get registerAddToBudgetHint => '今回使えるお金が増えます';
+
+  @override
+  String get registerPutInSavings => '貯金する';
+
+  @override
+  String get registerPutInSavingsHint => '予算はそのまま、貯金にたまります';
+
+  @override
+  String get registerSaveIncome => '収入を記録';
+
+  @override
+  String goalStartingSuggest(String amount) {
+    return '今回すでに貯金した$amountを入れる';
+  }
 }

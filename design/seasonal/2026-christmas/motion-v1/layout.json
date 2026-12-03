@@ -1,0 +1,709 @@
+{
+  "frameWidth": 320,
+  "frameHeight": 360,
+  "columns": 4,
+  "characters": [
+    {
+      "id": "michi",
+      "label": "미치 · 산타",
+      "roles": {
+        "idle": {
+          "file": "sheets/michi/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/michi/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/michi/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/michi/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/michi/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/michi/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "poodle",
+      "label": "미루 · 리스와 베레모",
+      "roles": {
+        "idle": {
+          "file": "sheets/poodle/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/poodle/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/poodle/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/poodle/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/poodle/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/poodle/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "schnauzer",
+      "label": "요시 · 호두까기 병정",
+      "roles": {
+        "idle": {
+          "file": "sheets/schnauzer/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/schnauzer/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/schnauzer/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/schnauzer/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/schnauzer/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/schnauzer/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "guinea-pig",
+      "label": "쿠키 · 크리스마스 선물",
+      "roles": {
+        "idle": {
+          "file": "sheets/guinea-pig/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/guinea-pig/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/guinea-pig/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/guinea-pig/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/guinea-pig/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/guinea-pig/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "capybara",
+      "label": "트란키 · 루돌프",
+      "roles": {
+        "idle": {
+          "file": "sheets/capybara/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/capybara/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/capybara/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/capybara/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/capybara/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/capybara/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "alpaca",
+      "label": "라나 · 크리스마스 트리",
+      "roles": {
+        "idle": {
+          "file": "sheets/alpaca/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/alpaca/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/alpaca/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/alpaca/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/alpaca/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/alpaca/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "raccoon",
+      "label": "반디 · 선물 엘프",
+      "roles": {
+        "idle": {
+          "file": "sheets/raccoon/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/raccoon/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/raccoon/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/raccoon/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/raccoon/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/raccoon/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "platypus",
+      "label": "피코 · 크리스마스 우체부",
+      "roles": {
+        "idle": {
+          "file": "sheets/platypus/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/platypus/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/platypus/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/platypus/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/platypus/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/platypus/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "rabbit",
+      "label": "버니 · 눈꽃 요정",
+      "roles": {
+        "idle": {
+          "file": "sheets/rabbit/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/rabbit/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/rabbit/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/rabbit/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/rabbit/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/rabbit/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "penguin",
+      "label": "펭귄 · 캐럴 합창단",
+      "roles": {
+        "idle": {
+          "file": "sheets/penguin/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/penguin/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/penguin/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/penguin/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/penguin/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/penguin/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "quokka",
+      "label": "쿼카 · 코코아 니트",
+      "roles": {
+        "idle": {
+          "file": "sheets/quokka/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/quokka/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/quokka/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/quokka/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/quokka/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/quokka/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "maltese",
+      "label": "해피 · 꼬마 눈사람",
+      "roles": {
+        "idle": {
+          "file": "sheets/maltese/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/maltese/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/maltese/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/maltese/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/maltese/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/maltese/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    },
+    {
+      "id": "axolotl",
+      "label": "아홀로틀 · 크리스마스 별빛",
+      "roles": {
+        "idle": {
+          "file": "sheets/axolotl/idle-8.webp",
+          "frameCount": 8,
+          "durationMs": 2800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "activity": {
+          "file": "sheets/axolotl/activity-12.webp",
+          "frameCount": 12,
+          "durationMs": 1800,
+          "posterFrame": 0,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "processing": {
+          "file": "sheets/axolotl/processing-12.webp",
+          "frameCount": 12,
+          "durationMs": 3600,
+          "posterFrame": 7,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "positive": {
+          "file": "sheets/axolotl/positive-12.webp",
+          "frameCount": 12,
+          "durationMs": 4000,
+          "posterFrame": 6,
+          "loop": true,
+          "landingFrameStart": null
+        },
+        "success": {
+          "file": "sheets/axolotl/success-12.webp",
+          "frameCount": 12,
+          "durationMs": 2200,
+          "posterFrame": 5,
+          "loop": false,
+          "landingFrameStart": 10
+        },
+        "warning": {
+          "file": "sheets/axolotl/warning-8.webp",
+          "frameCount": 8,
+          "durationMs": 1600,
+          "posterFrame": 7,
+          "loop": false,
+          "landingFrameStart": null
+        }
+      }
+    }
+  ]
+}

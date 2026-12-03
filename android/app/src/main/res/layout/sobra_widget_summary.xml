@@ -5,9 +5,9 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_background_wide"
     android:contentDescription="@string/widget_summary_description"
-    android:paddingLeft="15dp"
+    android:paddingStart="15dp"
     android:paddingTop="10dp"
-    android:paddingRight="17dp"
+    android:paddingEnd="17dp"
     android:paddingBottom="13dp">
 
     <LinearLayout
@@ -25,7 +25,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginRight="4dp"
+                android:layout_marginEnd="4dp"
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="vertical">
@@ -70,7 +70,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="3dp"
+                        android:layout_marginStart="3dp"
                         android:id="@+id/currency_code"
                         android:layout_marginBottom="3dp"
                         android:fontFamily="@font/pixelify_sans"
@@ -136,7 +136,7 @@
                 android:id="@+id/days_remaining"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
                 android:fontFamily="@font/pixelify_sans"
                 android:includeFontPadding="false"
                 android:maxLines="1"

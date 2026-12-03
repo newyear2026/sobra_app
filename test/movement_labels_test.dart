@@ -273,7 +273,9 @@ void main() {
       await tester.pump();
 
       expect(updates.last['movement1Title'], 'Comida');
-      expect(updates.last['todayLeftText'], 'Hoy te queda');
+      // Named after the schedule, as Inicio's headline is; a schedule with
+      // no fixed payday is named by the cycle's last day.
+      expect(updates.last['todayLeftText'], 'Te queda hasta el 15 sep');
       expect(updates.last['registerExpenseText'], 'Registrar gasto');
     });
   });

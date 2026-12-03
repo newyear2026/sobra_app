@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import '../l10n/labels.dart';
+import '../models/cycle_record.dart';
 import '../models/recurring_expense.dart';
 import '../models/room_design.dart';
 import '../services/app_telemetry.dart';
@@ -14,6 +15,7 @@ import '../widgets/cat_sprite.dart';
 import '../widgets/fixed_expenses.dart';
 import '../widgets/gamification_ui.dart';
 import '../widgets/pixel_ui.dart';
+import '../widgets/projection_pending_note.dart';
 import '../widgets/room_scene.dart';
 import '../widgets/room_time_of_day_builder.dart';
 import '../widgets/starter_friend.dart';
@@ -184,8 +186,16 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 18),
+                if (store.justClosedCycle case final closed?) ...[
+                  _NewCycleCard(record: closed),
+                  const SizedBox(height: 14),
+                ],
+                // The headline is the cycle's money, named after the pay
+                // schedule. It used to be today's slice, which stops at zero
+                // the moment a day runs out, and a Play review read that
+                // frozen zero as expenses never coming off the month.
                 Text(
-                  overCycleBudget ? l10n.homeCycleBalance : l10n.homeTodayLeft,
+                  storeCycleLeftLabel(l10n, store),
                   style: textTheme.titleSmall,
                 ),
                 const SizedBox(height: 4),
@@ -203,10 +213,11 @@ class HomeScreen extends StatelessWidget {
                   _BudgetQuest(onTap: () => shell.select(AppTab.budget)),
                 ] else ...[
                   FittedBox(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      formatMoney(currency, store.todayRemainingCentavos),
+                      l10n.money(currency, store.remainingBudgetCentavos),
+                      key: const ValueKey('home-cycle-left'),
                       style: textTheme.displayLarge?.copyWith(
                         color: overCycleBudget
                             ? AppColors.dangerInk
@@ -214,44 +225,86 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 8),
+                  SegmentedProgress(
+                    value: store.budgetProgress,
+                    danger: overCycleBudget,
+                  ),
                   const SizedBox(height: 6),
-                  // Whichever figure the headline carries, the other one goes
-                  // right under it: a zero day is only readable next to the
-                  // limit it ran out of, and a deficit next to the budget it
-                  // came from.
-                  Text(
-                    overCycleBudget
-                        ? l10n.homeOverBudget(
-                            formatMoney(
-                              currency,
-                              store.totalBudgetCentavos,
-                              showCode: false,
-                            ),
-                          )
-                        : l10n.homeDailyLimit(
-                            formatMoney(
-                              currency,
-                              store.dailyAllowanceCentavos,
-                              showCode: false,
-                            ),
-                            formatMoney(
-                              currency,
-                              store.remainingBudgetCentavos,
-                              showCode: false,
-                            ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          overCycleBudget
+                              ? l10n.homeOverBudget(
+                                  l10n.money(
+                                    currency,
+                                    store.totalBudgetCentavos,
+                                    showCode: false,
+                                  ),
+                                )
+                              : l10n.homeBudgetSpent(
+                                  l10n.money(
+                                    currency,
+                                    store.totalSpentCentavos,
+                                    showCode: false,
+                                  ),
+                                  l10n.money(
+                                    currency,
+                                    store.totalBudgetCentavos,
+                                    showCode: false,
+                                  ),
+                                ),
+                          style: textTheme.bodySmall?.copyWith(
+                            color: overCycleBudget
+                                ? AppColors.dangerInk
+                                : AppColors.muted,
                           ),
-                    style: textTheme.bodySmall?.copyWith(
-                      color: overCycleBudget
-                          ? AppColors.dangerInk
-                          : AppColors.muted,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      // Flexible: on a small phone under large text the two
+                      // lines share the row and wrap rather than overflow.
+                      Flexible(
+                        child: Text(
+                          l10n.homeCycleEnds(
+                            shortCycleDate(l10n, store.cycleEnd),
+                            l10n.daysCount(store.daysRemaining),
+                          ),
+                          textAlign: TextAlign.end,
+                          style: textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: _TodayTile(store: store)),
+                        const SizedBox(width: 10),
+                        Expanded(child: _SavedTile(store: store)),
+                      ],
                     ),
                   ),
                   // Over budget, the line above already is the cycle's end;
                   // a projection of the same deficit would only repeat it.
                   if (!overCycleBudget) ...[
                     const SizedBox(height: 12),
-                    _HomeProjection(
-                      store: store,
+                    if (store.isProjectionReady)
+                      _HomeProjection(
+                        store: store,
+                        onTap: () => shell.select(AppTab.budget),
+                      )
+                    else
+                      ProjectionPendingNote(store: store),
+                  ],
+                  if (store.cycleFixedPaidCentavos > 0) ...[
+                    const SizedBox(height: 10),
+                    _FixedPaidLine(
+                      amountCentavos: store.cycleFixedPaidCentavos,
                       onTap: () => shell.select(AppTab.budget),
                     ),
                   ],
@@ -364,62 +417,31 @@ class HomeScreen extends StatelessWidget {
                     null => null,
                   },
                 ),
-                const SizedBox(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(l10n.homeCycleProgress, style: textTheme.titleSmall),
-                    Text(
-                      l10n.daysCount(store.daysRemaining),
-                      style: textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                // The bar is a share of the budget, so it has nothing to fill
-                // without one. Days remaining and what was spent are both
-                // true either way, and they stay.
-                if (hasBudget) ...[
-                  SegmentedProgress(
-                    value: store.budgetProgress,
-                    danger: store.budgetProgress > 1,
-                  ),
-                  const SizedBox(height: 8),
+                // With a budget, the cycle bar and its figures sit under the
+                // headline. Without one there is no bar to fill, but days
+                // remaining and what was spent are true either way.
+                if (!hasBudget) ...[
+                  const SizedBox(height: 20),
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(
-                        child: _BudgetFigure(
-                          label: l10n.budget,
-                          value: formatMoney(
-                            currency,
-                            store.totalBudgetCentavos,
-                            showCode: false,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _BudgetFigure(
-                          label: l10n.spent,
-                          value: formatMoney(
-                            currency,
-                            store.totalSpentCentavos,
-                            showCode: false,
-                          ),
-                          alignEnd: true,
-                        ),
+                      Text(l10n.homeCycleProgress, style: textTheme.titleSmall),
+                      Text(
+                        l10n.daysCount(store.daysRemaining),
+                        style: textTheme.bodySmall,
                       ),
                     ],
                   ),
-                ] else
+                  const SizedBox(height: 8),
                   _BudgetFigure(
                     label: l10n.spent,
-                    value: formatMoney(
+                    value: l10n.money(
                       currency,
                       store.totalSpentCentavos,
                       showCode: false,
                     ),
                   ),
+                ],
                 const SizedBox(height: 18),
                 Row(
                   children: [
@@ -469,11 +491,7 @@ class _HomeProjection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final projected = store.projectedRemainderCentavos;
-    final amount = formatMoney(
-      store.currency,
-      projected.abs(),
-      showCode: false,
-    );
+    final amount = l10n.money(store.currency, projected.abs(), showCode: false);
     return PixelCard(
       elevation: PixelElevation.none,
       color: AppColors.cashSoft,
@@ -509,6 +527,208 @@ class _HomeProjection extends StatelessWidget {
             ),
           ),
           const Icon(Icons.chevron_right, color: AppColors.cashInk),
+        ],
+      ),
+    );
+  }
+}
+
+/// What can still be spent today, beside the cycle's figure.
+///
+/// The headline moved to the cycle, but the daily slice is still how the
+/// app paces a cycle, so it keeps a tile of its own. A spent day says when
+/// the money comes back rather than sitting at zero.
+class _TodayTile extends StatelessWidget {
+  const _TodayTile({required this.store});
+
+  final SobraStore store;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final currency = store.currency;
+    String money(int centavos) =>
+        l10n.money(currency, centavos, showCode: false);
+    // Over budget [SobraStore.todayRemainingCentavos] carries the cycle's
+    // deficit, which the headline already shows; the day itself has nothing.
+    final left = store.remainingBudgetCentavos < 0
+        ? 0
+        : store.todayRemainingCentavos;
+    final limit = money(store.dailyAllowanceCentavos);
+    final tomorrow = store.tomorrowAllowanceCentavos;
+    final note = switch (left) {
+      > 0 when store.spentTodayCentavos > 0 => l10n.homeTodayLimitSpent(
+        limit,
+        money(store.spentTodayCentavos),
+      ),
+      > 0 => l10n.homeTodayLimitOnly(limit),
+      _ when tomorrow == null => l10n.homeTodayLastDay,
+      _ when tomorrow > 0 => l10n.homeTodayRefill(money(tomorrow)),
+      _ => l10n.homeTodayLimitSpent(limit, money(store.spentTodayCentavos)),
+    };
+    return _HomeTile(
+      key: const ValueKey('home-today-tile'),
+      title: l10n.homeTodayTile,
+      value: money(left),
+      note: note,
+      ink: AppColors.cashInk,
+      fill: AppColors.cashSoft,
+    );
+  }
+}
+
+/// Income put into savings this cycle, and the goal it fills.
+///
+/// Savings never touch the budget, so before this they showed up nowhere on
+/// Inicio, and a reviewer who put extra income aside concluded it had not
+/// been added to their savings at all.
+class _SavedTile extends StatelessWidget {
+  const _SavedTile({required this.store});
+
+  final SobraStore store;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final percent = store.savingsGoalPercentWith(0);
+    return _HomeTile(
+      key: const ValueKey('home-saved-tile'),
+      title: l10n.homeSavedTile,
+      value: l10n.money(
+        store.currency,
+        store.savedThisCycleCentavos,
+        showCode: false,
+      ),
+      note: percent == null
+          ? l10n.homeSavedHint
+          : l10n.homeSavedGoal(l10n.displayDigits('$percent')),
+      ink: AppColors.tealInk,
+      fill: AppColors.tealSoft,
+    );
+  }
+}
+
+class _HomeTile extends StatelessWidget {
+  const _HomeTile({
+    super.key,
+    required this.title,
+    required this.value,
+    required this.note,
+    required this.ink,
+    required this.fill,
+  });
+
+  final String title;
+  final String value;
+  final String note;
+  final Color ink;
+  final Color fill;
+
+  @override
+  Widget build(BuildContext context) {
+    return PixelCard(
+      elevation: PixelElevation.none,
+      color: fill,
+      borderColor: ink,
+      padding: const EdgeInsets.fromLTRB(11, 9, 11, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: pixelText(size: 12, bold: true, color: ink)),
+          const SizedBox(height: 2),
+          FittedBox(
+            alignment: AlignmentDirectional.centerStart,
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value,
+              style: pixelText(size: 26, bold: true, color: ink),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            note,
+            style: pixelText(size: 12, color: AppColors.muted, height: 1.35),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Fixed payments made this cycle, which never move the figures above.
+///
+/// Paying rent is meant to leave the budget alone, but with nothing on screen
+/// recording it, a payment that changed no number looked like one that was
+/// never saved.
+class _FixedPaidLine extends StatelessWidget {
+  const _FixedPaidLine({required this.amountCentavos, required this.onTap});
+
+  final int amountCentavos;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final store = SobraScope.of(context);
+    return PixelCard(
+      key: const ValueKey('home-fixed-paid'),
+      elevation: PixelElevation.none,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      onTap: onTap,
+      child: Row(
+        children: [
+          const Icon(Icons.push_pin_outlined, color: AppColors.violet),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              l10n.homeFixedPaid(
+                l10n.money(store.currency, amountCentavos, showCode: false),
+              ),
+              style: pixelText(size: 13, bold: true),
+            ),
+          ),
+          const Icon(Icons.chevron_right, color: AppColors.muted),
+        ],
+      ),
+    );
+  }
+}
+
+/// How the cycle that just closed ended, on the first day of the next one.
+///
+/// The headline refills to the whole budget overnight. Without a word about
+/// the cycle before, that jump looks like the old expenses disappearing.
+class _NewCycleCard extends StatelessWidget {
+  const _NewCycleCard({required this.record});
+
+  final CycleRecord record;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final store = SobraScope.of(context);
+    final result = record.resultCentavos;
+    final amount = l10n.money(store.currency, result.abs(), showCode: false);
+    return PixelCard(
+      key: const ValueKey('home-new-cycle'),
+      elevation: PixelElevation.none,
+      color: AppColors.tealSoft,
+      borderColor: AppColors.tealInk,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.homeNewCycleTitle,
+            style: pixelText(size: 15, bold: true, color: AppColors.tealInk),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            result >= 0
+                ? l10n.homeNewCycleLeft(amount)
+                : l10n.homeNewCycleOver(amount),
+            style: pixelText(size: 13, height: 1.4),
+          ),
         ],
       ),
     );
@@ -607,20 +827,15 @@ class _HomeRoomCard extends StatelessWidget {
   }
 }
 
-/// One half of the budget line under the progress bar.
+/// What was spent, under the cycle line of a budget-less Inicio.
 ///
-/// The label stays quiet and the number takes the ink, so the pair reads at a
-/// glance without either half dropping under the minimum legible size.
+/// The label stays quiet and the number takes the ink, so it reads at a
+/// glance without dropping under the minimum legible size.
 class _BudgetFigure extends StatelessWidget {
-  const _BudgetFigure({
-    required this.label,
-    required this.value,
-    this.alignEnd = false,
-  });
+  const _BudgetFigure({required this.label, required this.value});
 
   final String label;
   final String value;
-  final bool alignEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -636,7 +851,6 @@ class _BudgetFigure extends StatelessWidget {
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      textAlign: alignEnd ? TextAlign.end : TextAlign.start,
     );
   }
 }

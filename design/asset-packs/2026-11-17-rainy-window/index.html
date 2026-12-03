@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobrita · 비 오는 창가 제작 원본</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#202845;font:15px/1.55 system-ui,-apple-system,sans-serif}main{max-width:1260px;margin:auto;padding:36px}h1{font-size:32px;letter-spacing:-1px;margin:4px 0 8px}h2{font-size:20px;margin:0 0 16px}p{margin:8px 0;color:#5e6479}.eyebrow{color:#087d77;font-size:12px;font-weight:800;letter-spacing:2px}.layout{display:grid;grid-template-columns:440px 1fr;gap:32px;margin-top:28px}.room{position:relative;width:100%;aspect-ratio:2/3;background-size:cover;background-position:center;overflow:hidden;border:2px solid #24304b;border-radius:5px}.placed{position:absolute;pointer-events:none}.crop{position:relative;overflow:hidden}.crop img{position:absolute;max-width:none}.figure{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.figures{display:flex;justify-content:space-around;align-items:flex-end;gap:12px;padding:20px 0;border-bottom:1px solid #ded9cc}.small{font-size:12px;color:#777d8b}.asset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.asset{display:flex;flex-direction:column;align-items:center;justify-content:end;min-height:160px;text-align:center}.asset-preview{height:105px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}.asset a{color:#087d77;font-size:13px;font-weight:700}button{background:#e7ede4;border:1px solid #a2b6b1;border-radius:6px;padding:7px 14px;font:inherit;color:#173c3b;cursor:pointer}.controls{display:flex;gap:8px;margin-bottom:12px}.controls button.active{background:#087d77;color:white;border-color:#087d77}.comparison{border:1px solid #e0dbce;border-radius:8px;padding:18px;background:#fffdf7}.swatches{display:flex;justify-content:space-around;align-items:end;background:#202845;margin-top:14px;padding:20px;border-radius:6px}.note{margin-top:18px;font-size:13px}.caption{margin-top:8px;font-size:13px}.downloads{margin-top:28px;border-top:1px solid #ded9cc;padding-top:18px;display:flex;gap:20px;flex-wrap:wrap}.downloads a{color:#087d77}@media(max-width:940px){.layout{grid-template-columns:1fr}.room-wrap{max-width:440px;margin:auto}main{padding:22px}.figures{gap:4px}.asset-grid{gap:8px}}
+</style>
+<main><div class="eyebrow">SOBRITA · ASSET PACK</div><h1>비 오는 창가 · 제작 원본</h1>
+<p>아홀로틀과 소품 3종 · 기존 작화 비교 · 투명 PNG</p>
+<div class="layout">
+<div class="room-wrap"><h2>기존 방에 배치한 미리보기</h2><div class="controls"><button data-theme="day" class="active">낮</button><button data-theme="night">밤</button></div><div id="room" class="room"></div><p class="caption">현재 Casa clara 배경과 원형 테이블을 사용한 정적 배치 예시입니다.</p></div>
+<div><h2>기존 캐릭터와 작화 비교</h2><div class="comparison"><div class="figures" id="large-comparison"></div><p class="small">공통 프레임의 안전 여백에 맞춰 표시 · 실제 원본 이미지 사용</p><div class="figures" id="small-comparison"></div><p class="small">112px 프레임 축소 비교 · 눈, 목걸이, 아가미 실루엣 확인</p><div class="swatches" id="dark-comparison"></div><p class="small">어두운 바탕에서 투명 배경과 테두리 확인</p></div>
+<div class="asset-grid" id="assets"></div><p class="note">캐릭터는 기존 원화의 금빛 눈·청록색 목걸이·남색 외곽선을 맞췄습니다. 소품은 기존 가구의 픽셀 윤곽과 명암을 기준으로 제작했습니다.</p>
+</div></div>
+<div class="downloads"><a href="README.md">제작·검수 기록</a><a href="generation-prompts.json">생성 프롬프트</a><a href="validation.json">파일 검증 정보</a></div>
+<p class="small">정적 원화와 소품 원본입니다. 캐릭터 애니메이션 및 앱 카탈로그 연결은 별도 단계입니다.</p>
+</main>
+<script>
+const ROOT='../../../';
+const sources={
+axolotl:{path:'design/characters/axolotl/base-v1.png',size:[1254,1254],box:[56,61,1165,1174],name:'아홀로틀 · 신규'},
+michi:{path:'design/characters/michi/base-v2.png',size:[1254,1254],box:[234,28,1101,1206],name:'Michi · 기존'},
+capybara:{path:'design/characters/capybara/base-v1.png',size:[1306,1205],box:[257,170,1096,1094],name:'카피바라 · 기존'},
+rug:{path:'design/rooms/rainy_window/items/cloud_rug-v1.png',size:[1774,887],box:[62,213,1712,695],name:'구름 러그'},
+mobile:{path:'design/rooms/rainy_window/items/raindrop_mobile-v1.png',size:[1254,1254],box:[279,61,975,1193],name:'빗방울 모빌'},
+lamp:{path:'design/rooms/rainy_window/items/mushroom_lamp-v1.png',size:[1254,1254],box:[179,203,1076,1094],name:'버섯 무드등'},
+table:{path:'assets/rooms/shared_items/round_side_table.webp',size:[1230,1278],box:[147,273,1083,1084],name:'기존 원형 테이블'}
+};
+function crop(key,width,height){
+ const s=sources[key],b=s.box,scale=Math.min(width/(b[2]-b[0]),height/(b[3]-b[1]));
+ const wrap=document.createElement('div');wrap.className='crop';wrap.style.width=width+'px';wrap.style.height=height+'px';
+ const im=new Image();im.src=ROOT+s.path;im.alt=s.name;im.style.width=s.size[0]*scale+'px';im.style.height=s.size[1]*scale+'px';im.style.left=((width-(b[2]-b[0])*scale)/2-b[0]*scale)+'px';im.style.top=(height-(b[3]-b[1])*scale-b[1]*scale)+'px';wrap.append(im);return wrap;
+}
+function figure(key,w,label=true){const el=document.createElement('div');el.className='figure';const box=document.createElement('div');box.style.padding='7px';box.append(crop(key,w-14,w*360/320-14));el.append(box);if(label){const p=document.createElement('p');p.className='small';p.textContent=sources[key].name;el.append(p)}return el}
+for(const key of ['michi','axolotl','capybara']){
+ document.querySelector('#large-comparison').append(figure(key,170));
+ document.querySelector('#small-comparison').append(figure(key,112));
+ document.querySelector('#dark-comparison').append(figure(key,84,false));
+}
+for(const [key,w,h] of [['rug',150,60],['mobile',63,102],['lamp',82,82]]){
+ const el=document.createElement('div');el.className='asset';const box=document.createElement('div');box.className='asset-preview';box.append(crop(key,w,h));el.append(box);const a=document.createElement('a');a.href=ROOT+sources[key].path;a.download='';a.textContent=sources[key].name+' PNG';el.append(a);document.querySelector('#assets').append(el);
+}
+const room=document.querySelector('#room');
+function scene(){
+ const w=room.clientWidth;room.innerHTML='';
+ // Positions are a review composition, not app runtime slot coordinates.
+ for(const [key,x,y,bw,bh] of [['mobile',.12,.23,.115,.187],['table',.68,.69,.23,.133],['lamp',.738,.603,.114,.076],['rug',.18,.81,.64,.125],['axolotl',.34,.665,.32,.213]]){
+  const slot=document.createElement('div');slot.className='placed';slot.style.left=x*100+'%';slot.style.top=y*100+'%';slot.append(crop(key,bw*w,bh*w*1.5));room.append(slot);
+ }
+}
+function setTheme(t){room.style.backgroundImage='url('+ROOT+'assets/rooms/casa_clara/background_portrait_'+(t==='night'?'night_unlit':'unlit')+'.webp)';document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===t));}
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+new ResizeObserver(scene).observe(room);setTheme('day');scene();
+</script></html>

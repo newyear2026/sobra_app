@@ -310,9 +310,10 @@ void main() {
     await store.completeOnboarding();
 
     for (final (currency, text, empty) in const [
-      (Currency.clp, r'$60.000', r'$—'),
-      (Currency.krw, '₩60,000', '₩—'),
-      (Currency.eur, '€60.000', '€—'),
+      // The figure is the cycle's 600,000 left, as on Inicio.
+      (Currency.clp, r'$600.000', r'$—'),
+      (Currency.krw, '₩600,000', '₩—'),
+      (Currency.eur, '€600.000', '€—'),
     ]) {
       await store.setCurrency(currency);
       final payload = SobraWidgetSnapshot.fromStore(

@@ -81,6 +81,7 @@ void main() {
     latin = _coverage(await rootBundle.load('assets/fonts/PixelifySans.ttf'));
     covered = {
       ...latin,
+      ..._coverage(await rootBundle.load('assets/fonts/NotoSansArabic.ttf')),
       ..._coverage(await rootBundle.load('assets/fonts/SobraHangul.ttf')),
       ..._coverage(await rootBundle.load('assets/fonts/SobraJapanese.ttf')),
     };
@@ -90,7 +91,7 @@ void main() {
   // the translation and no face to set it in, and nothing failed — the glyphs
   // came back in whatever the phone had lying around.
   test('between them the bundled fonts draw every word the app ships', () {
-    for (final locale in ['es', 'en', 'ko', 'pt', 'de', 'fr', 'ja']) {
+    for (final locale in ['es', 'en', 'ko', 'pt', 'de', 'fr', 'ja', 'ar']) {
       final missing = _charactersIn(locale).difference(covered)
         // A line break is not a glyph.
         ..remove(0x0A);

@@ -23,6 +23,7 @@ void main() {
     'quokka',
     'maltese',
     'penguin',
+    'axolotl',
   ]) {
     testWidgets('$id dialog reserves the full enlarged motion bounds', (
       tester,

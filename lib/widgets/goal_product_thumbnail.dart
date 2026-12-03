@@ -4,21 +4,23 @@ import '../theme/app_theme.dart';
 
 /// A missing or expired shop image never hides the goal itself.
 class GoalProductThumbnail extends StatelessWidget {
-  const GoalProductThumbnail({super.key, this.url, this.size = 40});
+  const GoalProductThumbnail({
+    super.key,
+    this.url,
+    this.size = 40,
+    this.icon = Icons.flag_outlined,
+  });
 
   final String? url;
   final double size;
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {
     final fallback = ColoredBox(
       color: AppColors.tealSoft,
       child: Center(
-        child: Icon(
-          Icons.flag_outlined,
-          color: AppColors.tealInk,
-          size: size * .6,
-        ),
+        child: Icon(icon, color: AppColors.tealInk, size: size * .6),
       ),
     );
     return ExcludeSemantics(

@@ -1,16 +1,25 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'admob_config.dart';
 
 /// Owns Google's UMP consent flow and is the single gate in front of ad calls.
 class AdMobConsentController extends ChangeNotifier {
+  AdMobConsentController({ConsentRequestParameters? consentRequestParameters})
+    : _consentRequestParameters = consentRequestParameters;
+
+  final ConsentRequestParameters? _consentRequestParameters;
   bool _canRequestAds = false;
   bool _privacyOptionsRequired = false;
   bool _sdkInitialized = false;
   bool _initializing = false;
+  bool _showingPrivacyOptions = false;
+  static const _mediationPrivacy = MethodChannel(
+    'com.sobra.app/mediation_privacy',
+  );
 
   bool get canRequestAds => _canRequestAds && _sdkInitialized;
   bool get privacyOptionsRequired => _privacyOptionsRequired;
@@ -19,12 +28,16 @@ class AdMobConsentController extends ChangeNotifier {
   /// says an ad request is allowed. A failed refresh still checks the cached
   /// consent state, as recommended by Google.
   Future<void> initialize() async {
-    if (!AdMobConfig.isSupported || _initializing) return;
+    if (!AdMobConfig.isSupported || _initializing || _showingPrivacyOptions) {
+      return;
+    }
     _initializing = true;
+    _suspendAds();
     try {
+      await _mediationPrivacy.invokeMethod<void>('pauseMetaPrivacy');
       final updated = Completer<void>();
       ConsentInformation.instance.requestConsentInfoUpdate(
-        ConsentRequestParameters(),
+        _consentRequestParameters ?? ConsentRequestParameters(),
         () => updated.complete(),
         (error) {
           debugPrint('AdMob consent update unavailable: ${error.message}');
@@ -51,11 +64,16 @@ class AdMobConsentController extends ChangeNotifier {
   }
 
   /// Opens the always-available privacy choices required by UMP in applicable
-  /// regions. Returns false only when the form itself could not be shown.
+  /// regions. Returns false if the form or network privacy synchronization fails.
   Future<bool> showPrivacyOptions() async {
-    if (!AdMobConfig.isSupported) return false;
+    if (!AdMobConfig.isSupported || _initializing || _showingPrivacyOptions) {
+      return false;
+    }
+    _showingPrivacyOptions = true;
+    _suspendAds();
     var succeeded = true;
     try {
+      await _mediationPrivacy.invokeMethod<void>('pauseMetaPrivacy');
       final finished = Completer<void>();
       await ConsentForm.showPrivacyOptionsForm((error) {
         if (error != null) {
@@ -69,8 +87,9 @@ class AdMobConsentController extends ChangeNotifier {
       debugPrint('AdMob privacy options failed: $error');
       succeeded = false;
     }
-    await _refreshAccess();
-    return succeeded;
+    final synchronized = await _refreshAccess();
+    _showingPrivacyOptions = false;
+    return succeeded && synchronized;
   }
 
   /// Opens Google's Ad Inspector over the app.
@@ -111,26 +130,44 @@ class AdMobConsentController extends ChangeNotifier {
     }
   }
 
-  Future<void> _refreshAccess() async {
-    if (!AdMobConfig.isSupported) return;
+  void _suspendAds() {
+    _canRequestAds = false;
+    notifyListeners();
+  }
+
+  Future<bool> _refreshAccess() async {
+    if (!AdMobConfig.isSupported) return false;
     try {
       final allowed = await ConsentInformation.instance.canRequestAds();
       final requirement = await ConsentInformation.instance
           .getPrivacyOptionsRequirementStatus();
       _privacyOptionsRequired =
           requirement == PrivacyOptionsRequirementStatus.required;
-      _canRequestAds = allowed;
+      // canRequestAds means an ad may be requested, not that the user opted in.
+      // Native code reads UMP's GPP choice and forwards it to both networks.
+      await _mediationPrivacy.invokeMethod<bool>('syncUsPrivacy', {
+        'canRequestAds': allowed,
+      });
       if (allowed && !_sdkInitialized) {
         await MobileAds.instance.updateRequestConfiguration(
           RequestConfiguration(testDeviceIds: AdMobConfig.androidTestDeviceIds),
         );
         final status = await MobileAds.instance.initialize();
+        // Also apply after initialization (Unity's current Privacy API guidance).
+        await _mediationPrivacy.invokeMethod<bool>('syncUsPrivacy', {
+          'canRequestAds': allowed,
+        });
         _sdkInitialized = true;
         _logAdapters(status);
       }
+      _canRequestAds = allowed;
       notifyListeners();
+      return true;
     } on Object catch (error) {
+      _canRequestAds = false;
+      notifyListeners();
       debugPrint('AdMob consent status unavailable: $error');
+      return false;
     }
   }
 }

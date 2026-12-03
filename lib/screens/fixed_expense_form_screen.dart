@@ -58,7 +58,9 @@ class _FixedExpenseFormScreenState extends State<FixedExpenseFormScreen> {
       _nextDue = store.today;
       return;
     }
-    _amount.text = amountFieldText(store.currency, existing.amountCentavos);
+    _amount.text = AppLocalizations.of(
+      context,
+    ).amountText(store.currency, existing.amountCentavos);
     _name.text = existing.name;
     _frequency = existing.frequency ?? FixedFrequency.monthly;
     _category = existing.category;
@@ -130,10 +132,10 @@ class _FixedExpenseFormScreenState extends State<FixedExpenseFormScreen> {
   Future<void> _save() async {
     if (_saving || !_formKey.currentState!.validate()) return;
     final store = SobraScope.of(context);
-    final amount = parseAmount(store.currency, _amount.text);
+    final l10n = AppLocalizations.of(context);
+    final amount = l10n.readAmount(store.currency, _amount.text);
     if (amount == null) return;
     final messenger = ScaffoldMessenger.of(context);
-    final l10n = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
     setState(() => _saving = true);
     RecurringExpense? saved;
@@ -237,19 +239,19 @@ class _FixedExpenseFormScreenState extends State<FixedExpenseFormScreen> {
                   TextFormField(
                     controller: _amount,
                     keyboardType: amountKeyboardType(currency),
-                    inputFormatters: amountInputFormattersFor(currency),
+                    inputFormatters: l10n.amountFormatters(currency),
                     style: pixelText(size: 30, bold: true),
                     decoration: InputDecoration(
-                      hintText: '${currency.symbol}0',
+                      hintText: l10n.displayDigits('${currency.symbol}0'),
                       hintStyle: pixelText(
                         size: 30,
                         bold: true,
                         color: AppColors.muted,
                       ),
-                      suffixText: currency.code,
+                      suffixText: l10n.currencyUnit(currency),
                     ),
                     validator: (value) =>
-                        parseAmount(currency, value ?? '') == null
+                        l10n.readAmount(currency, value ?? '') == null
                         ? l10n.registerAmountAboveZero
                         : null,
                   ),
