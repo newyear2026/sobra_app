@@ -2430,17 +2430,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get releaseNote1017Delete => 'يمكنك الآن حذف المصروف من شاشة تعديله.';
-
-  @override
-  String get releaseNote1017Dates =>
-      'يمكنك تعديل تواريخ المصروفات والدخل، وكذلك تعديل تفاصيل الدخل.';
-
-  @override
-  String get releaseNote1017Projection =>
-      'تعرض الرئيسية المبلغ الذي يُتوقع أن يتبقى عند نهاية الدورة إذا استمر إنفاقك بالمعدل الحالي.';
-
-  @override
   String get updateAvailableTitle => 'إصدار جديد متاح';
 
   @override
@@ -3610,6 +3599,14 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get releaseNote1020Companion =>
       'تعرّف على الأكسولوتل وسجادة الغيوم. شاهد إعلانين لكل منهما لتحصل عليه دائمًا.';
+
+  @override
+  String get releaseNote1022Cycle =>
+      'تعرض الرئيسية الآن أولاً ما تبقى لك في الشهر أو نصف الشهر أو الأسبوع. وما يمكنك إنفاقه اليوم يظهر وحده.';
+
+  @override
+  String get releaseNote1022Saved =>
+      'عند حفظ مصروف أو دخل ترى كيف تغيّر مالك. وتختار إن كان الدخل يذهب إلى الميزانية أو إلى المدخرات.';
 
   @override
   String get releaseTourGoalsTitle => 'كل ما تتمنّاه\nفي هدف ادّخار واحد';

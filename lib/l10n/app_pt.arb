@@ -677,12 +677,6 @@
   "releaseNotesCurrent": "Atual",
   "releaseNotesRetention": "Guardamos as últimas {count} versões.",
 
-  "releaseNote1017Delete": "Agora dá para apagar um gasto na mesma tela em que você o edita.",
-
-  "releaseNote1017Dates": "Dá para mudar a data de um gasto ou de uma entrada, e agora as entradas também podem ser editadas.",
-
-  "releaseNote1017Projection": "O Início mostra quanto vai sobrar no fechamento do ciclo nesse ritmo.",
-
   "updateAvailableTitle": "Tem versão nova",
   "updateAvailableBody": "Atualize para ter o Sobrita mais recente.",
   "updateCurrentVersion": "Sua versão: v{version}",
@@ -1017,6 +1011,8 @@
   "goalItemMoveDown": "Mover para baixo",
   "releaseNote1020Goals": "Adicione vários itens a uma só meta, escolha a ordem e acompanhe as compras e o saldo restante.",
   "releaseNote1020Companion": "Chegaram o Axolote e o Tapete de nuvem. Assista a 2 anúncios para desbloquear cada um para sempre.",
+  "releaseNote1022Cycle": "O Início agora mostra primeiro o que resta do mês, da quinzena ou da semana. O que você pode gastar hoje fica à parte.",
+  "releaseNote1022Saved": "Ao salvar um gasto ou uma renda, você vê como seu dinheiro mudou. A renda vai para o orçamento ou para a poupança, você escolhe.",
   "releaseTourGoalsTitle": "Tudo o que você quer,\nem uma só meta",
   "releaseTourGoalsOrder": "Adicione itens e escolha a ordem",
   "releaseTourGoalsTrack": "Acompanhe as compras e o saldo restante",

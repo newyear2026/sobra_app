@@ -3920,24 +3920,6 @@ abstract class AppLocalizations {
   /// **'Guardamos las últimas {count} versiones.'**
   String releaseNotesRetention(int count);
 
-  /// No description provided for @releaseNote1017Delete.
-  ///
-  /// In es, this message translates to:
-  /// **'Ahora puedes eliminar un gasto desde la pantalla donde lo editas.'**
-  String get releaseNote1017Delete;
-
-  /// No description provided for @releaseNote1017Dates.
-  ///
-  /// In es, this message translates to:
-  /// **'Puedes cambiar la fecha de un gasto o un ingreso, y ahora los ingresos también se editan.'**
-  String get releaseNote1017Dates;
-
-  /// No description provided for @releaseNote1017Projection.
-  ///
-  /// In es, this message translates to:
-  /// **'Inicio te dice cuánto te sobrará al cierre del ciclo si sigues a este ritmo.'**
-  String get releaseNote1017Projection;
-
   /// Heading of the dialog shown on launch when Google Play has a newer build waiting.
   ///
   /// In es, this message translates to:
@@ -5863,6 +5845,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Llegaron Ajolote y el Tapete de nube. Desbloquea cada uno para siempre viendo 2 anuncios.'**
   String get releaseNote1020Companion;
+
+  /// No description provided for @releaseNote1022Cycle.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio muestra primero lo que te queda del mes, la quincena o la semana. Lo que puedes gastar hoy va aparte.'**
+  String get releaseNote1022Cycle;
+
+  /// No description provided for @releaseNote1022Saved.
+  ///
+  /// In es, this message translates to:
+  /// **'Al guardar un gasto o un ingreso ves cómo cambió tu dinero. Los ingresos van al presupuesto o a tus ahorros, tú eliges.'**
+  String get releaseNote1022Saved;
 
   /// No description provided for @releaseTourGoalsTitle.
   ///

@@ -92,6 +92,16 @@ final christmasReleaseNote = ReleaseNote(
 /// eligibility, build plumbing — ships without an entry and announces
 /// nothing, which is what [ReleaseAnnouncements] reads a missing note as.
 final releaseNotes = <ReleaseNote>[
+  // Answers a Play review that read today's figure stopping at zero as
+  // expenses never coming off the month.
+  ReleaseNote(
+    version: '1.0.22',
+    releasedOn: DateTime(2026, 12, 3),
+    lines: [
+      (l10n) => l10n.releaseNote1022Cycle,
+      (l10n) => l10n.releaseNote1022Saved,
+    ],
+  ),
   christmasReleaseNote,
   ReleaseNote(
     version: '1.0.20',
@@ -117,14 +127,5 @@ final releaseNotes = <ReleaseNote>[
     version: '1.0.18',
     releasedOn: DateTime(2026, 11, 9),
     lines: [(l10n) => l10n.releaseNote1018Export],
-  ),
-  ReleaseNote(
-    version: '1.0.17',
-    releasedOn: DateTime(2026, 10, 29),
-    lines: [
-      (l10n) => l10n.releaseNote1017Delete,
-      (l10n) => l10n.releaseNote1017Dates,
-      (l10n) => l10n.releaseNote1017Projection,
-    ],
   ),
 ];

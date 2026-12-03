@@ -149,6 +149,8 @@ void main() {
     final oldPreview = find.byKey(
       const ValueKey('release-notes-preview-1.0.20'),
     );
+    // 1.0.22 sits on top now, so 1.0.20's card starts below the fold.
+    await tester.scrollUntilVisible(oldPreview, 200);
     await tester.ensureVisible(oldPreview);
     await tester.pumpAndSettle();
     await tester.tap(oldPreview);
@@ -265,9 +267,13 @@ void main() {
     'Christmas preview can be reopened from Settings after the event',
     (tester) async {
       await _mount(tester, child: const ReleaseNotesScreen());
-      await tester.tap(
-        find.byKey(const ValueKey('release-notes-preview-1.0.21')),
+      final christmas = find.byKey(
+        const ValueKey('release-notes-preview-1.0.21'),
       );
+      await tester.scrollUntilVisible(christmas, 200);
+      await tester.ensureVisible(christmas);
+      await tester.pumpAndSettle();
+      await tester.tap(christmas);
       await tester.pumpAndSettle();
       expect(
         find.image(AssetImage(ReleaseHighlight.christmasGift.asset)),

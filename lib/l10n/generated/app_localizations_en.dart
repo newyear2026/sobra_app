@@ -2288,18 +2288,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get releaseNote1017Delete =>
-      'You can now delete an expense from the screen where you edit it.';
-
-  @override
-  String get releaseNote1017Dates =>
-      'You can change the date of an expense or an income, and incomes can now be edited too.';
-
-  @override
-  String get releaseNote1017Projection =>
-      'Home shows how much you’ll have left when the cycle closes at your current pace.';
-
-  @override
   String get updateAvailableTitle => 'There\'s a new version';
 
   @override
@@ -3434,6 +3422,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get releaseNote1020Companion =>
       'Meet Axolotl and the Cloud Rug. Watch 2 ads for each to unlock them permanently.';
+
+  @override
+  String get releaseNote1022Cycle =>
+      'Home now leads with what\'s left for the month, half-month or week. What you can spend today has its own tile.';
+
+  @override
+  String get releaseNote1022Saved =>
+      'Saving an expense or income shows how your money changed. You choose whether income goes to your budget or your savings.';
 
   @override
   String get releaseTourGoalsTitle => 'Everything you want,\none savings goal';

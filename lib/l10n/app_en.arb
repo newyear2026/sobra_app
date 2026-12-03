@@ -710,12 +710,6 @@
     "placeholders": { "count": { "type": "int" } }
   },
 
-  "releaseNote1017Delete": "You can now delete an expense from the screen where you edit it.",
-
-  "releaseNote1017Dates": "You can change the date of an expense or an income, and incomes can now be edited too.",
-
-  "releaseNote1017Projection": "Home shows how much you’ll have left when the cycle closes at your current pace.",
-
   "updateAvailableTitle": "There's a new version",
   "updateAvailableBody": "Update to get the latest Sobrita.",
   "updateCurrentVersion": "Your version: v{version}",
@@ -1053,6 +1047,8 @@
   "goalItemMoveDown": "Move down",
   "releaseNote1020Goals": "Add several items to one goal, set their order, and track purchases and the amount left.",
   "releaseNote1020Companion": "Meet Axolotl and the Cloud Rug. Watch 2 ads for each to unlock them permanently.",
+  "releaseNote1022Cycle": "Home now leads with what's left for the month, half-month or week. What you can spend today has its own tile.",
+  "releaseNote1022Saved": "Saving an expense or income shows how your money changed. You choose whether income goes to your budget or your savings.",
   "releaseTourGoalsTitle": "Everything you want,\none savings goal",
   "releaseTourGoalsOrder": "Add items and choose their order",
   "releaseTourGoalsTrack": "Track purchases and the amount left",

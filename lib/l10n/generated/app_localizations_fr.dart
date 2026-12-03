@@ -2312,18 +2312,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get releaseNote1017Delete =>
-      'Tu peux maintenant supprimer une dépense depuis son écran de modification.';
-
-  @override
-  String get releaseNote1017Dates =>
-      'Tu peux changer la date d’une dépense ou d’une rentrée, et les rentrées se modifient aussi maintenant.';
-
-  @override
-  String get releaseNote1017Projection =>
-      'L’accueil montre ce qu’il te restera à la clôture du cycle à ce rythme.';
-
-  @override
   String get updateAvailableTitle => 'Une nouvelle version est là';
 
   @override
@@ -3472,6 +3460,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get releaseNote1020Companion =>
       'Découvre Axolotl et le Tapis nuage. Regarde 2 publicités par article pour les débloquer définitivement.';
+
+  @override
+  String get releaseNote1022Cycle =>
+      'L’Accueil montre d’abord ce qu’il te reste pour le mois, la quinzaine ou la semaine. Ce que tu peux dépenser aujourd’hui est à part.';
+
+  @override
+  String get releaseNote1022Saved =>
+      'Quand tu enregistres une dépense ou un revenu, tu vois comment ton argent a changé. Tu choisis si le revenu va au budget ou à l’épargne.';
 
   @override
   String get releaseTourGoalsTitle => 'Toutes tes envies,\nun seul objectif';

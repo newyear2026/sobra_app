@@ -2289,18 +2289,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get releaseNote1017Delete =>
-      'Ahora puedes eliminar un gasto desde la pantalla donde lo editas.';
-
-  @override
-  String get releaseNote1017Dates =>
-      'Puedes cambiar la fecha de un gasto o un ingreso, y ahora los ingresos también se editan.';
-
-  @override
-  String get releaseNote1017Projection =>
-      'Inicio te dice cuánto te sobrará al cierre del ciclo si sigues a este ritmo.';
-
-  @override
   String get updateAvailableTitle => 'Hay una versión nueva';
 
   @override
@@ -3438,6 +3426,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get releaseNote1020Companion =>
       'Llegaron Ajolote y el Tapete de nube. Desbloquea cada uno para siempre viendo 2 anuncios.';
+
+  @override
+  String get releaseNote1022Cycle =>
+      'Inicio muestra primero lo que te queda del mes, la quincena o la semana. Lo que puedes gastar hoy va aparte.';
+
+  @override
+  String get releaseNote1022Saved =>
+      'Al guardar un gasto o un ingreso ves cómo cambió tu dinero. Los ingresos van al presupuesto o a tus ahorros, tú eliges.';
 
   @override
   String get releaseTourGoalsTitle => 'Todo lo que quieres,\nen una sola meta';

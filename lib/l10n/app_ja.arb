@@ -677,12 +677,6 @@
   "releaseNotesCurrent": "現在",
   "releaseNotesRetention": "直近{count}バージョン分を残しています。",
 
-  "releaseNote1017Delete": "支出の編集画面からも、そのまま削除できるようになりました。",
-
-  "releaseNote1017Dates": "支出と収入の日付を変えられるようになり、収入も編集できるようになりました。",
-
-  "releaseNote1017Projection": "ホームで、今のペースなら周期の締めにいくら残るかがすぐ分かります。",
-
   "updateAvailableTitle": "新しいバージョンがあります",
   "updateAvailableBody": "アップデートして最新のSobritaを使いましょう。",
   "updateCurrentVersion": "今のバージョン：v{version}",
@@ -1018,6 +1012,8 @@
   "goalItemMoveDown": "下へ",
   "releaseNote1020Goals": "ひとつの目標に複数のアイテムを追加して、順番や購入履歴、残りの金額を確認できるようになりました。",
   "releaseNote1020Companion": "ウーパールーパーと雲のラグが登場。それぞれ広告を2回見ると、ずっと使えます。",
+  "releaseNote1022Cycle": "ホームでは、今月・この半月・今週の残りを最初に表示します。今日使えるお金は別に表示します。",
+  "releaseNote1022Saved": "支出や収入を保存すると、お金がどう変わったかを表示します。収入は予算に追加するか貯金するかを選べます。",
   "releaseTourGoalsTitle": "ほしいものを\nひとつの目標に",
   "releaseTourGoalsOrder": "アイテムを追加して順番を決めよう",
   "releaseTourGoalsTrack": "購入履歴と残りの金額を確認しよう",

@@ -2207,15 +2207,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get releaseNote1017Delete => '支出の編集画面からも、そのまま削除できるようになりました。';
-
-  @override
-  String get releaseNote1017Dates => '支出と収入の日付を変えられるようになり、収入も編集できるようになりました。';
-
-  @override
-  String get releaseNote1017Projection => 'ホームで、今のペースなら周期の締めにいくら残るかがすぐ分かります。';
-
-  @override
   String get updateAvailableTitle => '新しいバージョンがあります';
 
   @override
@@ -3315,6 +3306,14 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get releaseNote1020Companion =>
       'ウーパールーパーと雲のラグが登場。それぞれ広告を2回見ると、ずっと使えます。';
+
+  @override
+  String get releaseNote1022Cycle =>
+      'ホームでは、今月・この半月・今週の残りを最初に表示します。今日使えるお金は別に表示します。';
+
+  @override
+  String get releaseNote1022Saved =>
+      '支出や収入を保存すると、お金がどう変わったかを表示します。収入は予算に追加するか貯金するかを選べます。';
 
   @override
   String get releaseTourGoalsTitle => 'ほしいものを\nひとつの目標に';

@@ -2306,18 +2306,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get releaseNote1017Delete =>
-      'Du kannst eine Ausgabe jetzt direkt beim Bearbeiten löschen.';
-
-  @override
-  String get releaseNote1017Dates =>
-      'Du kannst das Datum einer Ausgabe oder Einnahme ändern, und Einnahmen lassen sich jetzt auch bearbeiten.';
-
-  @override
-  String get releaseNote1017Projection =>
-      'Die Startseite zeigt, wie viel dir in diesem Tempo zum Zyklusende bleibt.';
-
-  @override
   String get updateAvailableTitle => 'Es gibt eine neue Version';
 
   @override
@@ -3464,6 +3452,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get releaseNote1020Companion =>
       'Neu dabei: Axolotl und Wolkenteppich. Sieh dir für jeden 2 Werbevideos an und schalte ihn dauerhaft frei.';
+
+  @override
+  String get releaseNote1022Cycle =>
+      'Start zeigt jetzt zuerst, was dir im Monat, im halben Monat oder in der Woche übrig bleibt. Was du heute ausgeben kannst, steht extra.';
+
+  @override
+  String get releaseNote1022Saved =>
+      'Beim Speichern einer Ausgabe oder Einnahme siehst du, wie sich dein Geld verändert hat. Einnahmen gehen ins Budget oder ins Ersparte – du entscheidest.';
 
   @override
   String get releaseTourGoalsTitle =>

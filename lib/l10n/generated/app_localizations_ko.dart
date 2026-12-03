@@ -2207,15 +2207,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get releaseNote1017Delete => '지출을 수정하는 화면에서도 바로 삭제할 수 있어요.';
-
-  @override
-  String get releaseNote1017Dates => '지출과 수입의 날짜를 바꿀 수 있고, 이제 수입도 수정할 수 있어요.';
-
-  @override
-  String get releaseNote1017Projection => '홈에서 지금 속도라면 주기 마감 때 얼마가 남을지 바로 보여요.';
-
-  @override
   String get updateAvailableTitle => '새 버전이 있어요';
 
   @override
@@ -3319,6 +3310,14 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get releaseNote1020Companion =>
       '아홀로틀과 구름 러그가 추가됐어요. 각각 광고 2회 시청으로 영구 획득할 수 있어요.';
+
+  @override
+  String get releaseNote1022Cycle =>
+      '홈에서 이번 달·반달·주에 남은 돈을 가장 먼저 보여 줘요. 오늘 쓸 수 있는 돈은 따로 보여 줘요.';
+
+  @override
+  String get releaseNote1022Saved =>
+      '지출이나 수입을 저장하면 돈이 어떻게 바뀌었는지 알려 줘요. 수입은 예산에 더할지 저축할지 고를 수 있어요.';
 
   @override
   String get releaseTourGoalsTitle => '사고 싶은 물건을\n한 목표에 모아요';

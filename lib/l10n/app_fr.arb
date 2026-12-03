@@ -677,12 +677,6 @@
   "releaseNotesCurrent": "Actuelle",
   "releaseNotesRetention": "On garde les {count} dernières versions.",
 
-  "releaseNote1017Delete": "Tu peux maintenant supprimer une dépense depuis son écran de modification.",
-
-  "releaseNote1017Dates": "Tu peux changer la date d’une dépense ou d’une rentrée, et les rentrées se modifient aussi maintenant.",
-
-  "releaseNote1017Projection": "L’accueil montre ce qu’il te restera à la clôture du cycle à ce rythme.",
-
   "updateAvailableTitle": "Une nouvelle version est là",
   "updateAvailableBody": "Mets à jour pour avoir le dernier Sobrita.",
   "updateCurrentVersion": "Ta version\u00a0: v{version}",
@@ -1017,6 +1011,8 @@
   "goalItemMoveDown": "Descendre",
   "releaseNote1020Goals": "Ajoute plusieurs articles à un seul objectif, choisis leur ordre et suis tes achats et le montant restant.",
   "releaseNote1020Companion": "Découvre Axolotl et le Tapis nuage. Regarde 2 publicités par article pour les débloquer définitivement.",
+  "releaseNote1022Cycle": "L’Accueil montre d’abord ce qu’il te reste pour le mois, la quinzaine ou la semaine. Ce que tu peux dépenser aujourd’hui est à part.",
+  "releaseNote1022Saved": "Quand tu enregistres une dépense ou un revenu, tu vois comment ton argent a changé. Tu choisis si le revenu va au budget ou à l’épargne.",
   "releaseTourGoalsTitle": "Toutes tes envies,\nun seul objectif",
   "releaseTourGoalsOrder": "Ajoute des articles et choisis leur ordre",
   "releaseTourGoalsTrack": "Suis tes achats et le montant restant",
