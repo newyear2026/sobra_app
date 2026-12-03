@@ -13,6 +13,7 @@ import 'package:sobra_app/models/expense_entry.dart';
 import 'package:sobra_app/models/income_entry.dart';
 import 'package:sobra_app/models/pay_schedule.dart';
 import 'package:sobra_app/models/savings_goal.dart';
+import 'package:sobra_app/screens/register_screen.dart';
 import 'package:sobra_app/screens/savings_goal_details_screen.dart';
 import 'package:sobra_app/screens/savings_goal_screen.dart';
 import 'package:sobra_app/services/goal_product_import.dart';
@@ -482,6 +483,51 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('record savings opens a savings-only form and comes back', (
+    tester,
+  ) async {
+    final (store, _) = await _store();
+    await store.setReducedMotion(true);
+    final before = store.savingsGoalProgressCentavos;
+    await pump(
+      tester,
+      store,
+      SavingsGoalDetailsScreen(goalId: store.activeSavingsGoal!.id),
+    );
+    await tap(tester, 'goal-record-savings');
+    final form = find.byType(RegisterScreen);
+    expect(form, findsOneWidget);
+    final l10n = AppLocalizations.of(tester.element(form));
+    // One top bar, named after the button, and no way to turn it into an
+    // expense: the goal asked for savings.
+    expect(
+      find.descendant(of: form, matching: find.text(l10n.goalRecordSavings)),
+      findsWidgets,
+    );
+    expect(find.text(l10n.registerTitle), findsNothing);
+    expect(find.text(l10n.registerExpense), findsNothing);
+    expect(find.byIcon(Icons.arrow_back), findsOneWidget);
+
+    await tester.enterText(
+      find.descendant(of: form, matching: find.byType(TextFormField)).first,
+      '500',
+    );
+    await tester.pump();
+    final save = find.byKey(const ValueKey('register-save'));
+    await tester.ensureVisible(save);
+    await tester.pump();
+    await tester.tap(save);
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    expect(find.byType(RegisterScreen), findsNothing);
+    expect(store.incomes.single.allocation, IncomeAllocation.savings);
+    expect(store.savingsGoalProgressCentavos, before + 50000);
+    expect(find.byKey(const ValueKey('record-toast')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'create an item goal, import a link, add manual amount, then save',

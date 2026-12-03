@@ -25,12 +25,27 @@ class RegisterScreen extends StatefulWidget {
     this.initialMode = RegisterMode.expense,
     this.initialIncomeAllocation = IncomeAllocation.cycle,
     this.focusAmountOnOpen = false,
+    this.title,
+    this.onBack,
+    this.lockMode = false,
   });
 
   final VoidCallback onSaved;
   final RegisterMode initialMode;
   final IncomeAllocation initialIncomeAllocation;
   final bool focusAmountOnOpen;
+
+  /// The top bar's title; the tab's own "Registrar" when null.
+  final String? title;
+
+  /// Set when the form is pushed over another screen: the top bar then gets
+  /// a back arrow, as every pushed screen in the app has.
+  final VoidCallback? onBack;
+
+  /// Hides the expense/income switch. A goal's "record savings" opens this
+  /// form for savings only; switching it to an expense there would save
+  /// something the button never asked for.
+  final bool lockMode;
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -328,25 +343,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PixelTopBar(title: l10n.registerTitle),
-              const SizedBox(height: 14),
-              PixelSegmented<RegisterMode>(
-                segments: [
-                  PixelSegment(
-                    value: RegisterMode.expense,
-                    label: l10n.registerExpense,
-                    icon: Icons.remove_circle_outline,
-                  ),
-                  PixelSegment(
-                    value: RegisterMode.income,
-                    label: l10n.registerIncome,
-                    icon: Icons.add_circle_outline,
-                  ),
-                ],
-                selected: _mode,
-                onChanged: (value) => setState(() => _mode = value),
+              PixelTopBar(
+                title: widget.title ?? l10n.registerTitle,
+                onBack: widget.onBack,
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 14),
+              if (!widget.lockMode) ...[
+                PixelSegmented<RegisterMode>(
+                  segments: [
+                    PixelSegment(
+                      value: RegisterMode.expense,
+                      label: l10n.registerExpense,
+                      icon: Icons.remove_circle_outline,
+                    ),
+                    PixelSegment(
+                      value: RegisterMode.income,
+                      label: l10n.registerIncome,
+                      icon: Icons.add_circle_outline,
+                    ),
+                  ],
+                  selected: _mode,
+                  onChanged: (value) => setState(() => _mode = value),
+                ),
+                const SizedBox(height: 22),
+              ],
               Text(l10n.amount, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 8),
               TextFormField(

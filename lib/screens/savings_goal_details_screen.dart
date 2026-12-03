@@ -190,10 +190,11 @@ class _SavingsGoalDetailsScreenState extends State<SavingsGoalDetailsScreen> {
   Future<void> _recordSavings() => Navigator.of(context).push<void>(
     MaterialPageRoute(
       builder: (context) => Scaffold(
-        appBar: AppBar(
-          title: Text(AppLocalizations.of(context).goalRecordSavings),
-        ),
+        backgroundColor: AppColors.surface,
         body: RegisterScreen(
+          title: AppLocalizations.of(context).goalRecordSavings,
+          onBack: () => Navigator.of(context).pop(),
+          lockMode: true,
           initialMode: RegisterMode.income,
           initialIncomeAllocation: IncomeAllocation.savings,
           onSaved: () => Navigator.of(context).pop(),
