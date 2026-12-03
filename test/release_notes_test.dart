@@ -221,6 +221,9 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(find.text('Novedades'), 200);
+      // The row first peeks in under the tab bar; bring it fully on screen.
+      await tester.ensureVisible(find.text('Novedades'));
+      await tester.pump();
       await tester.tap(find.text('Novedades'));
       await tester.pumpAndSettle();
 

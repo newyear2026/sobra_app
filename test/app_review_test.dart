@@ -306,6 +306,10 @@ void main() {
 
       final row = find.text('Calificar Sobrita');
       await tester.scrollUntilVisible(row, 200);
+      // scrollUntilVisible stops as soon as the row peeks in at the bottom,
+      // which is under the tab bar. Bring it up to where a thumb can reach.
+      await tester.ensureVisible(row);
+      await tester.pump();
       await tester.tap(row);
       await tester.pump();
 

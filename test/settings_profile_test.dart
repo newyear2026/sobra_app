@@ -59,8 +59,9 @@ void main() {
   ) async {
     useSpanishDevice(tester);
     // Tall enough that the first view still reaches Acerca de and its
-    // version with the CSV export row in Datos.
-    tester.view.physicalSize = const Size(520, 1450);
+    // version with the CSV export row in Datos and the evening reminder in
+    // Pantalla.
+    tester.view.physicalSize = const Size(520, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
