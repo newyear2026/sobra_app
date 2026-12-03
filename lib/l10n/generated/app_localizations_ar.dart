@@ -316,7 +316,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dailyMissionReadyAt(String time) {
-    return 'اكتملت · $time';
+    return 'اكتملت، $time';
   }
 
   @override
@@ -340,7 +340,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String possibleString = possibleNumberFormat.format(possible);
 
-    return 'اكتمل $doneString من $totalString · كسبت $earnedString من $possibleString نقطة خبرة اليوم';
+    return 'اكتمل $doneString من $totalString، كسبت $earnedString من $possibleString نقطة خبرة اليوم';
   }
 
   @override
@@ -600,7 +600,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String targetString = targetNumberFormat.format(target);
 
-    return 'شاهد إعلانات بمكافأة · $progressString/$targetString · إعلان واحد يوميًا';
+    return 'شاهد إعلانات بمكافأة، $progressString/$targetString، إعلان واحد يوميًا';
   }
 
   @override
@@ -655,7 +655,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String packBuy(String price) {
-    return 'شراء · $price';
+    return 'شراء، $price';
   }
 
   @override
@@ -695,7 +695,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String collectionPurchaseUnlock(String price) {
-    return 'شراء لمرة واحدة · $price';
+    return 'شراء لمرة واحدة، $price';
   }
 
   @override
@@ -707,7 +707,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String targetString = targetNumberFormat.format(target);
 
-    return 'شاهد إعلانات بمكافأة · $progressString/$targetString';
+    return 'شاهد إعلانات بمكافأة، $progressString/$targetString';
   }
 
   @override
@@ -1317,7 +1317,7 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     final String daysString = daysNumberFormat.format(days);
 
-    return 'عدد الحركات: $movementsString · أيامك مع Sobrita: $daysString';
+    return 'عدد الحركات: $movementsString، أيامك مع Sobrita: $daysString';
   }
 
   @override
@@ -1582,7 +1582,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cycleHistoryAmounts(String budget, String spent) {
-    return 'الميزانية $budget · المصروف $spent';
+    return 'الميزانية $budget، المصروف $spent';
   }
 
   @override
@@ -1594,7 +1594,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get cycleHistoryAveragePending => 'المتوسط اليومي · نجمع البيانات';
+  String get cycleHistoryAveragePending => 'المتوسط اليومي، نجمع البيانات';
 
   @override
   String get budgetChangedTitle => 'عدّلت ميزانيتك';
@@ -2171,7 +2171,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String progressString = progressNumberFormat.format(progress);
 
-    return 'نادِه الآن بمشاهدة $targetString من الإعلانات · $progressString/$targetString';
+    return 'نادِه الآن بمشاهدة $targetString من الإعلانات، $progressString/$targetString';
   }
 
   @override
@@ -2271,7 +2271,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingWhichDayPaid => 'في أي يوم تتقاضى راتبك؟';
 
   @override
-  String get onboardingSecondPayEndOfMonth => 'الدفعة الثانية · نهاية الشهر';
+  String get onboardingSecondPayEndOfMonth => 'الدفعة الثانية، نهاية الشهر';
 
   @override
   String get onboardingHowManyDays => 'لكم يومًا تود التخطيط؟';
@@ -2399,7 +2399,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String movementSubtitle(String first, String second) {
-    return '$first · $second';
+    return '$first، $second';
   }
 
   @override
@@ -2507,7 +2507,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fixedSectionMonth(String month) {
-    return '$month · منفصلة عن مبلغك اليومي';
+    return '$month، منفصلة عن مبلغك اليومي';
   }
 
   @override
@@ -2733,7 +2733,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fixedReminderBody(String amount, String method) {
-    return '$amount · $method. سجّل الدفعة في Sobrita بعد تسديدها.';
+    return '$amount، $method. سجّل الدفعة في Sobrita بعد تسديدها.';
   }
 
   @override
@@ -2764,7 +2764,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String fixedString = fixedNumberFormat.format(fixed);
 
-    return 'المصروفات: $expensesString · قيود الدخل: $incomesString · المصروفات الثابتة: $fixedString';
+    return 'المصروفات: $expensesString، قيود الدخل: $incomesString، المصروفات الثابتة: $fixedString';
   }
 
   @override
@@ -2831,7 +2831,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String totalString = totalNumberFormat.format(total);
 
-    return 'أول مصروف · $stepString من $totalString';
+    return 'أول مصروف، $stepString من $totalString';
   }
 
   @override
@@ -3303,7 +3303,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get goalNoGoalInvitation => 'تود بدء هدفك الأول بهذا المبلغ؟';
 
   @override
-  String get goalNoGoalExamples => 'الطوارئ · السفر · شراء منتج';
+  String get goalNoGoalExamples => 'الطوارئ، السفر، شراء منتج';
 
   @override
   String get goalCreateAndAllocate => 'إنشاء هدف والادّخار';
@@ -3401,7 +3401,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String goalCardDatePassed(String date, String amount) {
-    return 'مضى $date · المتبقي $amount';
+    return 'مضى $date، المتبقي $amount';
   }
 
   @override
@@ -3624,10 +3624,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get releaseTourCompanionTitle => 'رفيق جديد\nوغرفة أكثر دفئًا';
 
   @override
-  String get releaseTourAxolotl => 'أكسولوتل · رفيق جديد';
+  String get releaseTourAxolotl => 'أكسولوتل، رفيق جديد';
 
   @override
-  String get releaseTourCloudRug => 'سجادة الغيوم · زينة جديدة';
+  String get releaseTourCloudRug => 'سجادة الغيوم، زينة جديدة';
 
   @override
   String get releaseTourUnlockHint => 'شاهد إعلانين لكل عنصر لتحصل عليه دائمًا';
@@ -3726,7 +3726,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeCycleEnds(String date, String days) {
-    return 'حتى $date · $days';
+    return 'حتى $date، $days';
   }
 
   @override
@@ -3734,7 +3734,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeTodayLimitSpent(String limit, String spent) {
-    return 'حدّ اليوم $limit · أنفقت $spent';
+    return 'حدّ اليوم $limit، أنفقت $spent';
   }
 
   @override

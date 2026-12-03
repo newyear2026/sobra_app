@@ -373,13 +373,22 @@ List<TextInputFormatter> amountInputFormattersFor(
 }) => <TextInputFormatter>[AmountInputFormatter(currency, region: region)];
 
 extension LocalizedLedgerAmounts on AppLocalizations {
-  String money(Currency currency, int minorUnits, {bool showCode = true}) =>
-      formatMoney(
-        currency,
-        minorUnits,
-        showCode: showCode,
-        region: gulfNumbers,
-      );
+  String money(Currency currency, int minorUnits, {bool showCode = true}) {
+    final region = gulfNumbers;
+    final text = formatMoney(
+      currency,
+      minorUnits,
+      showCode: showCode,
+      region: region,
+    );
+    // Arabic outside the Gulf formats like everywhere else: "$1,750 MXN".
+    // Set inside a right-to-left sentence, the bidi algorithm moved the "$"
+    // to the far side of the number on some lines and not others. A
+    // left-to-right isolate keeps the amount in one piece.
+    return region == null && localeName.startsWith('ar')
+        ? '\u2066$text\u2069'
+        : text;
+  }
 
   String amountText(Currency currency, int minorUnits) =>
       amountFieldText(currency, minorUnits, region: gulfNumbers);

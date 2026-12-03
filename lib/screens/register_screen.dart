@@ -320,7 +320,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
       ];
     }
-    final detail = details.whereType<String>().join(' · ');
+    // One change per line, as the income preview lays them out. A joining
+    // dot read as a zero beside Saudi digits.
+    final detail = details.whereType<String>().join('\n');
     showRecordSnackBar(
       messenger,
       store,
